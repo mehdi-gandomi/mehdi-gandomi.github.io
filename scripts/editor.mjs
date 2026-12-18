@@ -26,7 +26,8 @@ const server = createServer(async (request, response) => {
     const url = new URL(request.url, address);
     const path = decodeURIComponent(url.pathname);
     const chunk = /^\/[0-9]+\.decap-cms\.js$/.test(path);
-    const upload = /^\/uploads\/[^/\\]+$/.test(path) && imageTypes[extname(path).toLowerCase()];
+    const upload = /^\/projects\/[\w-]+\.svg$/.test(path) ? 'image/svg+xml'
+      : /^\/uploads\/[^/\\]+$/.test(path) && imageTypes[extname(path).toLowerCase()];
     const [file, type] = files.get(path)
       ?? (chunk ? [join(dirname(cmsBundle), path), 'application/javascript'] : null)
       ?? (upload ? [join(root, 'docs', path), upload] : []);
@@ -60,7 +61,7 @@ proxy.once('exit', (code) => {
 for (let attempt = 0; attempt < 50 && proxy.exitCode === null; attempt++) {
   try {
     await fetch('http://127.0.0.1:8082/api/v1', { signal: AbortSignal.timeout(200) });
-    console.log(`Article editor: ${address}`);
+    console.log(`Portfolio editor: ${address}`);
     if (!process.argv.includes('--no-open')) {
       const command = process.platform === 'win32' ? 'rundll32.exe'
         : process.platform === 'darwin' ? 'open' : 'xdg-open';

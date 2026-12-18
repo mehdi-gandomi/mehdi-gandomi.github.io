@@ -11,6 +11,116 @@ site_url: https://mgandomi.ir
 display_url: https://mgandomi.ir
 
 collections:
+  - name: portfolio
+    label: Portfolio
+    format: json
+    editor: { preview: false }
+    files:
+      - name: projects
+        label: Projects
+        file: content/projects.json
+        fields:
+          - label: Projects
+            name: items
+            widget: list
+            label_singular: Project
+            summary: "{{fields.name}}"
+            collapsed: true
+            fields:
+              - { name: name, label: Project name }
+              - { name: link, label: Website, required: false, pattern: ['^https?://\S+$', 'Use a full http or https URL.'] }
+              - { name: image, label: Screenshot, widget: image, required: false, choose_url: false }
+              - { name: stack, label: Technologies, widget: list, min: 1, hint: "Separate with commas, e.g. Laravel, PHP, Vue" }
+              - name: fa
+                label: فارسی
+                widget: object
+                fields: &translation
+                  - { name: tagline, label: Short subtitle }
+                  - { name: description, label: Description, widget: text }
+                  - { name: period, label: Period }
+              - name: en
+                label: English
+                widget: object
+                fields: *translation
+      - name: fa
+        label: صفحهٔ فارسی
+        file: content/fa.json
+        fields: &profile
+          - { name: description, label: SEO description, widget: text }
+          - name: hero
+            label: Introduction
+            widget: object
+            fields:
+              - { name: greeting, label: Greeting }
+              - { name: roles, label: Roles, widget: list, min: 1, hint: "The first role also appears in the page title." }
+              - { name: bio, label: Bio, widget: text }
+              - { name: viewProjects, label: Projects button }
+              - { name: contactMe, label: Contact button }
+          - name: about
+            label: About
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Heading }
+              - { name: p1, label: Paragraph 1, widget: text }
+              - { name: p2, label: Paragraph 2, widget: text }
+              - { name: p3, label: Paragraph 3, widget: text }
+              - { name: locationValue, label: Location }
+              - { name: focusValue, label: Focus }
+              - { name: statusValue, label: Availability }
+          - name: jobs
+            label: Work experience
+            widget: list
+            collapsed: true
+            summary: "{{fields.company}}"
+            fields:
+              - { name: company, label: Company }
+              - { name: role, label: Role }
+              - { name: period, label: Period }
+              - { name: current, label: Current, widget: boolean, default: false, required: false }
+              - { name: description, label: Description, widget: text }
+              - { name: stack, label: Technologies, widget: list, min: 1 }
+          - { name: projectsTitle, label: Projects heading }
+          - name: groups
+            label: Skill groups
+            widget: list
+            collapsed: true
+            summary: "{{fields.group}}"
+            fields:
+              - { name: group, label: Group }
+              - name: skills
+                label: Skills
+                widget: list
+                fields:
+                  - { name: name, label: Skill }
+                  - { name: level, label: Level, widget: number, value_type: int, min: 0, max: 100 }
+          - name: education
+            label: Education
+            widget: list
+            collapsed: true
+            summary: "{{fields.school}}"
+            fields:
+              - { name: degree, label: Degree }
+              - { name: school, label: School }
+              - { name: period, label: Period }
+          - name: languages
+            label: Languages
+            widget: list
+            fields:
+              - { name: name, label: Language }
+              - { name: level, label: Proficiency }
+          - { name: blogTitle, label: Blog heading }
+          - name: contact
+            label: Contact
+            widget: object
+            fields:
+              - { name: title, label: Heading }
+              - { name: description, label: Description, widget: text }
+              - { name: sayHello, label: Button text }
+      - name: en
+        label: English homepage
+        file: content/en.json
+        fields: *profile
   - name: articles
     label: Articles
     label_singular: Article

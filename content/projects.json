@@ -1,0 +1,225 @@
+{
+  "items": [
+    {
+      "name": "Vcathlab",
+      "link": "https://vcathlab.com",
+      "stack": [
+        "Laravel",
+        "Vue.js",
+        "MySQL",
+        "REST API"
+      ],
+      "image": "/projects/vcathlab.svg",
+      "en": {
+        "tagline": "Non-invasive Fractional Flow Reserve (NiFFR)",
+        "description": "Medical SaaS platform for heart doctors and surgeons to calculate critical diagnostic data and improve decision-making. Fullstack role in Vue.js and Laravel.",
+        "period": "Jul 2020 — Present"
+      },
+      "fa": {
+        "tagline": "Non-invasive Fractional Flow Reserve (NiFFR)",
+        "description": "پلتفرم SaaS پزشکی برای پزشکان قلب جهت محاسبه داده‌های تشخیصی و بهبود تصمیمگیری. نقش فول‌استک با Vue.js و Laravel.",
+        "period": "تیر ۱۳۹۹ — اکنون"
+      }
+    },
+    {
+      "name": "Iranyol",
+      "link": "https://iranyol.com",
+      "stack": [
+        "Laravel",
+        "PHP",
+        "REST API",
+        "Scraping"
+      ],
+      "image": "/projects/iranyol.svg",
+      "en": {
+        "tagline": "Turkish-to-Iran Dropshipping",
+        "description": "Dropshipping platform for importing Turkish products to Iran. Developed the backend API that fetched and synced products from the Trendyol marketplace.",
+        "period": "Feb 2018 — Feb 2023"
+      },
+      "fa": {
+        "tagline": "دراپشیپینگ ترکیه به ایران",
+        "description": "پلتفرم دراپشیپینگ برای واردات محصولات ترکیه. API بک‌اند برای دریافت و همگامسازی محصولات Trendyol.",
+        "period": "بهمن ۱۳۹۶ — بهمن ۱۴۰۱"
+      }
+    },
+    {
+      "name": "Evtech",
+      "link": "https://evtech.ir",
+      "stack": [
+        "Laravel",
+        "PHP",
+        "HTML/CSS"
+      ],
+      "image": "/projects/evtech.svg",
+      "en": {
+        "tagline": "Electric Bicycle Shop",
+        "description": "E-commerce platform for an electric bicycle retailer. Fullstack development with Laravel backend and custom HTML/CSS frontend.",
+        "period": "Mar 2019 — Present"
+      },
+      "fa": {
+        "tagline": "فروشگاه دوچرخه برقی",
+        "description": "پلتفرم فروشگاهی برای فروشنده دوچرخه برقی. Laravel و فرانت HTML/CSS سفارشی.",
+        "period": "فروردین ۱۳۹۸ — اکنون"
+      }
+    },
+    {
+      "name": "Teransfootball",
+      "link": "https://teransfootball.com",
+      "stack": [
+        "Laravel Nova",
+        "PHP",
+        "HTML/CSS"
+      ],
+      "image": "/projects/teransfootball.svg",
+      "en": {
+        "tagline": "Football Player Education & Transfer",
+        "description": "Platform to educate and facilitate the transfer of football players. Built with Laravel Nova for the admin interface and a custom HTML/CSS frontend.",
+        "period": "Apr 2019 — Jan 2020"
+      },
+      "fa": {
+        "tagline": "آموزش و نقل‌و‌انتقال بازیکن فوتبال",
+        "description": "پلتفرم آموزش و تسهیل نقل‌و‌انتقال بازیکنان فوتبال. Laravel Nova برای پنل ادمین و فرانت HTML/CSS.",
+        "period": "اردیبهشت ۱۳۹۸ — دی ۱۳۹۸"
+      }
+    },
+    {
+      "name": "Mamanavali",
+      "link": "https://mamanavaliha.com",
+      "stack": [
+        "Backend",
+        "Laravel",
+        "PHP"
+      ],
+      "image": "/projects/mamanavali.svg",
+      "en": {
+        "tagline": "Pregnancy & Parenting Platform",
+        "description": "Backend development for a pregnancy and post-pregnancy content platform with subscriptions and a dedicated shop.",
+        "period": "Feb 2024 — Present"
+      },
+      "fa": {
+        "tagline": "پلتفرم بارداری و فرزندپروری",
+        "description": "توسعه بک‌اند پلتفرم محتوای بارداری و پس از بارداری با اشتراک و فروشگاه اختصاصی.",
+        "period": "بهمن ۱۴۰۲ — اکنون"
+      }
+    },
+    {
+      "name": "Emdad",
+      "link": "https://emdad.rcs.ir",
+      "stack": [
+        "Backend",
+        "Laravel",
+        "PHP"
+      ],
+      "image": "/projects/emdad.svg",
+      "en": {
+        "tagline": "Incident Management Module",
+        "description": "Developing a module for incidents and related workflows, built by Iracode for the Iranian Red Crescent (Helal Ahmar).",
+        "period": "Mar 2026 — Present"
+      },
+      "fa": {
+        "tagline": "ماژول مدیریت حوادث",
+        "description": "توسعه ماژول حوادث و موارد مرتبط، ساخته‌شده توسط Iracode برای هلالاحمر ایران.",
+        "period": "فروردین ۱۴۰۵ — اکنون"
+      }
+    },
+    {
+      "name": "DigiMenue",
+      "link": "https://digimenue.de",
+      "stack": [
+        "NestJS",
+        "Node.js",
+        "PostgreSQL",
+        "TypeScript"
+      ],
+      "image": "/projects/digimenue.svg",
+      "en": {
+        "tagline": "Restaurant Reservation Platform",
+        "description": "Restaurant reservation website with an upcoming 3D seating feature. Based in Essen, Germany. Working as backend developer with NestJS while frontend is handled by a separate team.",
+        "period": "Sep 2020 — Present"
+      },
+      "fa": {
+        "tagline": "پلتفرم رزرو رستوران",
+        "description": "وبسایت رزرو رستوران با قابلیت نمایش سه‌بعدی صندلی. مستقر در Essen، آلمان. توسعه بک‌اند با NestJS.",
+        "period": "شهریور ۱۳۹۹ — اکنون"
+      }
+    },
+    {
+      "name": "Bazar3d",
+      "link": "https://bazar3d.com",
+      "stack": [
+        "Laravel",
+        "PHP",
+        "Flutter",
+        "MySQL"
+      ],
+      "image": "/projects/bazar3d.svg",
+      "en": {
+        "tagline": "Multivendor Shopping Platform",
+        "description": "A multivendor e-commerce platform with seller, buyer, and deliveryman apps. Built in Laravel with companion mobile apps in Flutter.",
+        "period": "Feb 2023 — Present"
+      },
+      "fa": {
+        "tagline": "پلتفرم چندفروشنده",
+        "description": "پلتفرم تجارت الکترونیک چندفروشنده با اپ فروشنده، خریدار و پیک. Laravel و اپ موبایل Flutter.",
+        "period": "بهمن ۱۴۰۱ — اکنون"
+      }
+    },
+    {
+      "name": "Mahdehamrah",
+      "link": "https://mahdehamrah.com",
+      "stack": [
+        "Backend",
+        "Web"
+      ],
+      "image": "/projects/mahdehamrah.svg",
+      "en": {
+        "tagline": "Web Platform",
+        "description": "Backend development for the Mahdehamrah web platform.",
+        "period": "Sep 2023 — Feb 2025"
+      },
+      "fa": {
+        "tagline": "پلتفرم وب",
+        "description": "توسعه بک‌اند پلتفرم وب Mahdehamrah.",
+        "period": "شهریور ۱۴۰۲ — بهمن ۱۴۰۳"
+      }
+    },
+    {
+      "name": "Eskana",
+      "link": "https://eskanaa.com",
+      "stack": [
+        "Backend",
+        "Web"
+      ],
+      "image": "/projects/eskana.svg",
+      "en": {
+        "tagline": "Web Platform",
+        "description": "Backend development for the Eskana web platform.",
+        "period": "Mar 2022 — Sep 2022"
+      },
+      "fa": {
+        "tagline": "پلتفرم وب",
+        "description": "توسعه بک‌اند پلتفرم وب Eskana.",
+        "period": "فروردین ۱۴۰۱ — شهریور ۱۴۰۱"
+      }
+    },
+    {
+      "name": "Payesh",
+      "link": "https://payesh.me",
+      "stack": [
+        "Backend",
+        "Web"
+      ],
+      "image": "/projects/payesh.svg",
+      "en": {
+        "tagline": "Web Platform",
+        "description": "Backend development for the Payesh platform.",
+        "period": "—"
+      },
+      "fa": {
+        "tagline": "پلتفرم وب",
+        "description": "توسعه بک‌اند پلتفرم Payesh.",
+        "period": "—"
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const cwd = fileURLToPath(new URL('../', import.meta.url));
-const publication = ['content/articles', 'docs'];
+const publication = ['content', 'docs'];
 
 function run(command, args, capture = false) {
   const result = spawnSync(command, args, { cwd, encoding: 'utf8', stdio: capture ? 'pipe' : 'inherit' });
@@ -19,6 +19,6 @@ run('git', ['merge-base', '--is-ancestor', 'FETCH_HEAD', 'HEAD']);
 run(process.execPath, ['scripts/site.mjs']);
 run('git', ['add', '--', ...publication]);
 if (run('git', ['diff', '--cached', '--name-only', '--', ...publication], true)) {
-  run('git', ['commit', '--only', '-m', 'Publish portfolio articles', '--', ...publication]);
+  run('git', ['commit', '--only', '-m', 'Publish portfolio content', '--', ...publication]);
 }
 run('git', ['push', 'origin', 'HEAD:main']);

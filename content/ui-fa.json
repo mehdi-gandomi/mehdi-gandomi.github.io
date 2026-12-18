@@ -1,0 +1,176 @@
+{
+  "nav": {
+    "about": "درباره",
+    "experience": "تجربه",
+    "projects": "پروژه‌ها",
+    "skills": "مهارت‌ها",
+    "education": "تحصیلات",
+    "languages": "زبان‌ها",
+    "blog": "وبلاگ",
+    "contact": "تماس",
+    "menu": "منو",
+    "language": "زبان"
+  },
+  "hero": {
+    "terminal": {
+      "title": "visitor@portfolio — bash",
+      "prompt": "visitor@portfolio:~$",
+      "hint": "help را بزنید",
+      "inputLabel": "ورودی ترمینال",
+      "open": "باز کردن ترمینال",
+      "close": "بستن ترمینال",
+      "minimize": "کوچک کردن ترمینال",
+      "boot": [
+        "→ راه‌اندازی شل portfolio نسخه ۱.۰...",
+        "→ اتصال برقرار شد. 'help' را تایپ کنید."
+      ],
+      "help": {
+        "title": "دستورات موجود:",
+        "rows": [
+          [
+            "help",
+            "نمایش همه دستورات"
+          ],
+          [
+            "about",
+            "معرفی کوتاه"
+          ],
+          [
+            "whoami",
+            "کارت شناسایی"
+          ],
+          [
+            "skills",
+            "خلاصه مهارت‌ها"
+          ],
+          [
+            "experience",
+            "سوابق کاری"
+          ],
+          [
+            "projects",
+            "پروژه‌های برجسته"
+          ],
+          [
+            "blog",
+            "نوشته‌ها"
+          ],
+          [
+            "contact",
+            "راه‌های تماس"
+          ],
+          [
+            "social",
+            "گیت‌هاب، لینکدین، ایمیل"
+          ],
+          [
+            "status",
+            "وضعیت همکاری"
+          ],
+          [
+            "location",
+            "موقعیت مکانی"
+          ],
+          [
+            "stack",
+            "تکنولوژی‌های اصلی"
+          ],
+          [
+            "ls",
+            "لیست بخش‌های سایت"
+          ],
+          [
+            "goto <section>",
+            "رفتن به یک بخش"
+          ],
+          [
+            "neofetch",
+            "کارت اطلاعات سیستم"
+          ],
+          [
+            "history",
+            "تاریخچه دستورات"
+          ],
+          [
+            "clear",
+            "پاک کردن ترمینال"
+          ],
+          [
+            "sudo hire-me",
+            "ایستر اگ"
+          ]
+        ]
+      },
+      "contact": "email:   mgandomi.ir@gmail.com\nphone:   +98 938 931 8493\nweb:     https://mgandomi.ir\nپیام بدهید — به پیام‌های جالب پاسخ می‌دهم.",
+      "social": "GitHub:   https://github.com/mehdi-gandomi\nLinkedIn: https://linkedin.com/in/mehdi-gandomi\nEmail:    mgandomi.ir@gmail.com",
+      "stack": "اصلی:     Laravel + PHP\nهمچنین:   Node.js, Python, Vue.js, React.js\nزیرساخت:  Linux, Docker, VOIP & Issabel",
+      "lsHint": "راهنما: goto <section>  مثلاً goto contact",
+      "goto": "در حال رفتن به #{{section}} ...",
+      "gotoUnknown": "بخش نامعتبر. امتحان کنید: about, experience, projects, skills, education, languages, blog, contact",
+      "unknown": "دستور پیدا نشد: {{cmd}} — 'help' را بزنید",
+      "historyEmpty": "(هنوز دستوری اجرا نشده)",
+      "neofetch": "       mgandomi@portfolio\n       ─────────────────────\n OS     Portfolio Shell 1.0\n Host   mgandomi.ir\n Kernel Laravel/PHP 10+\n Uptime 10+ سال کدنویسی\n Shell  visitor@portfolio\n Theme  dark / #4ade80\n Packages Laravel, NestJS, Redis, Docker",
+      "sudo": "دسترسی داده شد. بیایید چیزی بسازیم — mgandomi.ir@gmail.com"
+    }
+  },
+  "about": {
+    "label": "۰۱. درباره",
+    "info": {
+      "location": "موقعیت",
+      "email": "ایمیل",
+      "phone": "تلفن",
+      "website": "وب‌سایت",
+      "focus": "تمرکز",
+      "status": "وضعیت",
+      "emailValue": "mgandomi.ir@gmail.com",
+      "phoneValue": "+98 938 931 8493",
+      "websiteValue": "mgandomi.ir"
+    }
+  },
+  "experience": {
+    "label": "۰۲. تجربه",
+    "title": "جاهایی که کار کرده‌ام",
+    "current": "فعلی"
+  },
+  "projects": {
+    "label": "۰۳. پروژه‌ها",
+    "viewScreenshot": "مشاهده تصویر {{name}}"
+  },
+  "skills": {
+    "label": "۰۴. مهارت‌ها",
+    "title": "فناوری‌هایی که با آن‌ها کار می‌کنم",
+    "levels": {
+      "senior": "ارشد",
+      "mid": "متوسط",
+      "beginner": "مبتدی"
+    }
+  },
+  "education": {
+    "label": "۰۵. تحصیلات",
+    "title": "تحصیلات"
+  },
+  "languages": {
+    "label": "۰۶. زبان‌ها",
+    "title": "زبان‌ها"
+  },
+  "blog": {
+    "label": "۰۷. وبلاگ",
+    "readMore": "ادامه مطلب",
+    "readMoreArrow": "←",
+    "readTime": "{{minutes}} دقیقه مطالعه",
+    "backHome": "بازگشت به خانه",
+    "notFound": "مطلب یافت نشد"
+  },
+  "contact": {
+    "label": "۰۸. تماس",
+    "socials": {
+      "email": "ایمیل",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "website": "وب‌سایت"
+    }
+  },
+  "footer": {
+    "designedBy": "طراحی و ساخت توسط"
+  }
+}

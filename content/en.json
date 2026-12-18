@@ -1,0 +1,201 @@
+{
+  "description": "Mehdi Gandomi builds web applications and mobile app APIs with Laravel, PHP and Node.js. Explore full-stack projects, code examples and technical articles.",
+  "hero": {
+    "greeting": "Hello, world.",
+    "roles": [
+      "Full-Stack Web Developer",
+      "Backend Developer",
+      "Laravel Specialist",
+      "PHP Engineer",
+      "API Architect",
+      "Node.js Developer"
+    ],
+    "bio": "I’m Mehdi Gandomi, a full-stack web developer based in Birjand, Iran. I build web applications and APIs for mobile apps, mostly with Laravel, PHP and Node.js.",
+    "viewProjects": "View Projects",
+    "contactMe": "Contact Me"
+  },
+  "about": {
+    "title": "From the web interface to the mobile API",
+    "p1": "On Vcathlab, I worked on both the Vue.js interface and the Laravel backend for a medical web application. At Iranyol, I built the API that synchronized product data from Trendyol.",
+    "p2": "Bazar3d combines a Laravel marketplace with Flutter apps for buyers, sellers and couriers. In projects like this, each app needs a different view of the same order.",
+    "p3": "I also work with React and Python, and use Docker and Linux to run web services.",
+    "locationValue": "Birjand, Iran",
+    "focusValue": "Backend · APIs · DevOps",
+    "statusValue": "Open to opportunities"
+  },
+  "jobs": [
+    {
+      "company": "AIHUB",
+      "role": "Back End Developer",
+      "period": "Oct 2021 — May 2026",
+      "current": false,
+      "description": "Worked as a full-stack developer on AI-powered web applications and backend services.",
+      "stack": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Redis"
+      ]
+    },
+    {
+      "company": "Iracode",
+      "role": "Back End Developer",
+      "period": "Sep 2015 — Present",
+      "current": true,
+      "description": "Full-stack development across a variety of client projects — from architecture to deployment.",
+      "stack": [
+        "Laravel",
+        "PHP",
+        "REST APIs",
+        "Linux"
+      ]
+    },
+    {
+      "company": "Self-employed",
+      "role": "Web Developer",
+      "period": "Jan 2015 — Nov 2018",
+      "current": false,
+      "description": "Freelance web development for clients: e-commerce sites, business tools and content platforms.",
+      "stack": [
+        "PHP",
+        "HTML/CSS",
+        "JavaScript",
+        "MySQL"
+      ]
+    },
+    {
+      "company": "OK Advertising",
+      "role": "Full-stack Developer",
+      "period": "Jan 2020 — May 2025",
+      "current": false,
+      "description": "Part-time full-stack development for an Oman-based advertising group (remote).",
+      "stack": [
+        "Full-stack",
+        "Remote"
+      ]
+    },
+    {
+      "company": "Meshkat",
+      "role": "Backend Developer",
+      "period": "Feb 2018 — Apr 2025",
+      "current": false,
+      "description": "Built a real-estate management platform for agencies to list and manage sale, rent, lease and construction-partnership properties (Mashhad).",
+      "stack": [
+        "Backend",
+        "Real Estate"
+      ]
+    },
+    {
+      "company": "Mobtakeran Salamat Fakher",
+      "role": "Software Support",
+      "period": "Jan 2023 — Apr 2026",
+      "current": false,
+      "description": "Software support and backend development for the vcathlab.com platform (Tehran).",
+      "stack": [
+        "Backend",
+        "Support"
+      ]
+    },
+    {
+      "company": "Kröller M&A",
+      "role": "Full-Stack Developer",
+      "period": "Jul 2026 — Oct 2026",
+      "current": false,
+      "description": "Redesigning the Kröller platform for buying and selling companies (Netherlands).",
+      "stack": [
+        "Full-Stack",
+        "Web App"
+      ]
+    }
+  ],
+  "projectsTitle": "Things I've built",
+  "groups": [
+    {
+      "group": "Backend",
+      "skills": [
+        {
+          "name": "Laravel",
+          "level": 90
+        },
+        {
+          "name": "PHP",
+          "level": 90
+        },
+        {
+          "name": "Node.js",
+          "level": 60
+        },
+        {
+          "name": "Python",
+          "level": 60
+        },
+        {
+          "name": "Django",
+          "level": 30
+        }
+      ]
+    },
+    {
+      "group": "Frontend",
+      "skills": [
+        {
+          "name": "Vue.js",
+          "level": 60
+        },
+        {
+          "name": "JavaScript",
+          "level": 60
+        },
+        {
+          "name": "React.js",
+          "level": 60
+        }
+      ]
+    },
+    {
+      "group": "Infrastructure & Tools",
+      "skills": [
+        {
+          "name": "Linux",
+          "level": 60
+        },
+        {
+          "name": "Linux Sysadmin",
+          "level": 30
+        },
+        {
+          "name": "Docker",
+          "level": 30
+        },
+        {
+          "name": "VOIP & Issabel",
+          "level": 30
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor's degree",
+      "school": "Ebnehesam",
+      "period": "Sep 2018 — Sep 2020"
+    },
+    {
+      "degree": "Associate's degree",
+      "school": "Montazeri Technical College of Mashhad",
+      "period": "Jan 2016 — Jan 2018"
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Mid level"
+    }
+  ],
+  "blogTitle": "Writing about development",
+  "contact": {
+    "title": "Let's work together.",
+    "description": "I'm currently open to new backend opportunities — whether that's a full-time role, freelance contract, or an interesting collaboration. If you want to build something or just say hi, my inbox is open.",
+    "sayHello": "Say Hello"
+  }
+}

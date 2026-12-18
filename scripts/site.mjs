@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { once } from 'node:events';
-import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import MarkdownIt from 'markdown-it';
@@ -11,18 +11,8 @@ const docs = join(root, 'docs');
 const content = join(root, 'content', 'articles');
 const origin = 'https://mgandomi.ir';
 const languages = ['en', 'fa'];
-const identity = {
-  en: {
-    name: 'Mehdi Gandomi',
-    role: 'Backend Developer',
-    description: 'Mehdi Gandomi is a backend developer working with Laravel, PHP, Node.js and Python. Explore his projects, experience and technical articles.',
-  },
-  fa: {
-    name: 'مهدی گندمی',
-    role: 'برنامه‌نویس بک‌اند',
-    description: 'رزومه، نمونه‌کارها و مقاله‌های مهدی گندمی، برنامه‌نویس بک‌اند با تمرکز بر Laravel، PHP، Node.js و Python.',
-  },
-};
+const identity = {};
+const copies = {};
 const mime = {
   '.css': 'text/css',
   '.js': 'application/javascript',
@@ -44,6 +34,64 @@ function route(language, slug) {
   return base + (slug ? `/blog/${slug}/` : '/');
 }
 
+async function readContent(name) {
+  return JSON.parse(await readFile(join(root, 'content', `${name}.json`), 'utf8'));
+}
+
+async function loadPortfolio(articles) {
+  const { items } = await readContent('projects');
+  const names = new Set();
+  for (const project of items) {
+    const { name, link, image, stack } = project;
+    if (!name?.trim() || names.has(name) || !Array.isArray(stack) || !stack.length) {
+      throw new Error(`Check project name and technologies: ${name}`);
+    }
+    names.add(name);
+    if (link && !['https:', 'http:'].includes(new URL(link).protocol)) throw new Error(`Invalid link: ${name}`);
+    if (image) {
+      if (!/^\/(uploads|projects)\/[^/\\]+\.(png|jpe?g|gif|svg|webp|avif)$/i.test(image)) {
+        throw new Error(`Select a local image for ${name}`);
+      }
+      await access(join(docs, image));
+    }
+    for (const lang of languages) {
+      const { tagline, description, period } = project[lang] ?? {};
+      if (![tagline, description, period].every(value => value?.trim())) throw new Error(`Incomplete ${lang} project: ${name}`);
+    }
+  }
+  for (const lang of languages) {
+    const page = await readContent(lang);
+    const copy = await readContent(`ui-${lang}`);
+    const name = lang === 'fa' ? 'مهدی گندمی' : 'Mehdi Gandomi';
+    const role = page.hero.roles[0];
+    if (!role?.trim() || !page.description?.trim() || !page.hero.bio?.trim()) throw new Error(`Incomplete ${lang} profile`);
+    identity[lang] = { name, role, description: page.description };
+    const { locationValue, focusValue, statusValue, ...about } = page.about;
+    Object.assign(copy.about.info, { locationValue, focusValue, statusValue });
+    Object.assign(copy.about, about);
+    Object.assign(copy.hero, page.hero);
+    Object.assign(copy.contact, page.contact);
+    copy.experience.jobs = page.jobs;
+    copy.skills.groups = page.groups;
+    copy.education.items = page.education;
+    copy.languages.items = page.languages;
+    copy.blog.title = page.blogTitle;
+    copy.projects.title = page.projectsTitle;
+    copy.projects.items = items.map(({ name, link, image, stack, ...translations }) => ({
+      name, link, image, stack, ...translations[lang],
+    }));
+    Object.assign(copy.hero.terminal, {
+      about: page.hero.bio, location: locationValue, status: statusValue,
+      whoami: [name, role, focusValue, locationValue, statusValue].join('\n'),
+      projects: copy.projects.items.map(p => `→ ${p.name} — ${p.tagline}`).join('\n'),
+      experience: page.jobs.map(j => `→ ${j.company} — ${j.role} (${j.period})`).join('\n'),
+      skills: page.groups.map(g => `${g.group}: ${g.skills.map(s => s.name).join(', ')}`).join('\n'),
+      blog: articles.filter(a => a[lang]).map(a => `→ ${a[lang].title}`).join('\n'),
+    });
+    copies[lang] = copy;
+  }
+}
+
 async function loadArticles() {
   const files = (await readdir(content)).filter((file) => file.endsWith('.json'));
   const articles = [];
@@ -54,7 +102,8 @@ async function loadArticles() {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || file !== `${slug}.json`) {
       throw new Error(`${file}: the URL slug must match the filename.`);
     }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isInteger(readTime) || readTime < 1) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) ||
+        new Date(date).toISOString().slice(0, 10) !== date || !Number.isInteger(readTime) || readTime < 1) {
       throw new Error(`${file}: enter a date and a positive reading time.`);
     }
     const article = { slug, date, readTime };
@@ -91,11 +140,13 @@ function metadata(language, article) {
     url: `${origin}/`,
     image: `${origin}/avatar.png`,
     jobTitle: identity.en.role,
+    knowsAbout: ['Web development', 'Backend development', 'Mobile app APIs', 'Laravel', 'PHP', 'Node.js', 'Vue.js', 'React'],
     sameAs: ['https://github.com/mehdi-gandomi', 'https://www.linkedin.com/in/mehdi-gandomi/'],
   };
   const schema = article ? {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
+    url,
     mainEntityOfPage: url,
     headline: article[language].title,
     description: summary,
@@ -113,6 +164,7 @@ function metadata(language, article) {
   const tags = [
     `<title>${escapeHtml(title)}</title>`,
     `<meta name="description" content="${escapeHtml(summary)}">`,
+    `<meta name="author" content="${name}">`,
     `<link rel="canonical" href="${url}">`,
   ];
   if (translated) {
@@ -126,13 +178,31 @@ function metadata(language, article) {
     `<meta property="og:title" content="${escapeHtml(title)}">`,
     `<meta property="og:description" content="${escapeHtml(summary)}">`,
   );
-  if (!article) tags.push(`<meta property="og:image" content="${person.image}">`);
+  tags.push(`<meta property="og:image" content="${person.image}">`);
   tags.push(`<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`);
   return tags.join('\n    ');
 }
 
 function pageHtml(template, language, article, snapshot = '') {
+  // Navigation reloads the document. Only send the cards or the current post.
+  const data = (article ? [article] : articles.filter(item => item[language])).map(item => {
+    const { slug, date, readTime } = item;
+    const { title, excerpt, html } = item[language];
+    const other = language === 'fa' ? 'en' : 'fa';
+    return {
+      slug, date, readTime,
+      [language]: article ? { title, html: snapshot ? undefined : html } : { title, excerpt },
+      [other]: article && Boolean(item[other]),
+    };
+  });
+  const { nav, blog, footer } = copies[language];
+  const script = [
+    `window.portfolioArticles = ${JSON.stringify(data)};`,
+    article && snapshot && `window.portfolioArticles[0].${language}.html = document.querySelector('.article-body').innerHTML;`,
+    `window.portfolioCopy = ${JSON.stringify(article ? { nav, blog, footer } : copies[language])};`,
+  ].filter(Boolean).join('\n').replaceAll('<', '\\u003c');
   return template
+    .replace('<!-- page data -->', () => script)
     .replace('lang="en" dir="ltr"', language === 'fa' ? 'lang="fa" dir="rtl"' : 'lang="en" dir="ltr"')
     .replace('<!-- metadata -->', () => metadata(language, article))
     .replace('<!-- content -->', () => snapshot)
@@ -155,7 +225,7 @@ async function launchBrowser() {
 
 async function capture(page, url, language, article) {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
-  const heading = page.locator('#root h1');
+  const heading = page.locator(article ? 'article > h1' : '#hero h1');
   await heading.waitFor({ state: 'attached' });
   const expected = article?.[language].title ?? identity[language].name;
   if (await heading.textContent() !== expected) {
@@ -197,13 +267,13 @@ async function removeOldArticles(validPaths) {
         if (error.code === 'ENOENT') return '';
         throw error;
       });
-      if (previous.startsWith(`<!doctype html>\n${marker}`)) await unlink(file);
+      if (previous.replace('\r\n', '\n').startsWith(`<!doctype html>\n${marker}`)) await unlink(file);
     }
   }
 }
 
 const articles = await loadArticles();
-const articleScript = `window.portfolioArticles = ${JSON.stringify(articles)};\n`;
+await loadPortfolio(articles);
 const template = await readFile(new URL('./page.html', import.meta.url), 'utf8');
 const paths = new Map();
 for (const language of languages) {
@@ -216,8 +286,8 @@ for (const language of languages) {
 const server = createServer(async (request, response) => {
   try {
     const path = new URL(request.url, origin).pathname;
-    if (path === '/assets/articles.js') {
-      response.writeHead(200, { 'Content-Type': mime['.js'] }).end(articleScript);
+    if (generated.has(path)) {
+      response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(generated.get(path));
     } else if (paths.has(path)) {
       const { language, article } = paths.get(path);
       response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(pageHtml(template, language, article));
@@ -242,6 +312,22 @@ try {
     for (const [path, { language, article }] of paths) {
       const snapshot = await capture(page, local + path, language, article);
       generated.set(path, pageHtml(template, language, article, snapshot));
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.locator('.prerendered').waitFor({ state: 'detached' });
+      if (article) {
+        const body = await page.locator('.article-body').innerHTML();
+        if (!body.trim() || !snapshot.includes(body)) throw new Error(`${path}: article changed after reload`);
+      } else {
+        const titles = await page.locator('#projects h3').allTextContents();
+        const expected = copies[language].projects.items.map(item => item.name);
+        if (JSON.stringify(titles) !== JSON.stringify(expected)) throw new Error(`${path}: incorrect project list`);
+        for (const item of articles.filter(item => item[language])) {
+          const href = route(language, item.slug);
+          if (!snapshot.includes(`href="${href}"`) || !await page.locator(`#blog a[href="${href}"]`).count()) {
+            throw new Error(`${path}: missing link to ${href}`);
+          }
+        }
+      }
     }
   } finally {
     await browser.close();
@@ -256,7 +342,6 @@ for (const [path, html] of generated) {
   await writeFile(join(directory, 'index.html'), html);
 }
 await removeOldArticles(paths);
-await writeFile(join(docs, 'assets', 'articles.js'), articleScript);
 
 const urls = [...paths.keys()].map((path) => `  <url><loc>${origin + path}</loc></url>`);
 await writeFile(join(docs, 'sitemap.xml'), [

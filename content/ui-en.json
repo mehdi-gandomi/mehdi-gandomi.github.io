@@ -1,0 +1,176 @@
+{
+  "nav": {
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "skills": "Skills",
+    "education": "Education",
+    "languages": "Languages",
+    "blog": "Blog",
+    "contact": "Contact",
+    "menu": "Menu",
+    "language": "Language"
+  },
+  "hero": {
+    "terminal": {
+      "title": "visitor@portfolio — bash",
+      "prompt": "visitor@portfolio:~$",
+      "hint": "type help",
+      "inputLabel": "Terminal command input",
+      "open": "Open terminal",
+      "close": "Close terminal",
+      "minimize": "Minimize terminal",
+      "boot": [
+        "→ booting portfolio shell v1.0...",
+        "→ connection established. type 'help' to explore."
+      ],
+      "help": {
+        "title": "Available commands:",
+        "rows": [
+          [
+            "help",
+            "Show all commands"
+          ],
+          [
+            "about",
+            "Short bio"
+          ],
+          [
+            "whoami",
+            "Quick identity card"
+          ],
+          [
+            "skills",
+            "Tech stack summary"
+          ],
+          [
+            "experience",
+            "Work history"
+          ],
+          [
+            "projects",
+            "Highlighted builds"
+          ],
+          [
+            "blog",
+            "Latest writing"
+          ],
+          [
+            "contact",
+            "How to reach me"
+          ],
+          [
+            "social",
+            "GitHub, LinkedIn, email"
+          ],
+          [
+            "status",
+            "Availability"
+          ],
+          [
+            "location",
+            "Where I'm based"
+          ],
+          [
+            "stack",
+            "Core technologies"
+          ],
+          [
+            "ls",
+            "List site sections"
+          ],
+          [
+            "goto <section>",
+            "Scroll to a section"
+          ],
+          [
+            "neofetch",
+            "System info card"
+          ],
+          [
+            "history",
+            "Command history"
+          ],
+          [
+            "clear",
+            "Clear terminal"
+          ],
+          [
+            "sudo hire-me",
+            "Easter egg"
+          ]
+        ]
+      },
+      "contact": "email:   mgandomi.ir@gmail.com\nphone:   +98 938 931 8493\nweb:     https://mgandomi.ir\nSay hello — I reply to interesting messages.",
+      "social": "GitHub:   https://github.com/mehdi-gandomi\nLinkedIn: https://linkedin.com/in/mehdi-gandomi\nEmail:    mgandomi.ir@gmail.com",
+      "stack": "Primary:  Laravel + PHP\nAlso:     Node.js, Python, Vue.js, React.js\nOps:      Linux, Docker, VOIP & Issabel",
+      "lsHint": "hint: goto <section>  e.g. goto contact",
+      "goto": "navigating to #{{section}} ...",
+      "gotoUnknown": "unknown section. try: about, experience, projects, skills, education, languages, blog, contact",
+      "unknown": "command not found: {{cmd}} — type 'help'",
+      "historyEmpty": "(no command history yet)",
+      "neofetch": "       mgandomi@portfolio\n       ─────────────────────\n OS     Portfolio Shell 1.0\n Host   mgandomi.ir\n Kernel Laravel/PHP 10+\n Uptime 10+ years coding\n Shell  visitor@portfolio\n Theme  dark / #4ade80\n Packages Laravel, NestJS, Redis, Docker",
+      "sudo": "permission granted. let's build something — mgandomi.ir@gmail.com"
+    }
+  },
+  "about": {
+    "label": "01. About",
+    "info": {
+      "location": "Location",
+      "email": "Email",
+      "phone": "Phone",
+      "website": "Website",
+      "focus": "Focus",
+      "status": "Status",
+      "emailValue": "mgandomi.ir@gmail.com",
+      "phoneValue": "+98 938 931 8493",
+      "websiteValue": "mgandomi.ir"
+    }
+  },
+  "experience": {
+    "label": "02. Experience",
+    "title": "Where I've worked",
+    "current": "CURRENT"
+  },
+  "projects": {
+    "label": "03. Projects",
+    "viewScreenshot": "View {{name}} screenshot"
+  },
+  "skills": {
+    "label": "04. Skills",
+    "title": "Technologies I work with",
+    "levels": {
+      "senior": "Senior",
+      "mid": "Mid",
+      "beginner": "Beginner"
+    }
+  },
+  "education": {
+    "label": "05. Education",
+    "title": "Education"
+  },
+  "languages": {
+    "label": "06. Languages",
+    "title": "Languages"
+  },
+  "blog": {
+    "label": "07. Blog",
+    "readMore": "Read more",
+    "readMoreArrow": "→",
+    "readTime": "{{minutes}} min read",
+    "backHome": "Back to home",
+    "notFound": "Post not found"
+  },
+  "contact": {
+    "label": "08. Contact",
+    "socials": {
+      "email": "Email",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "website": "Website"
+    }
+  },
+  "footer": {
+    "designedBy": "Designed & built by"
+  }
+}
