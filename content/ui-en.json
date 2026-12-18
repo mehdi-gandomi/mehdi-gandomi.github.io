@@ -167,6 +167,9 @@
       "email": "Email",
       "github": "GitHub",
       "linkedin": "LinkedIn",
+      "instagram": "Instagram",
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
       "website": "Website"
     }
   },

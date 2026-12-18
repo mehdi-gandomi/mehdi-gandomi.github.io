@@ -141,7 +141,7 @@ function metadata(language, article) {
     image: `${origin}/avatar.png`,
     jobTitle: identity.en.role,
     knowsAbout: ['Web development', 'Backend development', 'Mobile app APIs', 'Laravel', 'PHP', 'Node.js', 'Vue.js', 'React'],
-    sameAs: ['https://github.com/mehdi-gandomi', 'https://www.linkedin.com/in/mehdi-gandomi/'],
+    sameAs: ['https://github.com/mehdi-gandomi', 'https://www.linkedin.com/in/mehdi-gandomi/', 'https://www.instagram.com/mgandomi.ir/', 'https://t.me/mehdigandomi'],
   };
   const schema = article ? {
     '@context': 'https://schema.org',
