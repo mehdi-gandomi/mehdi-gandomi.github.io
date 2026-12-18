@@ -1,0 +1,15 @@
+{
+  "slug": "redis-caching-patterns",
+  "date": "2025-02-08",
+  "readTime": 4,
+  "en": {
+    "title": "Redis Caching Patterns for Backend Services",
+    "excerpt": "Cache-aside, TTL strategy, and invalidation approaches that work in real Laravel and Node projects.",
+    "body": "Caching is easy to add and hard to get right. The cache-aside pattern — read from cache, on miss load from DB and populate — remains the default for good reason.\n\nChoose TTL based on how stale your users can tolerate data. Catalog listings might live for minutes; user session flags might need seconds. Document the trade-off per key namespace.\n\nInvalidation beats guessing TTL when correctness matters. Tag-based cache flush in Laravel, or explicit key deletion on write paths, prevents serving outdated inventory or permissions.\n\nWatch memory and hot keys. A single unbounded list or JSON blob can evict everything else. Use Redis memory policies and monitor hit rate — a cache that always misses is just latency.\n\nTreat Redis as a performance layer, not a source of truth. Persistence and backups are for recovery, not for skipping your primary database design."
+  },
+  "fa": {
+    "title": "الگوهای کش Redis برای سرویس‌های بک‌اند",
+    "excerpt": "Cache-aside، استراتژی TTL و باطل‌سازی کش در پروژه‌های واقعی Laravel و Node.",
+    "body": "اضافه کردن کش آسان است؛ درست پیاده‌سازی کردنش سخت. الگوی cache-aside — خواندن از کش، در miss بارگذاری از DB و پر کردن کش — همچنان پیش‌فرض مناسب است.\n\nTTL را بر اساس تحمل کاربر به داده کهنه انتخاب کنید. لیست محصولات شاید چند دقیقه بماند؛ پرچم session کاربر شاید چند ثانیه. trade-off هر namespace را مستند کنید.\n\nوقتی صحت مهم است، invalidation بهتر از حدس TTL است. flush بر اساس tag در Laravel یا حذف صریح key در مسیر write، موجودی یا permission کهنه را نشان نمی‌دهد.\n\nحافظه و hot key را رصد کنید. یک لیست یا JSON بدون bound می‌تواند بقیه را evict کند. policy حافظه Redis و hit rate را ببینید — کش همیشه miss فقط latency اضافه می‌کند.\n\nRedis لایه عملکرد است نه source of truth. persistence و backup برای بازیابی است، نه جایگزین طراحی دیتابیس اصلی."
+  }
+}

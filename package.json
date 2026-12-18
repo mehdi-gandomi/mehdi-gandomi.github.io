@@ -1,0 +1,16 @@
+{
+  "name": "mgandomi-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/site.mjs",
+    "editor": "node scripts/editor.mjs",
+    "publish": "node scripts/publish.mjs"
+  },
+  "devDependencies": {
+    "decap-cms": "3.20.0",
+    "decap-server": "3.12.1",
+    "markdown-it": "15.1.0",
+    "playwright-core": "1.66.1"
+  }
+}

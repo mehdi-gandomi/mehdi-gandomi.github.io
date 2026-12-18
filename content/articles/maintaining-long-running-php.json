@@ -1,0 +1,15 @@
+{
+  "slug": "maintaining-long-running-php",
+  "date": "2025-01-15",
+  "readTime": 6,
+  "en": {
+    "title": "Lessons from Maintaining Long-Running PHP Codebases",
+    "excerpt": "What a decade of Laravel maintenance taught me about upgrades, debt, and team velocity.",
+    "body": "Long-lived PHP projects do not fail on syntax — they fail on coupling. Hidden dependencies between modules make every Laravel upgrade a archaeology expedition.\n\nInvest in automated tests around critical paths first: checkout, auth, billing, integrations. You do not need 100% coverage; you need confidence where money moves.\n\nUpgrade PHP and framework versions on a schedule, not when security forces your hand. Small incremental jumps beat a two-major-version leap every three years.\n\nReplace copy-paste with shared packages only when the duplication is real and stable. Premature extraction creates versioning pain across repos.\n\nDocument the weird stuff: cron jobs, queue workers, manual SQL fixes. Future you — or the next developer — will thank you when production behaves differently from staging."
+  },
+  "fa": {
+    "title": "درس‌های نگهداری کدبیس PHP قدیمی",
+    "excerpt": "یک دهه نگهداری Laravel: ارتقا، بدهی فنی و سرعت تیم.",
+    "body": "پروژه‌های PHP قدیمی معمولاً روی syntax شکست نمی‌خورند — روی coupling. وابستگی پنهان بین ماژول‌ها هر upgrade Laravel را به حفاری تبدیل می‌کند.\n\nاول روی مسیرهای حیاتی تست خودکار بگذارید: checkout، auth، billing، integration. ۱۰۰٪ coverage لازم نیست؛ جایی که پول جابه‌جا می‌شود اطمینان لازم است.\n\nPHP و framework را طبق برنامه ارتقا دهید، نه وقتی امنیت مجبورتان می‌کند. پرش‌های کوچک بهتر از دو major version یک‌جا هر چند سال است.\n\ncopy-paste را فقط وقتی به package مشترک تبدیل کنید که تکرار واقعی و پایدار است. استخراج زودهنگام versioning در چند repo دردسر می‌سازد.\n\nچیزهای عجیب را مستند کنید: cron، queue worker، SQL دستی. خود آینده‌تان — یا dev بعدی — وقتی production مثل staging نیست تشکر می‌کند."
+  }
+}

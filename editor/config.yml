@@ -1,0 +1,47 @@
+backend:
+  name: git-gateway
+
+local_backend:
+  url: http://127.0.0.1:8082/api/v1
+  allowed_hosts: [127.0.0.1]
+
+media_folder: docs/uploads
+public_folder: /uploads
+site_url: https://mgandomi.ir
+display_url: https://mgandomi.ir
+
+collections:
+  - name: articles
+    label: Articles
+    label_singular: Article
+    folder: content/articles
+    create: true
+    format: json
+    identifier_field: slug
+    slug: "{{fields.slug}}"
+    summary: "{{fields.slug}}"
+    sortable_fields: [date, slug]
+    fields:
+      - label: URL slug
+        name: slug
+        widget: string
+        hint: Use lowercase English letters, numbers and hyphens. Keep this value after publishing.
+        pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Use lowercase English letters, numbers and hyphens."]
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: Reading time in minutes, name: readTime, widget: number, value_type: int, min: 1, default: 5 }
+      - label: English
+        name: en
+        widget: object
+        required: false
+        fields:
+          - { label: Title, name: title, widget: string, required: false }
+          - { label: Summary, name: excerpt, widget: text, required: false }
+          - { label: Article, name: body, widget: markdown, required: false }
+      - label: فارسی
+        name: fa
+        widget: object
+        required: false
+        fields:
+          - { label: عنوان, name: title, widget: string, required: false }
+          - { label: خلاصه, name: excerpt, widget: text, required: false }
+          - { label: متن مقاله, name: body, widget: markdown, required: false }
