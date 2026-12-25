@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 
 /**
  * GitHub Pages serves the same docs/404.html for every unknown URL, in both
@@ -46,18 +45,18 @@ export default function NotFoundPage() {
             marginTop: '2.5rem',
           }}
         >
-          <Link to="/" hrefLang="en" className="notfound-link">
+          <a href="/" hrefLang="en" className="notfound-link">
             Home
-          </Link>
-          <Link to="/blog/" hrefLang="en" className="notfound-link">
+          </a>
+          <a href="/blog/" hrefLang="en" className="notfound-link">
             Blog
-          </Link>
-          <Link to="/fa/" hrefLang="fa" className="notfound-link">
+          </a>
+          <a href="/fa/" hrefLang="fa" className="notfound-link">
             خانه
-          </Link>
-          <Link to="/fa/blog/" hrefLang="fa" className="notfound-link">
+          </a>
+          <a href="/fa/blog/" hrefLang="fa" className="notfound-link">
             وبلاگ
-          </Link>
+          </a>
         </nav>
       </main>
     </div>

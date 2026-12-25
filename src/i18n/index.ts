@@ -1,8 +1,4 @@
-import i18n from 'i18next'
-import { initReactI18next } from 'react-i18next'
-import en from './locales/en.json'
-import fa from './locales/fa.json'
-import { alternatePath, langFromPath, type Lang } from '../data/site'
+import { alternatePath, langFromPath, loadFallbackArticles, type Lang } from '../data/site'
 
 export type { Lang }
 
@@ -11,51 +7,38 @@ export function normalizeLang(lang: string | undefined): Lang {
   return lang.toLowerCase().startsWith('fa') ? 'fa' : 'en'
 }
 
-export function getCurrentLang(): Lang {
-  return normalizeLang(i18n.resolvedLanguage || i18n.language)
-}
+// Language comes from the URL (`/fa/...` is Persian). The generator injects
+// window.portfolioCopy with the current content/*.json texts for that
+// language, so production pages need no translation library and no bundled
+// locale texts. The bundled locales are loaded lazily, only as a fallback
+// for local development (`npm run dev`) where nothing is injected.
+const initialLang = langFromPath(window.location.pathname)
 
 export function applyDocumentLang(lang: Lang) {
   document.documentElement.lang = lang
   document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr'
 }
+applyDocumentLang(initialLang)
 
 type JsonObject = Record<string, unknown>
 
-function deepMerge(base: JsonObject, override: JsonObject): JsonObject {
-  const result: JsonObject = { ...base }
-  for (const [key, value] of Object.entries(override)) {
-    const existing = result[key]
-    result[key] =
-      value && typeof value === 'object' && !Array.isArray(value) &&
-      existing && typeof existing === 'object' && !Array.isArray(existing)
-        ? deepMerge(existing as JsonObject, value as JsonObject)
-        : value
+let copy: JsonObject = window.portfolioCopy ?? {}
+
+export async function initI18n(): Promise<void> {
+  if (!window.portfolioCopy) {
+    const locale = initialLang === 'fa'
+      ? await import('./locales/fa.json')
+      : await import('./locales/en.json')
+    copy = locale.default as JsonObject
   }
-  return result
+  if (!window.portfolioArticles?.length) {
+    await loadFallbackArticles()
+  }
 }
 
-// Language comes from the URL (`/fa/...` is Persian). The generator injects
-// window.portfolioCopy with the current content/*.json texts for that
-// language; the bundled locales are only a fallback for local development.
-const initialLang = langFromPath(window.location.pathname)
-applyDocumentLang(initialLang)
-
-const bundled = { en, fa } as unknown as Record<Lang, JsonObject>
-const injectedCopy = window.portfolioCopy
-const resources = {
-  en: { translation: initialLang === 'en' && injectedCopy ? deepMerge(bundled.en, injectedCopy) : bundled.en },
-  fa: { translation: initialLang === 'fa' && injectedCopy ? deepMerge(bundled.fa, injectedCopy) : bundled.fa },
+export function getCurrentLang(): Lang {
+  return initialLang
 }
-
-i18n.use(initReactI18next).init({
-  resources,
-  lng: initialLang,
-  fallbackLng: 'en',
-  supportedLngs: ['en', 'fa'],
-  load: 'languageOnly',
-  interpolation: { escapeValue: false },
-})
 
 /** Switching language loads the same page in the other language. */
 export function setLanguage(lang: Lang) {
@@ -63,4 +46,25 @@ export function setLanguage(lang: Lang) {
   window.location.assign(alternatePath(window.location.pathname))
 }
 
-export default i18n
+type TOptions = Record<string, unknown> & { returnObjects?: boolean }
+
+export function t<T = string>(key: string, options?: TOptions): T {
+  let value: unknown = copy
+  for (const part of key.split('.')) {
+    if (!value || typeof value !== 'object') {
+      value = undefined
+      break
+    }
+    value = (value as JsonObject)[part]
+  }
+  if (typeof value === 'string' && options) {
+    return value.replace(/\{\{(\w+)\}\}/g, (match, name: string) =>
+      options[name] === undefined ? match : String(options[name]),
+    ) as T
+  }
+  return (value === undefined ? key : value) as T
+}
+
+export function useTranslation() {
+  return { t, i18n: { language: initialLang } }
+}

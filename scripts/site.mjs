@@ -270,13 +270,23 @@ function pageHtml(template, language, kind, article, snapshot = '') {
     };
   });
   const { nav, blog, footer } = copies[language];
-  const copy = kind === 'home' || kind === 'resume' ? copies[language] : { nav, blog, footer };
+  const copy = kind === 'home' || kind === 'resume'
+    ? copies[language]
+    : { nav, blog, footer, contact: { socials: copies[language].contact.socials } };
   const script = [
     `window.portfolioArticles = ${JSON.stringify(data)};`,
     kind === 'article' && snapshot && `window.portfolioArticles[0].${language}.html = document.querySelector('.article-body').innerHTML;`,
     `window.portfolioCopy = ${JSON.stringify(copy)};`,
   ].filter(Boolean).join('\n').replaceAll('<', '\\u003c');
+  const preloads = language === 'fa'
+    ? ['/assets/Vazirmatn-Regular-CtGL0YI-.woff2', '/assets/Vazirmatn-SemiBold-26ZP1ILp.woff2']
+    : ['/assets/fonts/inter-400.woff2', '/assets/fonts/inter-600.woff2'];
+  const preloadTags = preloads
+    .map(href => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin>`)
+    .concat(kind === 'home' ? ['<link rel="preload" href="/avatar.webp" as="image" type="image/webp" fetchpriority="high">'] : [])
+    .join('\n    ');
   return template
+    .replace('<!-- preload -->', () => preloadTags)
     .replace('<!-- page data -->', () => script)
     .replace('lang="en" dir="ltr"', language === 'fa' ? 'lang="fa" dir="rtl"' : 'lang="en" dir="ltr"')
     .replace('<!-- metadata -->', () => metadata(language, kind, article))

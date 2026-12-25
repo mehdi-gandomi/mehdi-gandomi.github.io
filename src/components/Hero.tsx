@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from '../i18n'
 import { Mail, ArrowDown } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './Icons'
 import HeroTerminal from './HeroTerminal'

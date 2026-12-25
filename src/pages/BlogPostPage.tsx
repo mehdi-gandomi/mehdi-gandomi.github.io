@@ -1,13 +1,12 @@
-import { Link, useParams } from 'react-router-dom'
 import type { MouseEvent } from 'react'
 import { ArrowLeft } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from '../i18n'
 import Nav from '../components/Nav'
 import { displayName, getArticle, homePath, type Lang } from '../data/site'
 import { BLOG_POST_MAX_WIDTH } from '../constants/layout'
 
 export default function BlogPostPage() {
-  const { slug } = useParams<{ slug: string }>()
+  const slug = window.location.pathname.match(/\/blog\/([^/]+)\/?$/)?.[1]
   const { t, i18n } = useTranslation()
   const lang: Lang = i18n.language === 'fa' ? 'fa' : 'en'
   const post = slug ? getArticle(lang, slug) : undefined
@@ -25,8 +24,8 @@ export default function BlogPostPage() {
           width: '100%',
         }}
       >
-        <Link
-          to={home}
+        <a
+          href={home}
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -43,7 +42,7 @@ export default function BlogPostPage() {
         >
           <ArrowLeft size={16} />
           {t('blog.backHome')}
-        </Link>
+        </a>
 
         {!post ? (
           <p style={{ color: '#888', fontSize: '1rem' }}>{t('blog.notFound')}</p>
@@ -83,9 +82,9 @@ export default function BlogPostPage() {
                 </h1>
 
                 <p className="article-byline">
-                  <Link to={lang === 'fa' ? '/fa/' : home} rel="author">
+                  <a href={lang === 'fa' ? '/fa/' : home} rel="author">
                     {displayName(lang)}
-                  </Link>
+                  </a>
                 </p>
 
                 <div

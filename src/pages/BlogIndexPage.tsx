@@ -1,5 +1,4 @@
-import { Link } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from '../i18n'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import { articlePath, blogIndexPath, getArticles, type Lang } from '../data/site'
@@ -47,9 +46,9 @@ export default function BlogIndexPage() {
           }}
         >
           {posts.map(post => (
-            <Link
+            <a
               key={post.slug}
-              to={articlePath(lang, post.slug)}
+              href={articlePath(lang, post.slug)}
               className="project-card"
               style={{ display: 'block' }}
             >
@@ -103,7 +102,7 @@ export default function BlogIndexPage() {
                   </>
                 )}
               </span>
-            </Link>
+            </a>
           ))}
         </div>
 
@@ -112,9 +111,9 @@ export default function BlogIndexPage() {
             RSS
           </a>
           {' · '}
-          <Link to={blogIndexPath(lang === 'fa' ? 'en' : 'fa')} hrefLang={lang === 'fa' ? 'en' : 'fa'} style={{ color: '#888' }}>
+          <a href={blogIndexPath(lang === 'fa' ? 'en' : 'fa')} hrefLang={lang === 'fa' ? 'en' : 'fa'} style={{ color: '#888' }}>
             {lang === 'fa' ? 'English blog' : 'وبلاگ فارسی'}
-          </Link>
+          </a>
         </p>
       </main>
       <Footer />

@@ -1,8 +1,7 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { ExternalLink, ZoomIn } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
-import Lightbox from 'yet-another-react-lightbox'
-import 'yet-another-react-lightbox/styles.css'
+import { useTranslation } from '../i18n'
+const ProjectLightbox = lazy(() => import('./ProjectLightbox'))
 import { useReveal } from '../hooks/useReveal'
 import { getProjectScreenshot } from '../data/projects'
 import { PAGE_MAX_WIDTH_WIDE } from '../constants/layout'
@@ -79,7 +78,10 @@ export default function Projects() {
                     src={screenshot}
                     alt={project.name}
                     className="project-screenshot"
+                    width={800}
+                    height={500}
                     loading="lazy"
+                    decoding="async"
                   />
                   <span className="project-screenshot-overlay">
                     <ZoomIn size={16} />
@@ -120,16 +122,15 @@ export default function Projects() {
         })}
       </div>
 
-      <Lightbox
-        open={lightboxIndex >= 0}
-        close={() => setLightboxIndex(-1)}
-        index={lightboxIndex}
-        slides={slides}
-        controller={{ closeOnBackdropClick: true }}
-        styles={{
-          container: { backgroundColor: 'rgba(0, 0, 0, 0.92)' },
-        }}
-      />
+      {lightboxIndex >= 0 && (
+        <Suspense fallback={null}>
+          <ProjectLightbox
+            index={lightboxIndex}
+            slides={slides}
+            onClose={() => setLightboxIndex(-1)}
+          />
+        </Suspense>
+      )}
     </section>
   )
 }

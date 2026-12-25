@@ -1,5 +1,3 @@
-import { blogPosts } from './blogs'
-
 export type Lang = 'en' | 'fa'
 
 export type SiteArticle = {
@@ -66,6 +64,22 @@ export function displayName(lang: Lang): string {
  * Articles injected by scripts/site.mjs from content/articles/*.json.
  * Falls back to the bundled posts so `npm run dev` works without the generator.
  */
+type FallbackPost = {
+  slug: string
+  date: string
+  readTime: number
+  en: { title: string; excerpt: string; content: string[] }
+  fa: { title: string; excerpt: string; content: string[] }
+}
+
+let fallbackPosts: FallbackPost[] = []
+
+/** Dev-only fallback posts, loaded lazily so they never ship to production pages. */
+export async function loadFallbackArticles(): Promise<void> {
+  const { blogPosts } = await import('./blogs')
+  fallbackPosts = blogPosts
+}
+
 export function getArticles(lang: Lang): SiteArticle[] {
   const injected = typeof window !== 'undefined' ? window.portfolioArticles : undefined
   if (injected?.length) {
@@ -82,7 +96,7 @@ export function getArticles(lang: Lang): SiteArticle[] {
       }]
     })
   }
-  return blogPosts.map(post => ({
+  return fallbackPosts.map(post => ({
     slug: post.slug,
     date: post.date,
     readTime: post.readTime,

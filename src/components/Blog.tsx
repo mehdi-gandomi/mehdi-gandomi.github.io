@@ -1,5 +1,4 @@
-import { Link } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from '../i18n'
 import { articlePath, blogIndexPath, getArticles, type Lang } from '../data/site'
 import { useReveal } from '../hooks/useReveal'
 import { PAGE_MAX_WIDTH } from '../constants/layout'
@@ -46,9 +45,9 @@ export default function Blog() {
       >
         {posts.map(post => {
           return (
-            <Link
+            <a
               key={post.slug}
-              to={articlePath(lang, post.slug)}
+              href={articlePath(lang, post.slug)}
               className="project-card"
               style={{ display: 'block' }}
             >
@@ -111,14 +110,14 @@ export default function Blog() {
                   </>
                 )}
               </span>
-            </Link>
+            </a>
           )
         })}
       </div>
 
       <p style={{ marginTop: '2rem' }}>
-        <Link
-          to={blogIndexPath(lang)}
+        <a
+          href={blogIndexPath(lang)}
           style={{
             fontFamily: "'JetBrains Mono', monospace",
             fontSize: '0.75rem',
@@ -127,7 +126,7 @@ export default function Blog() {
           }}
         >
           {t('blog.viewAll')} {t('blog.readMoreArrow')}
-        </Link>
+        </a>
       </p>
     </section>
   )

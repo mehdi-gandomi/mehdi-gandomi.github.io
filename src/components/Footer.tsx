@@ -1,5 +1,4 @@
-import { Link } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from '../i18n'
 import { blogIndexPath, type Lang } from '../data/site'
 
 export default function Footer() {
@@ -30,9 +29,9 @@ export default function Footer() {
           marginBottom: '1.25rem',
         }}
       >
-        <Link to={blogIndexPath(lang)} style={linkStyle}>
+        <a href={blogIndexPath(lang)} style={linkStyle}>
           {t('nav.blog')}
-        </Link>
+        </a>
         <a href={lang === 'fa' ? '/fa/feed.xml' : '/feed.xml'} style={linkStyle}>
           RSS
         </a>
