@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { access, mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import MarkdownIt from 'markdown-it';
 import { chromium } from 'playwright-core';
@@ -217,7 +218,7 @@ async function launchBrowser() {
     try {
       return await chromium.launch({ channel });
     } catch (error) {
-      if (!error.message.includes("Executable doesn't exist")) throw error;
+      if (!/Executable doesn't exist|is not found/.test(error.message)) throw error;
     }
   }
   throw new Error('Install Edge or Chrome, or run npx playwright-core install chromium.');
@@ -274,7 +275,14 @@ async function removeOldArticles(validPaths) {
 
 const articles = await loadArticles();
 await loadPortfolio(articles);
-const template = await readFile(new URL('./page.html', import.meta.url), 'utf8');
+// Cache-busting version for the fixed-name frontend bundle (assets/app.js|css).
+const assetHash = createHash('sha256');
+for (const asset of ['assets/app.js', 'assets/app.css']) {
+  assetHash.update(await readFile(join(docs, asset)));
+}
+const assetVersion = assetHash.digest('hex').slice(0, 8);
+const template = (await readFile(new URL('./page.html', import.meta.url), 'utf8'))
+  .replaceAll('<!-- asset-version -->', assetVersion);
 const paths = new Map();
 for (const language of languages) {
   paths.set(route(language), { language });

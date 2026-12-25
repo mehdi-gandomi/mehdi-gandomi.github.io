@@ -16,7 +16,8 @@ if (run('git', ['branch', '--show-current'], true) !== 'main') {
 }
 run('git', ['fetch', 'origin', 'main']);
 run('git', ['merge-base', '--is-ancestor', 'FETCH_HEAD', 'HEAD']);
-run(process.execPath, ['scripts/site.mjs']);
+// Full build: frontend bundle from src/, then the static generator.
+run(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', 'build']);
 run('git', ['add', '--', ...publication]);
 if (run('git', ['diff', '--cached', '--name-only', '--', ...publication], true)) {
   run('git', ['commit', '--only', '-m', 'Publish portfolio content', '--', ...publication]);
