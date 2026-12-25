@@ -1,6 +1,6 @@
 import { Mail, Globe } from 'lucide-react'
 import { useTranslation } from '../i18n'
-import { GithubIcon, LinkedinIcon } from './Icons'
+import { GithubIcon, LinkedinIcon, InstagramIcon, TelegramIcon, WhatsAppIcon } from './Icons'
 import { useReveal } from '../hooks/useReveal'
 import { PAGE_MAX_WIDTH } from '../constants/layout'
 
@@ -33,20 +33,20 @@ export default function Contact() {
       label: t('contact.socials.instagram'),
       value: lang === 'fa' ? '@mgandomi.ir — مهدی گندمی' : '@mgandomi.ir — Mehdi Gandomi',
       href: 'https://www.instagram.com/mgandomi.ir/',
-      icon: <span>IG</span>,
+      icon: <InstagramIcon size={18} />,
       wide: true,
     },
     {
       label: t('contact.socials.telegram'),
       value: 'mehdigandomi',
       href: 'https://t.me/mehdigandomi',
-      icon: <span>TG</span>,
+      icon: <TelegramIcon size={18} />,
     },
     {
       label: t('contact.socials.whatsapp'),
       value: '+98 938 931 8493',
       href: 'https://wa.me/989389318493',
-      icon: <span>WA</span>,
+      icon: <WhatsAppIcon size={18} />,
     },
     {
       label: t('contact.socials.website'),

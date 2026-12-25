@@ -278,6 +278,7 @@ export default function HeroTerminal({ heroRef }: HeroTerminalProps) {
 
   return (
     <div
+      dir="ltr"
       className={`hero-terminal-dock${showPanel ? ' is-open' : ''}${inHero ? ' is-visible' : ''}${isMobile ? ' is-mobile' : ' is-desktop'}`}
     >
       {showPanel && (
@@ -326,6 +327,7 @@ export default function HeroTerminal({ heroRef }: HeroTerminalProps) {
               </span>
               <input
                 ref={inputRef}
+                dir="ltr"
                 type="text"
                 className="hero-terminal-input"
                 value={input}
