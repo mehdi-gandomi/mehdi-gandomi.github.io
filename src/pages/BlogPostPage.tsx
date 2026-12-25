@@ -2,7 +2,7 @@ import type { MouseEvent } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { useTranslation } from '../i18n'
 import Nav from '../components/Nav'
-import { displayName, getArticle, homePath, type Lang } from '../data/site'
+import { displayName, getArticle, homePath, type Lang, localizeDigits } from '../data/site'
 import { BLOG_POST_MAX_WIDTH } from '../constants/layout'
 
 export default function BlogPostPage() {
@@ -32,7 +32,7 @@ export default function BlogPostPage() {
             gap: '0.5rem',
             fontFamily: "'JetBrains Mono', monospace",
             fontSize: '0.75rem',
-            color: '#666',
+            color: '#8f8f8f',
             letterSpacing: '0.05em',
             marginBottom: '2.5rem',
             transition: 'color 0.2s ease',
@@ -54,7 +54,7 @@ export default function BlogPostPage() {
                   style={{
                     fontFamily: "'JetBrains Mono', monospace",
                     fontSize: '0.72rem',
-                    color: '#555',
+                    color: '#8f8f8f',
                     letterSpacing: '0.04em',
                   }}
                 >
@@ -64,7 +64,7 @@ export default function BlogPostPage() {
                     day: 'numeric',
                   })}
                   {' · '}
-                  {t('blog.readTime', { minutes: post.readTime })}
+                  {t('blog.readTime', { minutes: localizeDigits(post.readTime, lang) })}
                 </time>
 
                 <h1

@@ -1,5 +1,5 @@
 import { useTranslation } from '../i18n'
-import { articlePath, blogIndexPath, getArticles, type Lang } from '../data/site'
+import { articlePath, blogIndexPath, getArticles, type Lang, localizeDigits } from '../data/site'
 import { useReveal } from '../hooks/useReveal'
 import { PAGE_MAX_WIDTH } from '../constants/layout'
 
@@ -56,7 +56,7 @@ export default function Blog() {
                 style={{
                   fontFamily: "'JetBrains Mono', monospace",
                   fontSize: '0.65rem',
-                  color: '#555',
+                  color: '#8f8f8f',
                   letterSpacing: '0.04em',
                 }}
               >
@@ -66,7 +66,7 @@ export default function Blog() {
                   day: 'numeric',
                 })}
                 {' · '}
-                {t('blog.readTime', { minutes: post.readTime })}
+                {t('blog.readTime', { minutes: localizeDigits(post.readTime, lang) })}
               </time>
 
               <h3
@@ -83,7 +83,7 @@ export default function Blog() {
 
               <p
                 style={{
-                  color: '#666',
+                  color: '#8f8f8f',
                   fontSize: '0.85rem',
                   lineHeight: 1.7,
                   marginBottom: '1rem',

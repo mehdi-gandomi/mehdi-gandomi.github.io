@@ -158,12 +158,12 @@ export default function Hero() {
 
             <div style={{ display: 'flex', gap: '0.75rem', marginInlineStart: 4 }}>
               {[
-                { href: 'https://github.com/mehdi-gandomi', icon: <GithubIcon size={18} />, label: undefined },
-                { href: 'https://linkedin.com/in/mehdi-gandomi', icon: <LinkedinIcon size={18} />, label: undefined },
-                { href: 'https://www.instagram.com/mgandomi.ir/', icon: <span>IG</span>, label: 'Instagram' },
-                { href: 'https://t.me/mehdigandomi', icon: <span>TG</span>, label: 'Telegram' },
-                { href: 'https://wa.me/989389318493', icon: <span>WA</span>, label: 'WhatsApp' },
-                { href: 'mailto:mgandomi.ir@gmail.com', icon: <Mail size={18} />, label: undefined },
+                { href: 'https://github.com/mehdi-gandomi', icon: <GithubIcon size={18} />, label: 'GitHub — mehdi-gandomi' },
+                { href: 'https://linkedin.com/in/mehdi-gandomi', icon: <LinkedinIcon size={18} />, label: 'LinkedIn — Mehdi Gandomi' },
+                { href: 'https://www.instagram.com/mgandomi.ir/', icon: <span>IG</span>, label: 'Instagram — @mgandomi.ir' },
+                { href: 'https://t.me/mehdigandomi', icon: <span>TG</span>, label: 'Telegram — @mehdigandomi' },
+                { href: 'https://wa.me/989389318493', icon: <span>WA</span>, label: 'WhatsApp — +98 938 931 8493' },
+                { href: 'mailto:mgandomi.ir@gmail.com', icon: <Mail size={18} />, label: 'Email — mgandomi.ir@gmail.com' },
               ].map(({ href, icon, label }) => (
                 <a
                   key={href}
@@ -172,12 +172,12 @@ export default function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{
-                    width: 38,
-                    height: 38,
+                    width: 44,
+                    height: 44,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#666',
+                    color: '#8f8f8f',
                     border: '1px solid #1e1e1e',
                     borderRadius: 6,
                     transition: 'color 0.2s ease, border-color 0.2s ease',
@@ -210,12 +210,13 @@ export default function Hero() {
 
       <a
         href="#about"
+        aria-label={t('nav.about')}
         style={{
           position: 'absolute',
           bottom: 32,
           left: '50%',
           transform: 'translateX(-50%)',
-          color: '#2a2a2a',
+          color: '#777',
           animation: 'fadeInUp 1s 1.5s ease both',
           transition: 'color 0.2s ease',
         }}

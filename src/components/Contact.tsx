@@ -80,7 +80,7 @@ export default function Contact() {
         >
           {t('contact.title')}
         </h2>
-        <p style={{ color: '#666', lineHeight: 1.8, marginBottom: '2.5rem', fontSize: '0.95rem' }}>
+        <p style={{ color: '#8f8f8f', lineHeight: 1.8, marginBottom: '2.5rem', fontSize: '0.95rem' }}>
           {t('contact.description')}
         </p>
 
@@ -144,7 +144,7 @@ export default function Contact() {
                   style={{
                     fontFamily: "'JetBrains Mono', monospace",
                     fontSize: '0.65rem',
-                    color: '#555',
+                    color: '#8f8f8f',
                     letterSpacing: '0.08em',
                     textTransform: 'uppercase',
                     marginBottom: 2,

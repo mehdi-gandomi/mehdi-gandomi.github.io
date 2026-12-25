@@ -109,3 +109,9 @@ export function getArticles(lang: Lang): SiteArticle[] {
 export function getArticle(lang: Lang, slug: string): SiteArticle | undefined {
   return getArticles(lang).find(article => article.slug === slug)
 }
+
+/** Persian pages show Persian digits for UI numbers (read time, year). */
+export function localizeDigits(value: number | string, lang: Lang): string {
+  const text = String(value)
+  return lang === 'fa' ? text.replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]) : text
+}

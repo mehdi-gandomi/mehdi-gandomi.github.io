@@ -1,7 +1,7 @@
 import { useTranslation } from '../i18n'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
-import { articlePath, blogIndexPath, getArticles, type Lang } from '../data/site'
+import { articlePath, blogIndexPath, getArticles, type Lang, localizeDigits } from '../data/site'
 import { PAGE_MAX_WIDTH } from '../constants/layout'
 
 export default function BlogIndexPage() {
@@ -57,7 +57,7 @@ export default function BlogIndexPage() {
                 style={{
                   fontFamily: "'JetBrains Mono', monospace",
                   fontSize: '0.65rem',
-                  color: '#555',
+                  color: '#8f8f8f',
                   letterSpacing: '0.04em',
                 }}
               >
@@ -67,7 +67,7 @@ export default function BlogIndexPage() {
                   day: 'numeric',
                 })}
                 {' · '}
-                {t('blog.readTime', { minutes: post.readTime })}
+                {t('blog.readTime', { minutes: localizeDigits(post.readTime, lang) })}
               </time>
               <h2
                 style={{

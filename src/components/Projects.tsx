@@ -76,7 +76,7 @@ export default function Projects() {
                 >
                   <img
                     src={screenshot}
-                    alt={project.name}
+                    alt={`${project.name} — ${project.tagline}`}
                     className="project-screenshot"
                     width={800}
                     height={500}

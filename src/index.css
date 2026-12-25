@@ -113,7 +113,7 @@ html.lang-switching #root {
 }
 
 .nav-link {
-  color: #666;
+  color: #8f8f8f;
   font-size: 0.8rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -168,8 +168,8 @@ html.lang-switching #root {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 1px solid #1e1e1e;
   border-radius: 6px;
@@ -270,13 +270,13 @@ html[lang='fa'] .nav-sidebar-title {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 1px solid #1e1e1e;
   border-radius: 6px;
   background: transparent;
-  color: #666;
+  color: #8f8f8f;
   cursor: pointer;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
@@ -364,7 +364,7 @@ html[lang='fa'] .nav-sidebar-link {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  height: 36px;
+  min-height: 40px;
   padding: 0 0.65rem;
   border: 1px solid #1e1e1e;
   border-radius: 6px;
@@ -542,10 +542,17 @@ html[dir='rtl'] .skill-bar-fill {
 }
 
 .project-card-link {
-  color: #444;
+  color: #8f8f8f;
   margin-inline-start: 8px;
   flex-shrink: 0;
   transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-top: -8px;
+  margin-bottom: -8px;
 }
 
 .project-card-link:hover {
@@ -566,7 +573,7 @@ html[dir='rtl'] .skill-bar-fill {
 }
 
 .project-card-desc {
-  color: #666;
+  color: #8f8f8f;
   font-size: 0.72rem;
   line-height: 1.55;
   margin-bottom: 0.65rem;
@@ -591,7 +598,7 @@ html[dir='rtl'] .skill-bar-fill {
 .project-card-period {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.58rem;
-  color: #444;
+  color: #8f8f8f;
   letter-spacing: 0.03em;
 }
 
@@ -677,7 +684,7 @@ html[dir='rtl'] .skill-bar-fill {
 .experience-timeline-period {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.72rem;
-  color: #555;
+  color: #8f8f8f;
   letter-spacing: 0.04em;
 }
 
@@ -709,7 +716,7 @@ html[dir='rtl'] .skill-bar-fill {
 }
 
 .experience-timeline-at {
-  color: #555;
+  color: #8f8f8f;
   margin: 0 0.5rem;
 }
 
@@ -745,7 +752,7 @@ html[dir='rtl'] .skill-bar-fill {
 .about-info-label {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.7rem;
-  color: #555;
+  color: #8f8f8f;
   min-width: 90px;
   flex-shrink: 0;
   letter-spacing: 0.05em;
@@ -1075,7 +1082,7 @@ html[dir='rtl'] .hero-terminal-dock {
   flex: 1;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.65rem;
-  color: #555;
+  color: #8f8f8f;
   letter-spacing: 0.04em;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1092,7 +1099,7 @@ html[dir='rtl'] .hero-terminal-dock {
   border: 1px solid #1e1e1e;
   border-radius: 5px;
   background: transparent;
-  color: #666;
+  color: #8f8f8f;
   cursor: pointer;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
@@ -1118,7 +1125,7 @@ html[dir='rtl'] .hero-terminal-dock {
 }
 
 .hero-terminal-line--system {
-  color: #555;
+  color: #8f8f8f;
 }
 
 .hero-terminal-line--input {
@@ -1384,6 +1391,23 @@ html[lang='fa'] .hero-terminal-launcher-prompt {
   .resume-main { padding: 0 !important; max-width: none !important; }
   .resume-head h1, .resume-section > h2, .resume-item-head h3 { color: #111 !important; }
   .resume-role, .resume-stack { color: #166534 !important; }
-  .resume-contact, .resume-section p, .resume-item-head time { color: #333 !important; }
+  .resume-contact, .resume-section p, .resume-item-head time { color: #8f8f8f !important; }
   .resume-section { border-top-color: #ddd; break-inside: avoid; }
+}
+
+/* Keyboard focus must always be visible on the dark theme. */
+:focus-visible {
+  outline: 2px solid #4ade80;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .section-reveal, .animate-fade-in-up { opacity: 1; transform: none; }
 }

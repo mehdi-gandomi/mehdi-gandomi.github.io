@@ -1,5 +1,5 @@
 import { useTranslation } from '../i18n'
-import { blogIndexPath, resumePath, type Lang } from '../data/site'
+import { blogIndexPath, localizeDigits, resumePath, type Lang } from '../data/site'
 
 export default function Footer() {
   const { t, i18n } = useTranslation()
@@ -54,12 +54,12 @@ export default function Footer() {
         style={{
           fontFamily: "'JetBrains Mono', monospace",
           fontSize: '0.72rem',
-          color: '#555',
+          color: '#8f8f8f',
           letterSpacing: '0.06em',
         }}
       >
         {t('footer.designedBy')}{' '}
-        <span style={{ color: '#4ade80' }}>Mehdi Gandomi</span> · {new Date().getFullYear()}
+        <span style={{ color: '#4ade80' }}>Mehdi Gandomi</span> · {localizeDigits(new Date().getFullYear(), lang)}
       </p>
     </footer>
   )
