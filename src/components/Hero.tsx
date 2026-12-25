@@ -1,0 +1,229 @@
+import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Mail, ArrowDown } from 'lucide-react'
+import { GithubIcon, LinkedinIcon } from './Icons'
+import HeroTerminal from './HeroTerminal'
+import { PAGE_MAX_WIDTH } from '../constants/layout'
+import { displayName, type Lang } from '../data/site'
+
+const AVATAR = '/avatar.webp'
+
+export default function Hero() {
+  const heroRef = useRef<HTMLElement>(null)
+  const { t, i18n } = useTranslation()
+  const roles = t('hero.roles', { returnObjects: true }) as string[]
+  const lang: Lang = i18n.language === 'fa' ? 'fa' : 'en'
+
+  const [roleIndex, setRoleIndex] = useState(0)
+  const [displayed, setDisplayed] = useState('')
+  const [deleting, setDeleting] = useState(false)
+
+  useEffect(() => {
+    const target = roles[roleIndex] ?? ''
+    let timeout: ReturnType<typeof setTimeout>
+
+    if (!deleting && displayed.length < target.length) {
+      timeout = setTimeout(() => setDisplayed(target.slice(0, displayed.length + 1)), 80)
+    } else if (!deleting && displayed.length === target.length) {
+      timeout = setTimeout(() => setDeleting(true), 2200)
+    } else if (deleting && displayed.length > 0) {
+      timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 45)
+    } else if (deleting && displayed.length === 0) {
+      timeout = setTimeout(() => {
+        setDeleting(false)
+        setRoleIndex(i => (i + 1) % roles.length)
+      }, 0)
+    }
+
+    return () => clearTimeout(timeout)
+  }, [displayed, deleting, roleIndex, roles])
+
+  return (
+    <section
+      id="hero"
+      ref={heroRef}
+      style={{
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        padding: '5rem 2rem 4rem',
+        maxWidth: PAGE_MAX_WIDTH,
+        margin: '0 auto',
+        width: '100%',
+        position: 'relative',
+      }}
+    >
+      <div className="hero-grid">
+        <div>
+          <div className="animate-fade-in-up delay-1">
+            <span className="section-label">{t('hero.greeting')}</span>
+          </div>
+
+          <h1
+            className="animate-fade-in-up delay-2"
+            style={{
+              fontSize: 'clamp(2.4rem, 6vw, 4.5rem)',
+              fontWeight: 600,
+              lineHeight: 1.08,
+              letterSpacing: '-0.03em',
+              color: '#f0f0f0',
+              marginTop: '1rem',
+              marginBottom: '0.5rem',
+            }}
+          >
+            {displayName(lang)}
+          </h1>
+
+          <div
+            className="animate-fade-in-up delay-3"
+            style={{
+              fontFamily: "'JetBrains Mono', monospace",
+              fontSize: 'clamp(0.9rem, 2vw, 1.2rem)',
+              color: '#4ade80',
+              marginBottom: '1.5rem',
+              minHeight: '1.8rem',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 4,
+            }}
+          >
+            <span>{displayed}</span>
+            <span className="cursor-blink" />
+          </div>
+
+          <p
+            className="animate-fade-in-up delay-4"
+            style={{
+              maxWidth: 480,
+              lineHeight: 1.75,
+              color: '#777',
+              fontSize: '0.95rem',
+              marginBottom: '2.25rem',
+            }}
+          >
+            {t('hero.bio')}
+          </p>
+
+          <div
+            className="animate-fade-in-up delay-5"
+            style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}
+          >
+            <a
+              href="#projects"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                padding: '0.65rem 1.4rem',
+                background: '#4ade80',
+                color: '#0a0a0a',
+                borderRadius: 6,
+                fontWeight: 500,
+                fontSize: '0.875rem',
+                transition: 'background 0.2s ease',
+              }}
+              onMouseEnter={e => (e.currentTarget.style.background = '#22c55e')}
+              onMouseLeave={e => (e.currentTarget.style.background = '#4ade80')}
+            >
+              {t('hero.viewProjects')}
+            </a>
+
+            <a
+              href="#contact"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                padding: '0.65rem 1.4rem',
+                background: 'transparent',
+                color: '#e2e2e2',
+                border: '1px solid #2a2a2a',
+                borderRadius: 6,
+                fontWeight: 400,
+                fontSize: '0.875rem',
+                transition: 'border-color 0.2s ease, color 0.2s ease',
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.borderColor = '#4a4a4a'
+                e.currentTarget.style.color = '#fff'
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.borderColor = '#2a2a2a'
+                e.currentTarget.style.color = '#e2e2e2'
+              }}
+            >
+              {t('hero.contactMe')}
+            </a>
+
+            <div style={{ display: 'flex', gap: '0.75rem', marginInlineStart: 4 }}>
+              {[
+                { href: 'https://github.com/mehdi-gandomi', icon: <GithubIcon size={18} />, label: undefined },
+                { href: 'https://linkedin.com/in/mehdi-gandomi', icon: <LinkedinIcon size={18} />, label: undefined },
+                { href: 'https://www.instagram.com/mgandomi.ir/', icon: <span>IG</span>, label: 'Instagram' },
+                { href: 'https://t.me/mehdigandomi', icon: <span>TG</span>, label: 'Telegram' },
+                { href: 'https://wa.me/989389318493', icon: <span>WA</span>, label: 'WhatsApp' },
+                { href: 'mailto:mgandomi.ir@gmail.com', icon: <Mail size={18} />, label: undefined },
+              ].map(({ href, icon, label }) => (
+                <a
+                  key={href}
+                  href={href}
+                  aria-label={label}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    width: 38,
+                    height: 38,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#666',
+                    border: '1px solid #1e1e1e',
+                    borderRadius: 6,
+                    transition: 'color 0.2s ease, border-color 0.2s ease',
+                  }}
+                  onMouseEnter={e => {
+                    e.currentTarget.style.color = '#4ade80'
+                    e.currentTarget.style.borderColor = 'rgba(74,222,128,0.3)'
+                  }}
+                  onMouseLeave={e => {
+                    e.currentTarget.style.color = '#666'
+                    e.currentTarget.style.borderColor = '#1e1e1e'
+                  }}
+                >
+                  {icon}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div
+          className="hero-avatar-wrap animate-fade-in-up delay-2"
+          style={{ display: 'flex', justifyContent: 'center' }}
+        >
+          <img src={AVATAR} alt={displayName(lang)} width={800} height={767} fetchPriority="high" className="hero-avatar" />
+        </div>
+      </div>
+
+      <HeroTerminal heroRef={heroRef} />
+
+      <a
+        href="#about"
+        style={{
+          position: 'absolute',
+          bottom: 32,
+          left: '50%',
+          transform: 'translateX(-50%)',
+          color: '#2a2a2a',
+          animation: 'fadeInUp 1s 1.5s ease both',
+          transition: 'color 0.2s ease',
+        }}
+        onMouseEnter={e => (e.currentTarget.style.color = '#4ade80')}
+        onMouseLeave={e => (e.currentTarget.style.color = '#2a2a2a')}
+      >
+        <ArrowDown size={20} />
+      </a>
+    </section>
+  )
+}
