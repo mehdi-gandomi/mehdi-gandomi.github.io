@@ -1,18 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-label="Eskana">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#111"/>
-      <stop offset="100%" style="stop-color:#0a0a0a"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#081631"/><stop offset="1" stop-color="#0a0a0a"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".38" r=".55">
+      <stop offset="0" stop-color="#93c5fd" stop-opacity=".38"/><stop offset="1" stop-color="#93c5fd" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <rect width="800" height="500" fill="url(#bg)"/>
-  <rect x="40" y="40" width="720" height="420" rx="8" fill="#141414" stroke="#1e1e1e"/>
-  <rect x="60" y="60" width="200" height="24" rx="4" fill="#1e1e1e"/>
-  <rect x="60" y="110" width="680" height="40" rx="6" fill="#111" stroke="#1e1e1e"/>
-  <rect x="60" y="162" width="200" height="218" rx="6" fill="#111" stroke="#1e1e1e"/>
-  <rect x="272" y="162" width="468" height="218" rx="6" fill="#111" stroke="#1e1e1e"/>
-  <rect x="80" y="182" width="160" height="10" rx="2" fill="#1c1c1c"/>
-  <rect x="80" y="206" width="120" height="10" rx="2" fill="#1a1a1a"/>
-  <text x="400" y="425" text-anchor="middle" fill="#4ade80" font-family="system-ui,sans-serif" font-size="28" font-weight="600">Eskana</text>
-  <text x="400" y="447" text-anchor="middle" fill="#555" font-family="system-ui,sans-serif" font-size="13">placeholder</text>
+  <rect width="800" height="500" fill="url(#glow)"/>
+  <g fill="#ffffff" opacity=".07">
+    <circle cx="120" cy="90" r="46"/><circle cx="700" cy="70" r="30"/><circle cx="660" cy="410" r="58"/><circle cx="90" cy="420" r="26"/>
+  </g>
+  <g stroke="#ffffff" stroke-opacity=".08"><path d="M0 430h800M0 462h800"/></g>
+  <rect x="272" y="52" width="256" height="256" rx="58" fill="#000" opacity=".35"/>
+  <rect x="264" y="42" width="272" height="272" rx="62" fill="url(#tile)"/>
+  <path d="M264 104a62 62 0 0 1 62-62h148a62 62 0 0 1 62 62c-84 34-188 34-272 0z" fill="url(#shine)"/>
+  <rect x="264" y="42" width="272" height="272" rx="62" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+  <g transform="translate(0,-6)" stroke-width="13"><path fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" d="M308 196l92-84 92 84M332 176v104h136V176"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="11" d="M376 280v-62h48v62"/><circle cx="400" cy="150" r="10" fill="#fff"/></g>
+  <text x="400" y="392" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="44" font-weight="600" fill="#f0f0f0" letter-spacing="-1">Eskana</text>
+  <rect x="356" y="416" width="88" height="6" rx="3" fill="#93c5fd"/>
 </svg>

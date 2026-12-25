@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>نوشته‌های توسعه نرم‌افزار | مهدی گندمی</title>
+    <link>https://mgandomi.ir/fa/blog/</link>
+    <description>نوشته‌های مهدی گندمی دربارهٔ Laravel، PHP، Node.js، طراحی API و اجرای سرویس‌های وب در محیط واقعی.</description>
+    <language>fa-IR</language>
+    <atom:link href="https://mgandomi.ir/fa/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>طراحی API مشترک برای وب و اپ موبایل با لاراول</title>
+      <link>https://mgandomi.ir/fa/blog/web-mobile-laravel-api/</link>
+      <guid isPermaLink="true">https://mgandomi.ir/fa/blog/web-mobile-laravel-api/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description>با مثال پیگیری سفارش ببینیم چطور یک بک‌اند Laravel به سایت و اپ Flutter پاسخ می‌دهد، بدون اینکه اطلاعات داخلی فروشگاه را به کاربر بدهد.</description>
+      <content:encoded><![CDATA[<p>فرض کنید مشتری با وب‌سایت فروشگاه سفارش می‌دهد و بعد وضعیت آن را در اپ موبایل می‌بیند. اگر سایت «ارسال شد» نشان بدهد و اپ هنوز «در حال آماده‌سازی»، اولین سؤال این است: کدام بخش سیستم وضعیت سفارش را تعیین می‌کند؟</p>
+<p>در این مثال هر دو برنامه وضعیت را از یک مسیر می‌خوانند: <code>GET /api/v1/orders/42</code>. بک‌اند مقدار ثابت <code>shipped</code> را برمی‌گرداند و رابط کاربری آن را به زبان کاربر نمایش می‌دهد. مشتری می‌تواند زبان اپ را عوض کند، بدون اینکه منطق پیگیری سفارش تغییر کند.</p>
+<h2>چه داده‌ای باید به اپ برسد؟</h2>
+<p>برای صفحهٔ پیگیری، شناسه، وضعیت و زمان آخرین تغییر کافی است. یادداشت داخلی فروشنده و هزینهٔ تأمین کالا نباید در پاسخ باشند. در لاراول می‌توانیم با یک <strong>API Resource</strong> فیلدهای خروجی را صریح انتخاب کنیم:</p>
+<pre><code class="language-php">// app/Http/Resources/OrderResource.php
+public function toArray(Request $request): array
+{
+    return [
+        'id' =&gt; $this-&gt;id,
+        'status' =&gt; $this-&gt;status,
+        'updated_at' =&gt; $this-&gt;updated_at?-&gt;toISOString(),
+    ];
+}
+</code></pre>
+<p>انتخاب فیلدها جای بررسی مجوز را نمی‌گیرد. مسیر زیر در <code>routes/api.php</code> فرض می‌کند Sanctum تنظیم شده و متد <code>view</code> در <code>OrderPolicy</code> بررسی می‌کند که سفارش متعلق به مشتری واردشده باشد:</p>
+<pre><code class="language-php">Route::get('/v1/orders/{order}', function (Order $order) {
+    Gate::authorize('view', $order);
+    return new OrderResource($order);
+})-&gt;middleware('auth:sanctum');
+</code></pre>
+<p>با تنظیم پیش‌فرض Resource، اپ وضعیت را از <code>data.status</code> می‌خواند. برای فروشنده و پیک، مجوز و فیلدهای مورد نیاز را جدا تعریف کنید. مخفی کردن یک فیلد در رابط کاربری جلوی دریافت آن را نمی‌گیرد.</p>
+<h2>اگر نسخهٔ قدیمی اپ هنوز نصب باشد چه؟</h2>
+<p>فرض کنید وضعیت جدید <code>returned</code> به بک‌اند اضافه می‌شود. سایت را همان روز منتشر می‌کنید اما بعضی مشتری‌ها تا هفته‌ها اپ را به‌روز نمی‌کنند. در Flutter برای مقدار ناشناخته پیام خنثی «وضعیت جدید؛ جزئیات سفارش را بررسی کنید» نشان دهید. نمایش پیش‌فرض «تحویل شد» اینجا اشتباه است.</p>
+<h2>سه آزمایش قبل از انتشار</h2>
+<ol>
+<li>با حساب مالک سفارش درخواست بفرستید. پاسخ باید <code>200</code> باشد و <code>data.internal_note</code> در آن نباشد.</li>
+<li>همان نشانی را با حساب مشتری دیگری باز کنید. با سیاست بالا پاسخ باید <code>403</code> باشد.</li>
+<li>در تست اپ، مقدار ناشناخته‌ای برای <code>status</code> بفرستید و مطمئن شوید صفحه بدون خطا باز می‌شود و وضعیت اشتباه نشان نمی‌دهد.</li>
+</ol>
+<p>برای ادامه، <a href="/fa/blog/scalable-laravel-apis/">ساختار API در لاراول</a> و مستندات رسمی <a href="https://laravel.com/docs/12.x/eloquent-resources">API Resources</a> و <a href="https://laravel.com/docs/12.x/authorization">مجوزها</a> را ببینید.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>ساخت APIهای مقیاس‌پذیر با Laravel</title>
+      <link>https://mgandomi.ir/fa/blog/scalable-laravel-apis/</link>
+      <guid isPermaLink="true">https://mgandomi.ir/fa/blog/scalable-laravel-apis/</guid>
+      <pubDate>Wed, 12 Mar 2025 00:00:00 GMT</pubDate>
+      <description>الگوهای عملی برای ساختاردهی کنترلر، سرویس و اعتبارسنجی در APIهای Laravel.</description>
+      <content:encoded><![CDATA[<p>وقتی API از چند endpoint فراتر می‌رود، بزرگ‌ترین ریسک معمولاً ساختار است نه عملکرد. کنترلرهایی که منطق کسب‌وکار را جمع می‌کنند، تست و تغییرشان سخت می‌شود.</p>
+<p>یک لایه سرویس ساده کنترلرها را نازک نگه می‌دارد. هماهنگی را در کلاس‌های اختصاصی بگذارید، وابستگی‌ها را از container تزریق کنید و پاسخ یکنواخت با Resource یا DTO برگردانید.</p>
+<p>اعتبارسنجی در مرز سیستم است: Form Request برای ورودی HTTP، Rule سفارشی برای قواعد دامنه، و Policy صریح برای اینکه هر endpoint بگوید چه کسی چه کاری می‌تواند بکند.</p>
+<p>API را زود نسخه‌بندی کنید. حتی prefix <code>/v1</code> وقتی کلاینت موبایل یا طرف سوم به قرارداد پایدار وابسته است، دردسر را کم می‌کند.</p>
+<p>در نهایت آنچه deploy می‌کنید را رصد کنید: لاگ ساختاریافته، request ID و هشدار query کند. API مقیاس‌پذیر به اندازه کد تمیز، به قابلیت عملیاتی هم وابسته است.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>الگوهای کش Redis برای سرویس‌های بک‌اند</title>
+      <link>https://mgandomi.ir/fa/blog/redis-caching-patterns/</link>
+      <guid isPermaLink="true">https://mgandomi.ir/fa/blog/redis-caching-patterns/</guid>
+      <pubDate>Sat, 08 Feb 2025 00:00:00 GMT</pubDate>
+      <description>Cache-aside، استراتژی TTL و باطل‌سازی کش در پروژه‌های واقعی Laravel و Node.</description>
+      <content:encoded><![CDATA[<p>اضافه کردن کش آسان است؛ درست پیاده‌سازی کردنش سخت. الگوی cache-aside — خواندن از کش، در miss بارگذاری از DB و پر کردن کش — همچنان پیش‌فرض مناسب است.</p>
+<p>TTL را بر اساس تحمل کاربر به داده کهنه انتخاب کنید. لیست محصولات شاید چند دقیقه بماند؛ پرچم session کاربر شاید چند ثانیه. trade-off هر namespace را مستند کنید.</p>
+<p>وقتی صحت مهم است، invalidation بهتر از حدس TTL است. flush بر اساس tag در Laravel یا حذف صریح key در مسیر write، موجودی یا permission کهنه را نشان نمی‌دهد.</p>
+<p>حافظه و hot key را رصد کنید. یک لیست یا JSON بدون bound می‌تواند بقیه را evict کند. policy حافظه Redis و hit rate را ببینید — کش همیشه miss فقط latency اضافه می‌کند.</p>
+<p>Redis لایه عملکرد است نه source of truth. persistence و backup برای بازیابی است، نه جایگزین طراحی دیتابیس اصلی.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>درس‌های نگهداری کدبیس PHP قدیمی</title>
+      <link>https://mgandomi.ir/fa/blog/maintaining-long-running-php/</link>
+      <guid isPermaLink="true">https://mgandomi.ir/fa/blog/maintaining-long-running-php/</guid>
+      <pubDate>Wed, 15 Jan 2025 00:00:00 GMT</pubDate>
+      <description>یک دهه نگهداری Laravel: ارتقا، بدهی فنی و سرعت تیم.</description>
+      <content:encoded><![CDATA[<p>پروژه‌های PHP قدیمی معمولاً روی syntax شکست نمی‌خورند — روی coupling. وابستگی پنهان بین ماژول‌ها هر upgrade Laravel را به حفاری تبدیل می‌کند.</p>
+<p>اول روی مسیرهای حیاتی تست خودکار بگذارید: checkout، auth، billing، integration. ۱۰۰٪ coverage لازم نیست؛ جایی که پول جابه‌جا می‌شود اطمینان لازم است.</p>
+<p>PHP و framework را طبق برنامه ارتقا دهید، نه وقتی امنیت مجبورتان می‌کند. پرش‌های کوچک بهتر از دو major version یک‌جا هر چند سال است.</p>
+<p>copy-paste را فقط وقتی به package مشترک تبدیل کنید که تکرار واقعی و پایدار است. استخراج زودهنگام versioning در چند repo دردسر می‌سازد.</p>
+<p>چیزهای عجیب را مستند کنید: cron، queue worker، SQL دستی. خود آینده‌تان — یا dev بعدی — وقتی production مثل staging نیست تشکر می‌کند.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>چرا NestJS را برای سرویس Node جدید انتخاب می‌کنم</title>
+      <link>https://mgandomi.ir/fa/blog/nestjs-greenfield-node/</link>
+      <guid isPermaLink="true">https://mgandomi.ir/fa/blog/nestjs-greenfield-node/</guid>
+      <pubDate>Mon, 02 Dec 2024 00:00:00 GMT</pubDate>
+      <description>وقتی بک‌اند جدید به ساختار، TypeScript و رشد بلندمدت نیاز دارد — NestJS پیش‌فرض من است.</description>
+      <content:encoded><![CDATA[<p>Express سریع شروع می‌کند؛ NestJS سریع منظم می‌کند. Module، provider و decorator الگوهایی شبیه Laravel دارد که تیم‌ها می‌شناسند.</p>
+<p>TypeScript از روز اول باگ integration را compile-time می‌گیرد — مخصوصاً وقتی DTO قرارداد API با فرانت را تعریف می‌کند.</p>
+<p>پشتیبانی داخلی validation، config، scheduling و microservice یعنی glue code و کتابخانه ad-hoc کمتر.</p>
+<p>منحنی یادگیری واقعی است. contributor جدید باید DI و مرز module را بفهمد قبل از feature.</p>
+<p>برای script کوچک یا prototype، NestJS زیاد است. برای سرویسی که سال‌ها با چند dev زنده می‌ماند، ساختار هزینه‌اش را برمی‌گرداند.</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

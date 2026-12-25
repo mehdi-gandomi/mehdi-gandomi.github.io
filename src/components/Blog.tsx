@@ -1,6 +1,5 @@
-import { Link } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
-import { articlePath, getArticles, type Lang } from '../data/site'
+import { useTranslation } from '../i18n'
+import { articlePath, blogIndexPath, getArticles, type Lang, localizeDigits } from '../data/site'
 import { useReveal } from '../hooks/useReveal'
 import { PAGE_MAX_WIDTH } from '../constants/layout'
 
@@ -46,9 +45,9 @@ export default function Blog() {
       >
         {posts.map(post => {
           return (
-            <Link
+            <a
               key={post.slug}
-              to={articlePath(lang, post.slug)}
+              href={articlePath(lang, post.slug)}
               className="project-card"
               style={{ display: 'block' }}
             >
@@ -57,7 +56,7 @@ export default function Blog() {
                 style={{
                   fontFamily: "'JetBrains Mono', monospace",
                   fontSize: '0.65rem',
-                  color: '#555',
+                  color: '#8f8f8f',
                   letterSpacing: '0.04em',
                 }}
               >
@@ -67,7 +66,7 @@ export default function Blog() {
                   day: 'numeric',
                 })}
                 {' · '}
-                {t('blog.readTime', { minutes: post.readTime })}
+                {t('blog.readTime', { minutes: localizeDigits(post.readTime, lang) })}
               </time>
 
               <h3
@@ -84,7 +83,7 @@ export default function Blog() {
 
               <p
                 style={{
-                  color: '#666',
+                  color: '#8f8f8f',
                   fontSize: '0.85rem',
                   lineHeight: 1.7,
                   marginBottom: '1rem',
@@ -111,10 +110,24 @@ export default function Blog() {
                   </>
                 )}
               </span>
-            </Link>
+            </a>
           )
         })}
       </div>
+
+      <p style={{ marginTop: '2rem' }}>
+        <a
+          href={blogIndexPath(lang)}
+          style={{
+            fontFamily: "'JetBrains Mono', monospace",
+            fontSize: '0.75rem',
+            color: '#4ade80',
+            letterSpacing: '0.04em',
+          }}
+        >
+          {t('blog.viewAll')} {t('blog.readMoreArrow')}
+        </a>
+      </p>
     </section>
   )
 }

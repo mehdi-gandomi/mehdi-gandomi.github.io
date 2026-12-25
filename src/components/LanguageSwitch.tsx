@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from '../i18n'
 import { getCurrentLang, type Lang } from '../i18n'
 import { alternatePath, homePath } from '../data/site'
 

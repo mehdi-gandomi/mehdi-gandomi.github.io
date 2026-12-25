@@ -1,4 +1,4 @@
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from '../i18n'
 import { useReveal } from '../hooks/useReveal'
 import { useEffect, useRef, useState } from 'react'
 import { PAGE_MAX_WIDTH } from '../constants/layout'

@@ -1,7 +1,6 @@
 import { useState, useEffect, useMemo, type MouseEvent } from 'react'
-import { Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from '../i18n'
 import LanguageSwitch from './LanguageSwitch'
 import { getCurrentLang } from '../i18n'
 import { homePath } from '../data/site'
@@ -10,7 +9,7 @@ const sectionKeys = ['about', 'experience', 'projects', 'skills', 'education', '
 
 export default function Nav() {
   const { t } = useTranslation()
-  const location = useLocation()
+  const location = window.location
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
@@ -116,9 +115,9 @@ export default function Nav() {
       >
         <div className="nav-inner">
           {/* Desktop */}
-          <Link to={home} onClick={handleHomeClick} className="nav-brand nav-brand--desktop">
+          <a href={home} onClick={handleHomeClick} className="nav-brand nav-brand--desktop">
             Mehdi Gandomi
-          </Link>
+          </a>
 
           <div className="nav-desktop">
             <div className="nav-links">
@@ -142,9 +141,9 @@ export default function Nav() {
             <div className="nav-mobile-slot nav-mobile-slot--start">
               {hamburger}
             </div>
-            <Link to={home} onClick={handleHomeClick} className="nav-brand nav-brand--mobile">
+            <a href={home} onClick={handleHomeClick} className="nav-brand nav-brand--mobile">
               Mehdi Gandomi
-            </Link>
+            </a>
             <div className="nav-mobile-slot nav-mobile-slot--end">
               {langSwitch}
             </div>

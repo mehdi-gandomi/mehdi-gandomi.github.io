@@ -25,6 +25,28 @@
   },
   "jobs": [
     {
+      "company": "Kröller M&A",
+      "role": "Full-Stack Developer",
+      "period": "Jul 2026 — Oct 2026",
+      "current": false,
+      "description": "Redesigning the Kröller platform for buying and selling companies (Netherlands).",
+      "stack": [
+        "Full-Stack",
+        "Web App"
+      ]
+    },
+    {
+      "company": "Mobtakeran Salamat Fakher",
+      "role": "Software Support",
+      "period": "Jan 2023 — Apr 2026",
+      "current": false,
+      "description": "Software support and backend development for the vcathlab.com platform (Tehran).",
+      "stack": [
+        "Backend",
+        "Support"
+      ]
+    },
+    {
       "company": "AIHUB",
       "role": "Back End Developer",
       "period": "Oct 2021 — May 2026",
@@ -35,6 +57,28 @@
         "PHP",
         "MySQL",
         "Redis"
+      ]
+    },
+    {
+      "company": "OK Advertising",
+      "role": "Full-stack Developer",
+      "period": "Jan 2020 — May 2025",
+      "current": false,
+      "description": "Part-time full-stack development for an Oman-based advertising group (remote).",
+      "stack": [
+        "Full-stack",
+        "Remote"
+      ]
+    },
+    {
+      "company": "Meshkat",
+      "role": "Backend Developer",
+      "period": "Feb 2018 — Apr 2025",
+      "current": false,
+      "description": "Built a real-estate management platform for agencies to list and manage sale, rent, lease and construction-partnership properties (Mashhad).",
+      "stack": [
+        "Backend",
+        "Real Estate"
       ]
     },
     {
@@ -61,50 +105,6 @@
         "HTML/CSS",
         "JavaScript",
         "MySQL"
-      ]
-    },
-    {
-      "company": "OK Advertising",
-      "role": "Full-stack Developer",
-      "period": "Jan 2020 — May 2025",
-      "current": false,
-      "description": "Part-time full-stack development for an Oman-based advertising group (remote).",
-      "stack": [
-        "Full-stack",
-        "Remote"
-      ]
-    },
-    {
-      "company": "Meshkat",
-      "role": "Backend Developer",
-      "period": "Feb 2018 — Apr 2025",
-      "current": false,
-      "description": "Built a real-estate management platform for agencies to list and manage sale, rent, lease and construction-partnership properties (Mashhad).",
-      "stack": [
-        "Backend",
-        "Real Estate"
-      ]
-    },
-    {
-      "company": "Mobtakeran Salamat Fakher",
-      "role": "Software Support",
-      "period": "Jan 2023 — Apr 2026",
-      "current": false,
-      "description": "Software support and backend development for the vcathlab.com platform (Tehran).",
-      "stack": [
-        "Backend",
-        "Support"
-      ]
-    },
-    {
-      "company": "Kröller M&A",
-      "role": "Full-Stack Developer",
-      "period": "Jul 2026 — Oct 2026",
-      "current": false,
-      "description": "Redesigning the Kröller platform for buying and selling companies (Netherlands).",
-      "stack": [
-        "Full-Stack",
-        "Web App"
       ]
     }
   ],

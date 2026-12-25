@@ -1,7 +1,15 @@
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from '../i18n'
+import { blogIndexPath, localizeDigits, resumePath, type Lang } from '../data/site'
 
 export default function Footer() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const lang: Lang = i18n.language === 'fa' ? 'fa' : 'en'
+
+  const linkStyle = {
+    color: '#888',
+    fontSize: '0.8rem',
+    textDecoration: 'none',
+  } as const
 
   return (
     <footer
@@ -11,16 +19,47 @@ export default function Footer() {
         textAlign: 'center',
       }}
     >
+      <nav
+        aria-label="Footer"
+        style={{
+          display: 'flex',
+          gap: '1.5rem',
+          justifyContent: 'center',
+          flexWrap: 'wrap',
+          marginBottom: '1.25rem',
+        }}
+      >
+        <a href={blogIndexPath(lang)} style={linkStyle}>
+          {t('nav.blog')}
+        </a>
+        <a href={resumePath(lang)} style={linkStyle}>
+          {t('resume.title')}
+        </a>
+        <a href={lang === 'fa' ? '/fa/feed.xml' : '/feed.xml'} style={linkStyle}>
+          RSS
+        </a>
+        <a
+          href="https://www.instagram.com/mgandomi.ir/"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={linkStyle}
+        >
+          {t('contact.socials.instagram')} @mgandomi.ir
+        </a>
+        <a href="https://github.com/mehdi-gandomi" target="_blank" rel="noopener noreferrer" style={linkStyle}>
+          GitHub
+        </a>
+      </nav>
       <p
         style={{
           fontFamily: "'JetBrains Mono', monospace",
           fontSize: '0.72rem',
-          color: '#333',
+          color: '#8f8f8f',
           letterSpacing: '0.06em',
         }}
       >
         {t('footer.designedBy')}{' '}
-        <span style={{ color: '#4ade80' }}>Mehdi Gandomi</span> · {new Date().getFullYear()}
+        <span style={{ color: '#4ade80' }}>Mehdi Gandomi</span> · {localizeDigits(new Date().getFullYear(), lang)}
       </p>
     </footer>
   )

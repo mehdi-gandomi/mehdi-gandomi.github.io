@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mgandomi.ir/</loc></url>
-  <url><loc>https://mgandomi.ir/blog/web-mobile-laravel-api/</loc></url>
-  <url><loc>https://mgandomi.ir/blog/scalable-laravel-apis/</loc></url>
-  <url><loc>https://mgandomi.ir/blog/redis-caching-patterns/</loc></url>
-  <url><loc>https://mgandomi.ir/blog/maintaining-long-running-php/</loc></url>
-  <url><loc>https://mgandomi.ir/blog/nestjs-greenfield-node/</loc></url>
-  <url><loc>https://mgandomi.ir/fa/</loc></url>
-  <url><loc>https://mgandomi.ir/fa/blog/web-mobile-laravel-api/</loc></url>
-  <url><loc>https://mgandomi.ir/fa/blog/scalable-laravel-apis/</loc></url>
-  <url><loc>https://mgandomi.ir/fa/blog/redis-caching-patterns/</loc></url>
-  <url><loc>https://mgandomi.ir/fa/blog/maintaining-long-running-php/</loc></url>
-  <url><loc>https://mgandomi.ir/fa/blog/nestjs-greenfield-node/</loc></url>
+  <url><loc>https://mgandomi.ir/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://mgandomi.ir/blog/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://mgandomi.ir/resume/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://mgandomi.ir/blog/web-mobile-laravel-api/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://mgandomi.ir/blog/scalable-laravel-apis/</loc><lastmod>2025-03-12</lastmod></url>
+  <url><loc>https://mgandomi.ir/blog/redis-caching-patterns/</loc><lastmod>2025-02-08</lastmod></url>
+  <url><loc>https://mgandomi.ir/blog/maintaining-long-running-php/</loc><lastmod>2025-01-15</lastmod></url>
+  <url><loc>https://mgandomi.ir/blog/nestjs-greenfield-node/</loc><lastmod>2024-12-02</lastmod></url>
+  <url><loc>https://mgandomi.ir/fa/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://mgandomi.ir/fa/blog/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://mgandomi.ir/fa/resume/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://mgandomi.ir/fa/blog/web-mobile-laravel-api/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://mgandomi.ir/fa/blog/scalable-laravel-apis/</loc><lastmod>2025-03-12</lastmod></url>
+  <url><loc>https://mgandomi.ir/fa/blog/redis-caching-patterns/</loc><lastmod>2025-02-08</lastmod></url>
+  <url><loc>https://mgandomi.ir/fa/blog/maintaining-long-running-php/</loc><lastmod>2025-01-15</lastmod></url>
+  <url><loc>https://mgandomi.ir/fa/blog/nestjs-greenfield-node/</loc><lastmod>2024-12-02</lastmod></url>
 </urlset>

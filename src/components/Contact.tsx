@@ -1,12 +1,13 @@
 import { Mail, Globe } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from '../i18n'
 import { GithubIcon, LinkedinIcon } from './Icons'
 import { useReveal } from '../hooks/useReveal'
 import { PAGE_MAX_WIDTH } from '../constants/layout'
 
 export default function Contact() {
   const ref = useReveal()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const lang = i18n.language === 'fa' ? 'fa' : 'en'
 
   const socials = [
     {
@@ -29,7 +30,7 @@ export default function Contact() {
     },
     {
       label: t('contact.socials.instagram'),
-      value: 'mgandomi.ir',
+      value: lang === 'fa' ? '@mgandomi.ir — مهدی گندمی' : '@mgandomi.ir — Mehdi Gandomi',
       href: 'https://www.instagram.com/mgandomi.ir/',
       icon: <span>IG</span>,
     },
@@ -79,7 +80,7 @@ export default function Contact() {
         >
           {t('contact.title')}
         </h2>
-        <p style={{ color: '#666', lineHeight: 1.8, marginBottom: '2.5rem', fontSize: '0.95rem' }}>
+        <p style={{ color: '#8f8f8f', lineHeight: 1.8, marginBottom: '2.5rem', fontSize: '0.95rem' }}>
           {t('contact.description')}
         </p>
 
@@ -143,7 +144,7 @@ export default function Contact() {
                   style={{
                     fontFamily: "'JetBrains Mono', monospace",
                     fontSize: '0.65rem',
-                    color: '#555',
+                    color: '#8f8f8f',
                     letterSpacing: '0.08em',
                     textTransform: 'uppercase',
                     marginBottom: 2,

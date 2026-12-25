@@ -35,6 +35,15 @@ function route(language, slug) {
   return base + (slug ? `/blog/${slug}/` : '/');
 }
 
+function pageRoute(language, kind, article) {
+  const base = language === 'fa' ? '/fa' : '';
+  if (kind === 'article') return route(language, article.slug);
+  if (kind === 'blogIndex') return `${base}/blog/`;
+  if (kind === 'resume') return `${base}/resume/`;
+  if (kind === 'notfound') return '/404.html';
+  return route(language);
+}
+
 async function readContent(name) {
   return JSON.parse(await readFile(join(root, 'content', `${name}.json`), 'utf8'));
 }
@@ -60,8 +69,20 @@ async function loadPortfolio(articles) {
       if (![tagline, description, period].every(value => value?.trim())) throw new Error(`Incomplete ${lang} project: ${name}`);
     }
   }
+  // Experience is shown most-recent-start first, in the same order in both
+  // languages, whatever order the editor saved.
+  const monthIndex = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+  const jobStart = (period) => {
+    const match = period.match(/^([A-Z][a-z]{2}) (\d{4})/);
+    return match ? Number(match[2]) * 12 + monthIndex[match[1]] : 0;
+  };
+  const enPage = await readContent('en');
+  const jobOrder = [...enPage.jobs]
+    .sort((a, b) => jobStart(b.period) - jobStart(a.period))
+    .map(job => job.company);
   for (const lang of languages) {
-    const page = await readContent(lang);
+    const page = lang === 'en' ? enPage : await readContent(lang);
+    page.jobs = [...page.jobs].sort((a, b) => jobOrder.indexOf(a.company) - jobOrder.indexOf(b.company));
     const copy = await readContent(`ui-${lang}`);
     const name = lang === 'fa' ? 'مهدی گندمی' : 'Mehdi Gandomi';
     const role = page.hero.roles[0];
@@ -107,7 +128,10 @@ async function loadArticles() {
         new Date(date).toISOString().slice(0, 10) !== date || !Number.isInteger(readTime) || readTime < 1) {
       throw new Error(`${file}: enter a date and a positive reading time.`);
     }
-    const article = { slug, date, readTime };
+    // Reading time comes from the actual text (200 wpm), not a hand-written
+    // number, so short posts never claim several minutes.
+    const words = Math.max(...languages.map(lang => (data[lang]?.body ?? '').trim().split(/\s+/).filter(Boolean).length));
+    const article = { slug, date, readTime: Math.max(1, Math.ceil(words / 200)) };
     for (const language of languages) {
       const { title = '', excerpt = '', body = '' } = data[language] ?? {};
       if (![title, excerpt, body].some((value) => value.trim())) continue;
@@ -126,13 +150,28 @@ async function loadArticles() {
   return articles.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
 
-function metadata(language, article) {
+function metadata(language, kind, article) {
   const { name, role, description } = identity[language];
   const alternate = language === 'en' ? 'fa' : 'en';
-  const translated = !article || Boolean(article[alternate]);
-  const url = origin + route(language, article?.slug);
-  const title = article ? `${article[language].title} | ${name}` : `${name} — ${role}`;
-  const summary = article?.[language].excerpt ?? description;
+  const translated = kind !== 'article' || Boolean(article[alternate]);
+  const url = origin + pageRoute(language, kind, article);
+  const blogTitle = copies[language].blog.title;
+  const title = kind === 'article'
+    ? `${article[language].title} | ${name}`
+    : kind === 'blogIndex'
+      ? `${blogTitle} | ${name}`
+      : kind === 'resume'
+        ? `${copies[language].resume.title} | ${name}`
+        : kind === 'notfound'
+          ? '404 — Mehdi Gandomi | مهدی گندمی'
+          : `${name} — ${role}`;
+  const summary = kind === 'article'
+    ? article[language].excerpt
+    : kind === 'blogIndex'
+      ? copies[language].blog.indexDescription
+      : kind === 'resume'
+        ? copies[language].resume.description
+        : description;
   const person = {
     '@type': 'Person',
     '@id': `${origin}/#me`,
@@ -144,7 +183,7 @@ function metadata(language, article) {
     knowsAbout: ['Web development', 'Backend development', 'Mobile app APIs', 'Laravel', 'PHP', 'Node.js', 'Vue.js', 'React'],
     sameAs: ['https://github.com/mehdi-gandomi', 'https://www.linkedin.com/in/mehdi-gandomi/', 'https://www.instagram.com/mgandomi.ir/', 'https://t.me/mehdigandomi'],
   };
-  const schema = article ? {
+  const schema = kind === 'article' ? {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     url,
@@ -153,7 +192,26 @@ function metadata(language, article) {
     description: summary,
     inLanguage: language,
     datePublished: article.date,
+    dateModified: article.date,
     author: person,
+    publisher: person,
+    image: `${origin}/og-image.jpg`,
+  } : kind === 'blogIndex' ? {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    url,
+    name: blogTitle,
+    description: summary,
+    inLanguage: language,
+    author: person,
+    blogPost: articles.filter(item => item[language]).map(item => ({
+      '@type': 'BlogPosting',
+      headline: item[language].title,
+      url: origin + route(language, item.slug),
+      datePublished: item.date,
+      dateModified: item.date,
+      author: person,
+    })),
   } : {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
@@ -162,50 +220,91 @@ function metadata(language, article) {
     mainEntity: person,
   };
 
-  const tags = [
-    `<title>${escapeHtml(title)}</title>`,
-    `<meta name="description" content="${escapeHtml(summary)}">`,
-    `<meta name="author" content="${name}">`,
-    `<link rel="canonical" href="${url}">`,
-  ];
-  if (translated) {
-    for (const lang of [...languages, 'x-default']) {
-      tags.push(`<link rel="alternate" hreflang="${lang}" href="${origin + route(lang, article?.slug)}">`);
+  const tags = [`<title>${escapeHtml(title)}</title>`];
+  if (kind === 'notfound') {
+    tags.push('<meta name="robots" content="noindex, follow">');
+  } else {
+    tags.push(
+      `<meta name="description" content="${escapeHtml(summary)}">`,
+      `<meta name="author" content="${name}">`,
+      `<link rel="canonical" href="${url}">`,
+    );
+    if (translated) {
+      for (const lang of [...languages, 'x-default']) {
+        const hrefLang = lang === 'x-default' ? 'en' : lang;
+        tags.push(`<link rel="alternate" hreflang="${lang}" href="${origin + pageRoute(hrefLang, kind, article)}">`);
+      }
     }
+    tags.push(
+      `<link rel="alternate" type="application/rss+xml" title="${escapeHtml(blogTitle)}" href="${origin}${language === 'fa' ? '/fa/feed.xml' : '/feed.xml'}">`,
+    );
   }
   tags.push(
-    `<meta property="og:type" content="${article ? 'article' : 'profile'}">`,
+    `<meta property="og:type" content="${kind === 'article' ? 'article' : kind === 'home' || kind === 'resume' ? 'profile' : 'website'}">`,
+    `<meta property="og:site_name" content="Mehdi Gandomi">`,
+    `<meta property="og:locale" content="${language === 'fa' ? 'fa_IR' : 'en_US'}">`,
     `<meta property="og:url" content="${url}">`,
     `<meta property="og:title" content="${escapeHtml(title)}">`,
     `<meta property="og:description" content="${escapeHtml(summary)}">`,
+    `<meta property="og:image" content="${origin}/og-image.jpg">`,
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    `<meta property="og:image:alt" content="${escapeHtml(name)} — ${escapeHtml(role)}">`,
+    `<meta property="og:image" content="${person.image}">`,
   );
-  tags.push(`<meta property="og:image" content="${person.image}">`);
-  tags.push(`<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`);
+  if (kind === 'article') {
+    tags.push(
+      `<meta property="article:published_time" content="${article.date}">`,
+      `<meta property="article:modified_time" content="${article.date}">`,
+      `<meta property="article:author" content="${name}">`,
+    );
+  }
+  tags.push(
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:title" content="${escapeHtml(title)}">`,
+    `<meta name="twitter:description" content="${escapeHtml(summary)}">`,
+    `<meta name="twitter:image" content="${origin}/og-image.jpg">`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(name)} — ${escapeHtml(role)}">`,
+  );
+  if (kind !== 'notfound') {
+    tags.push(`<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`);
+  }
   return tags.join('\n    ');
 }
 
-function pageHtml(template, language, article, snapshot = '') {
+function pageHtml(template, language, kind, article, snapshot = '') {
   // Navigation reloads the document. Only send the cards or the current post.
-  const data = (article ? [article] : articles.filter(item => item[language])).map(item => {
+  const data = (kind === 'article' ? [article] : articles.filter(item => item[language])).map(item => {
     const { slug, date, readTime } = item;
     const { title, excerpt, html } = item[language];
     const other = language === 'fa' ? 'en' : 'fa';
     return {
       slug, date, readTime,
-      [language]: article ? { title, html: snapshot ? undefined : html } : { title, excerpt },
-      [other]: article && Boolean(item[other]),
+      [language]: kind === 'article' ? { title, html: snapshot ? undefined : html } : { title, excerpt },
+      [other]: kind === 'article' && Boolean(item[other]),
     };
   });
   const { nav, blog, footer } = copies[language];
+  const copy = kind === 'home' || kind === 'resume'
+    ? copies[language]
+    : { nav, blog, footer, contact: { socials: copies[language].contact.socials }, resume: { title: copies[language].resume.title } };
   const script = [
     `window.portfolioArticles = ${JSON.stringify(data)};`,
-    article && snapshot && `window.portfolioArticles[0].${language}.html = document.querySelector('.article-body').innerHTML;`,
-    `window.portfolioCopy = ${JSON.stringify(article ? { nav, blog, footer } : copies[language])};`,
+    kind === 'article' && snapshot && `window.portfolioArticles[0].${language}.html = document.querySelector('.article-body').innerHTML;`,
+    `window.portfolioCopy = ${JSON.stringify(copy)};`,
   ].filter(Boolean).join('\n').replaceAll('<', '\\u003c');
+  const preloads = language === 'fa'
+    ? ['/assets/Vazirmatn-Regular-CtGL0YI-.woff2', '/assets/Vazirmatn-SemiBold-26ZP1ILp.woff2']
+    : ['/assets/fonts/inter-400.woff2', '/assets/fonts/inter-600.woff2'];
+  const preloadTags = preloads
+    .map(href => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin>`)
+    .concat(kind === 'home' ? ['<link rel="preload" href="/avatar.webp" as="image" type="image/webp" fetchpriority="high">'] : [])
+    .join('\n    ');
   return template
+    .replace('<!-- preload -->', () => preloadTags)
     .replace('<!-- page data -->', () => script)
     .replace('lang="en" dir="ltr"', language === 'fa' ? 'lang="fa" dir="rtl"' : 'lang="en" dir="ltr"')
-    .replace('<!-- metadata -->', () => metadata(language, article))
+    .replace('<!-- metadata -->', () => metadata(language, kind, article))
     .replace('<!-- content -->', () => snapshot)
     .replace('<!doctype html>', `<!doctype html>\n${marker}`);
 }
@@ -224,12 +323,19 @@ async function launchBrowser() {
   throw new Error('Install Edge or Chrome, or run npx playwright-core install chromium.');
 }
 
-async function capture(page, url, language, article) {
+async function capture(page, url, language, kind, article) {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
-  const heading = page.locator(article ? 'article > h1' : '#hero h1');
+  const selector = kind === 'article' ? 'article > h1' : kind === 'home' ? '#hero h1' : 'main h1';
+  const heading = page.locator(selector).first();
   await heading.waitFor({ state: 'attached' });
-  const expected = article?.[language].title ?? identity[language].name;
-  if (await heading.textContent() !== expected) {
+  const expected = kind === 'article'
+    ? article[language].title
+    : kind === 'blogIndex'
+      ? copies[language].blog.title
+      : kind === 'notfound'
+        ? '404'
+        : identity[language].name;
+  if ((await heading.textContent())?.trim() !== expected) {
     throw new Error(`${url}: expected heading "${expected}".`);
   }
   return page.locator('#root > div').first().evaluate((element, details) => {
@@ -285,11 +391,14 @@ const template = (await readFile(new URL('./page.html', import.meta.url), 'utf8'
   .replaceAll('<!-- asset-version -->', assetVersion);
 const paths = new Map();
 for (const language of languages) {
-  paths.set(route(language), { language });
+  paths.set(route(language), { language, kind: 'home' });
+  paths.set(pageRoute(language, 'blogIndex'), { language, kind: 'blogIndex' });
+  paths.set(pageRoute(language, 'resume'), { language, kind: 'resume' });
   for (const article of articles.filter((article) => article[language])) {
-    paths.set(route(language, article.slug), { language, article });
+    paths.set(route(language, article.slug), { language, kind: 'article', article });
   }
 }
+paths.set('/404.html', { language: 'en', kind: 'notfound' });
 
 const server = createServer(async (request, response) => {
   try {
@@ -297,8 +406,8 @@ const server = createServer(async (request, response) => {
     if (generated.has(path)) {
       response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(generated.get(path));
     } else if (paths.has(path)) {
-      const { language, article } = paths.get(path);
-      response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(pageHtml(template, language, article));
+      const { language, kind, article } = paths.get(path);
+      response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(pageHtml(template, language, kind, article));
     } else {
       const data = await readFile(join(docs, path));
       response.writeHead(200, { 'Content-Type': mime[extname(path)] ?? 'application/octet-stream' }).end(data);
@@ -317,15 +426,15 @@ try {
     const page = await browser.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
     await page.route(/https?:\/\/(?!127\.0\.0\.1:)/, (request) => request.abort());
     const local = `http://127.0.0.1:${server.address().port}`;
-    for (const [path, { language, article }] of paths) {
-      const snapshot = await capture(page, local + path, language, article);
-      generated.set(path, pageHtml(template, language, article, snapshot));
+    for (const [path, { language, kind, article }] of paths) {
+      const snapshot = await capture(page, local + path, language, kind, article);
+      generated.set(path, pageHtml(template, language, kind, article, snapshot));
       await page.reload({ waitUntil: 'domcontentloaded' });
       await page.locator('.prerendered').waitFor({ state: 'detached' });
-      if (article) {
+      if (kind === 'article') {
         const body = await page.locator('.article-body').innerHTML();
         if (!body.trim() || !snapshot.includes(body)) throw new Error(`${path}: article changed after reload`);
-      } else {
+      } else if (kind === 'home') {
         const titles = await page.locator('#projects h3').allTextContents();
         const expected = copies[language].projects.items.map(item => item.name);
         if (JSON.stringify(titles) !== JSON.stringify(expected)) throw new Error(`${path}: incorrect project list`);
@@ -334,6 +443,20 @@ try {
           if (!snapshot.includes(`href="${href}"`) || !await page.locator(`#blog a[href="${href}"]`).count()) {
             throw new Error(`${path}: missing link to ${href}`);
           }
+        }
+      } else if (kind === 'blogIndex') {
+        for (const item of articles.filter(item => item[language])) {
+          const href = route(language, item.slug);
+          if (!snapshot.includes(`href="${href}"`)) throw new Error(`${path}: missing link to ${href}`);
+        }
+      } else if (kind === 'resume') {
+        for (const job of copies[language].experience.jobs) {
+          if (!snapshot.includes(escapeHtml(job.company))) throw new Error(`${path}: missing job ${job.company}`);
+        }
+        if (!snapshot.includes('mgandomi.ir@gmail.com')) throw new Error(`${path}: missing contact email`);
+      } else if (kind === 'notfound') {
+        for (const href of ['/', '/blog/', '/fa/', '/fa/blog/']) {
+          if (!snapshot.includes(`href="${href}"`)) throw new Error(`${path}: missing link to ${href}`);
         }
       }
     }
@@ -345,18 +468,63 @@ try {
 }
 
 for (const [path, html] of generated) {
-  const directory = join(docs, path);
-  await mkdir(directory, { recursive: true });
-  await writeFile(join(directory, 'index.html'), html);
+  if (path.endsWith('.html')) {
+    await writeFile(join(docs, path), html);
+  } else {
+    const directory = join(docs, path);
+    await mkdir(directory, { recursive: true });
+    await writeFile(join(directory, 'index.html'), html);
+  }
 }
 await removeOldArticles(paths);
 
-const urls = [...paths.keys()].map((path) => `  <url><loc>${origin + path}</loc></url>`);
+const latestArticleDate = articles[0]?.date;
+const sitemapEntries = [...paths.entries()]
+  .filter(([, { kind }]) => kind !== 'notfound')
+  .map(([path, { kind, article }]) => {
+    const lastmod = kind === 'article' ? article.date : latestArticleDate;
+    return `  <url><loc>${origin + path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
+  });
 await writeFile(join(docs, 'sitemap.xml'), [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...urls,
+  ...sitemapEntries,
   '</urlset>',
   '',
 ].join('\n'));
-console.log(`Built ${paths.size} HTML pages and sitemap.xml.`);
+
+function rssFeed(language) {
+  const { name } = identity[language];
+  const items = articles.filter(item => item[language]).map(item => {
+    const url = origin + route(language, item.slug);
+    const pubDate = new Date(`${item.date}T00:00:00Z`).toUTCString();
+    return [
+      '    <item>',
+      `      <title>${escapeHtml(item[language].title)}</title>`,
+      `      <link>${url}</link>`,
+      `      <guid isPermaLink="true">${url}</guid>`,
+      `      <pubDate>${pubDate}</pubDate>`,
+      `      <description>${escapeHtml(item[language].excerpt)}</description>`,
+      `      <content:encoded><![CDATA[${item[language].html.replaceAll(']]>', ']]]]><![CDATA[>')}]]></content:encoded>`,
+      '    </item>',
+    ].join('\n');
+  });
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">',
+    '  <channel>',
+    `    <title>${escapeHtml(copies[language].blog.title)} | ${escapeHtml(name)}</title>`,
+    `    <link>${origin + pageRoute(language, 'blogIndex')}</link>`,
+    `    <description>${escapeHtml(copies[language].blog.indexDescription)}</description>`,
+    `    <language>${language === 'fa' ? 'fa-IR' : 'en-US'}</language>`,
+    `    <atom:link href="${origin}${language === 'fa' ? '/fa/feed.xml' : '/feed.xml'}" rel="self" type="application/rss+xml"/>`,
+    ...items,
+    '  </channel>',
+    '</rss>',
+    '',
+  ].join('\n');
+}
+await writeFile(join(docs, 'feed.xml'), rssFeed('en'));
+await mkdir(join(docs, 'fa'), { recursive: true });
+await writeFile(join(docs, 'fa', 'feed.xml'), rssFeed('fa'));
+console.log(`Built ${paths.size} HTML pages, sitemap.xml and RSS feeds.`);

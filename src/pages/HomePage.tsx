@@ -4,6 +4,7 @@ import About from '../components/About'
 import Experience from '../components/Experience'
 import Projects from '../components/Projects'
 import Skills from '../components/Skills'
+import Services from '../components/Services'
 import Education from '../components/Education'
 import Languages from '../components/Languages'
 import Blog from '../components/Blog'
@@ -29,6 +30,9 @@ export default function HomePage() {
         </div>
         <div style={{ borderTop: '1px solid #141414' }}>
           <Skills />
+        </div>
+        <div style={{ borderTop: '1px solid #141414' }}>
+          <Services />
         </div>
         <div style={{ borderTop: '1px solid #141414' }}>
           <Education />

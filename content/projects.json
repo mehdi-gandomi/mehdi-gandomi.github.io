@@ -173,13 +173,13 @@
       ],
       "image": "/projects/mahdehamrah.svg",
       "en": {
-        "tagline": "Web Platform",
-        "description": "Backend development for the Mahdehamrah web platform.",
+        "tagline": "Backend Development",
+        "description": "Backend development for the Mahdehamrah web platform — the server-side logic behind the product.",
         "period": "Sep 2023 — Feb 2025"
       },
       "fa": {
-        "tagline": "پلتفرم وب",
-        "description": "توسعه بک‌اند پلتفرم وب Mahdehamrah.",
+        "tagline": "توسعهٔ بک‌اند",
+        "description": "توسعهٔ بک‌اند پلتفرم وب Mahdehamrah؛ منطق سمت سرور محصول.",
         "period": "شهریور ۱۴۰۲ — بهمن ۱۴۰۳"
       }
     },
@@ -192,13 +192,13 @@
       ],
       "image": "/projects/eskana.svg",
       "en": {
-        "tagline": "Web Platform",
-        "description": "Backend development for the Eskana web platform.",
+        "tagline": "Backend Development",
+        "description": "Backend development for the Eskana web platform — the server-side logic behind the product.",
         "period": "Mar 2022 — Sep 2022"
       },
       "fa": {
-        "tagline": "پلتفرم وب",
-        "description": "توسعه بک‌اند پلتفرم وب Eskana.",
+        "tagline": "توسعهٔ بک‌اند",
+        "description": "توسعهٔ بک‌اند پلتفرم وب Eskana؛ منطق سمت سرور محصول.",
         "period": "فروردین ۱۴۰۱ — شهریور ۱۴۰۱"
       }
     },
@@ -211,13 +211,13 @@
       ],
       "image": "/projects/payesh.svg",
       "en": {
-        "tagline": "Web Platform",
-        "description": "Backend development for the Payesh platform.",
+        "tagline": "Backend Development",
+        "description": "Backend development for the Payesh platform — the server-side logic behind the product.",
         "period": "—"
       },
       "fa": {
-        "tagline": "پلتفرم وب",
-        "description": "توسعه بک‌اند پلتفرم Payesh.",
+        "tagline": "توسعهٔ بک‌اند",
+        "description": "توسعهٔ بک‌اند پلتفرم Payesh؛ منطق سمت سرور محصول.",
         "period": "—"
       }
     }
