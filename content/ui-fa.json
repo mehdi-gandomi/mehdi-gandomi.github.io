@@ -15,14 +15,14 @@
     "terminal": {
       "title": "visitor@portfolio — bash",
       "prompt": "visitor@portfolio:~$",
-      "hint": "help را بزنید",
+      "hint": "help را تایپ کنید",
       "inputLabel": "ورودی ترمینال",
       "open": "باز کردن ترمینال",
       "close": "بستن ترمینال",
       "minimize": "کوچک کردن ترمینال",
       "boot": [
-        "→ راه‌اندازی شل portfolio نسخه ۱.۰...",
-        "→ اتصال برقرار شد. 'help' را تایپ کنید."
+        "→ شل portfolio نسخهٔ ۱.۰ بالا آمد...",
+        "→ وصل شدیم. «help» را تایپ کنید."
       ],
       "help": {
         "title": "دستورات موجود:",
@@ -101,16 +101,16 @@
           ]
         ]
       },
-      "contact": "email:   mgandomi.ir@gmail.com\nphone:   +98 938 931 8493\nweb:     https://mgandomi.ir\nپیام بدهید — به پیام‌های جالب پاسخ می‌دهم.",
+      "contact": "email:   mgandomi.ir@gmail.com\nphone:   +98 938 931 8493\nweb:     https://mgandomi.ir\nپیام بدهید؛ به پیام‌های جالب جواب می‌دهم.",
       "social": "GitHub:   https://github.com/mehdi-gandomi\nLinkedIn: https://linkedin.com/in/mehdi-gandomi\nEmail:    mgandomi.ir@gmail.com",
       "stack": "اصلی:     Laravel + PHP\nهمچنین:   Node.js, Python, Vue.js, React.js\nزیرساخت:  Linux, Docker, VOIP & Issabel",
       "lsHint": "راهنما: goto <section>  مثلاً goto contact",
       "goto": "در حال رفتن به #{{section}} ...",
-      "gotoUnknown": "بخش نامعتبر. امتحان کنید: about, experience, projects, skills, education, languages, blog, contact",
-      "unknown": "دستور پیدا نشد: {{cmd}} — 'help' را بزنید",
+      "gotoUnknown": "این بخش را نداریم. یکی از این‌ها را امتحان کنید: about, experience, projects, skills, education, languages, blog, contact",
+      "unknown": "دستور را نشناختم: {{cmd}} — «help» را بزنید",
       "historyEmpty": "(هنوز دستوری اجرا نشده)",
       "neofetch": "       mgandomi@portfolio\n       ─────────────────────\n OS     Portfolio Shell 1.0\n Host   mgandomi.ir\n Kernel Laravel/PHP 10+\n Uptime 10+ سال کدنویسی\n Shell  visitor@portfolio\n Theme  dark / #4ade80\n Packages Laravel, NestJS, Redis, Docker",
-      "sudo": "دسترسی داده شد. بیایید چیزی بسازیم — mgandomi.ir@gmail.com"
+      "sudo": "دسترسی داده شد! بیایید چیزی بسازیم — mgandomi.ir@gmail.com"
     }
   },
   "about": {
@@ -130,7 +130,7 @@
   "experience": {
     "label": "۰۲. تجربه",
     "title": "جاهایی که کار کرده‌ام",
-    "current": "فعلی"
+    "current": "هم‌اکنون"
   },
   "projects": {
     "label": "۰۳. پروژه‌ها",
@@ -138,7 +138,7 @@
   },
   "skills": {
     "label": "۰۴. مهارت‌ها",
-    "title": "فناوری‌هایی که با آن‌ها کار می‌کنم",
+    "title": "فناوری‌هایی که هر روز باهاشان سروکار دارم",
     "levels": {
       "senior": "ارشد",
       "mid": "متوسط",
@@ -161,7 +161,7 @@
     "backHome": "بازگشت به خانه",
     "notFound": "مطلب یافت نشد",
     "indexDescription": "نوشته‌های مهدی گندمی دربارهٔ Laravel، PHP، Node.js، طراحی API و اجرای سرویس‌های وب در محیط واقعی.",
-    "viewAll": "مشاهدهٔ همهٔ مقاله‌ها"
+    "viewAll": "همهٔ مقاله‌ها"
   },
   "contact": {
     "label": "۰۸. تماس",
@@ -176,17 +176,17 @@
     }
   },
   "footer": {
-    "designedBy": "طراحی و ساخت توسط"
+    "designedBy": "طراحی و ساخت:"
   },
   "services": {
     "label": "خدمات",
-    "title": "چه چیزی می‌توانم برایتان بسازم",
-    "description": "توسعهٔ بک‌اند‌محور برای محصول‌های وب و اپ موبایل؛ از طراحی اولین API تا اجرای سرویس در محیط واقعی.",
-    "cta": "شروع گفت‌وگو",
+    "title": "چه کاری از دستم برمی‌آید؟",
+    "description": "کارم بیشتر بک‌اند است؛ برای محصول‌های وب و اپ موبایل، از طراحی اولین API تا بالا آوردن سرویس در محیط واقعی.",
+    "cta": "بیایید حرف بزنیم",
     "items": [
       {
         "title": "بک‌اند و API",
-        "description": "بک‌اند با Laravel و Node.js، با معماری تمیز، اعتبارسنجی، صف و قرارداد API مستند.",
+        "description": "بک‌اند با Laravel و Node.js می‌سازم؛ با معماری تمیز، اعتبارسنجی درست‌وحسابی، صف برای کارهای سنگین و قرارداد API مستند.",
         "stack": [
           "Laravel",
           "PHP",
@@ -206,7 +206,7 @@
       },
       {
         "title": "API اپ موبایل",
-        "description": "یک API مشترک و نسخه‌بندی‌شده برای وب‌سایت و اپ موبایل، با احراز هویت و کش و جای رشد.",
+        "description": "یک API مشترک و نسخه‌بندی‌شده برای سایت و اپ موبایل، با احراز هویت و کش؛ طوری که بعداً هم جای رشد داشته باشد.",
         "stack": [
           "REST API",
           "Redis",
@@ -215,7 +215,7 @@
       },
       {
         "title": "DevOps و استقرار",
-        "description": "استقرار با Docker و راه‌اندازی سرور لینوکسی تا انتشارها ساده و تکرارپذیر بمانند.",
+        "description": "استقرار با Docker روی سرور لینوکسی، تا هر انتشار ساده و تکرارپذیر باشد و غافلگیری نداشته باشد.",
         "stack": [
           "Docker",
           "Linux",
@@ -224,7 +224,7 @@
       },
       {
         "title": "VoIP و Issabel",
-        "description": "یکپارچه‌سازی تلفنی با Issabel/Asterisk برای خط پشتیبانی و گردش‌کار تماس.",
+        "description": "وصل کردن تلفن به محصول با Issabel و Asterisk؛ برای خط پشتیبانی و گردش‌کار تماس.",
         "stack": [
           "Issabel",
           "VoIP"

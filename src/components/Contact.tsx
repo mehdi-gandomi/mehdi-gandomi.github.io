@@ -9,12 +9,13 @@ export default function Contact() {
   const { t, i18n } = useTranslation()
   const lang = i18n.language === 'fa' ? 'fa' : 'en'
 
-  const socials = [
+  const socials: { label: string; value: string; href: string; icon: React.ReactNode; wide?: boolean }[] = [
     {
       label: t('contact.socials.email'),
       value: 'mgandomi.ir@gmail.com',
       href: 'mailto:mgandomi.ir@gmail.com',
       icon: <Mail size={18} />,
+      wide: true,
     },
     {
       label: t('contact.socials.github'),
@@ -33,6 +34,7 @@ export default function Contact() {
       value: lang === 'fa' ? '@mgandomi.ir — مهدی گندمی' : '@mgandomi.ir — Mehdi Gandomi',
       href: 'https://www.instagram.com/mgandomi.ir/',
       icon: <span>IG</span>,
+      wide: true,
     },
     {
       label: t('contact.socials.telegram'),
@@ -62,7 +64,7 @@ export default function Contact() {
       style={{
         maxWidth: PAGE_MAX_WIDTH,
         margin: '0 auto',
-        padding: '6rem 2rem 8rem',
+        padding: '5rem 2rem 5.5rem',
         width: '100%',
       }}
     >
@@ -99,7 +101,7 @@ export default function Contact() {
             fontSize: '0.85rem',
             letterSpacing: '0.05em',
             transition: 'background 0.2s ease, color 0.2s ease',
-            marginBottom: '3rem',
+            marginBottom: '2.25rem',
           }}
           onMouseEnter={e => {
             e.currentTarget.style.background = 'rgba(74,222,128,0.08)'
@@ -112,51 +114,24 @@ export default function Contact() {
           {t('contact.sayHello')}
         </a>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-          {socials.map(s => (
-            <a
-              key={s.label}
-              href={s.href}
-              target={s.href.startsWith('http') ? '_blank' : undefined}
-              rel="noopener noreferrer"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '1rem',
-                padding: '0.85rem 1rem',
-                background: '#111',
-                border: '1px solid #1e1e1e',
-                borderRadius: 6,
-                transition: 'border-color 0.2s ease, background 0.2s ease',
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.borderColor = '#2e2e2e'
-                e.currentTarget.style.background = '#141414'
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.borderColor = '#1e1e1e'
-                e.currentTarget.style.background = '#111'
-              }}
-            >
-              <span style={{ color: '#4ade80' }}>{s.icon}</span>
-              <div>
-                <div
-                  style={{
-                    fontFamily: "'JetBrains Mono', monospace",
-                    fontSize: '0.65rem',
-                    color: '#8f8f8f',
-                    letterSpacing: '0.08em',
-                    textTransform: 'uppercase',
-                    marginBottom: 2,
-                  }}
-                >
-                  {s.label}
-                </div>
-                <div style={{ color: '#ccc', fontSize: '0.875rem' }}>{s.value}</div>
-              </div>
-            </a>
-          ))}
-        </div>
+      </div>
+
+      <div className="contact-grid">
+        {socials.map(s => (
+          <a
+            key={s.label}
+            href={s.href}
+            target={s.href.startsWith('http') ? '_blank' : undefined}
+            rel="noopener noreferrer"
+            className={s.wide ? 'contact-card contact-card--wide' : 'contact-card'}
+          >
+            <span className="contact-card-icon" aria-hidden="true">{s.icon}</span>
+            <span className="contact-card-text">
+              <span className="contact-card-label" style={{ display: 'block' }}>{s.label}</span>
+              <span className="contact-card-value" dir="auto" style={{ display: 'block' }}>{s.value}</span>
+            </span>
+          </a>
+        ))}
       </div>
     </section>
   )
