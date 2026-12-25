@@ -1290,8 +1290,32 @@ html[lang='fa'] .hero-terminal-launcher-prompt {
   animation: fadeInUp 0.7s ease forwards;
 }
 .notfound-hero {
+  position: relative;
   width: min(360px, 84vw);
   margin: 1.25rem auto 0.25rem;
+}
+/* pulsing green glow behind the character */
+.notfound-hero::before {
+  content: '';
+  position: absolute;
+  inset: 8% -6% -4%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 55%, rgba(74, 222, 128, 0.32), rgba(74, 222, 128, 0.08) 55%, transparent 72%);
+  filter: blur(26px);
+  pointer-events: none;
+  animation: notfoundGlowPulse 6s ease-in-out infinite;
+}
+@keyframes notfoundGlowPulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.97); }
+  50% { opacity: 0.8; transform: scale(1.04); }
+}
+/* mouse-move parallax (desktop, set via CSS vars from NotFoundPage) */
+.notfound-parallax {
+  position: relative;
+  transform: perspective(900px) translate3d(var(--px, 0px), var(--py, 0px), 0)
+    rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.6s ease-out;
+  will-change: transform;
 }
 .notfound-art {
   display: block;
@@ -1302,11 +1326,11 @@ html[lang='fa'] .hero-terminal-launcher-prompt {
   -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 100%);
   mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 100%);
   filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 34px rgba(74, 222, 128, 0.22));
-  animation: notfoundFloat 5.5s ease-in-out infinite;
+  animation: notfoundFloat 6s ease-in-out infinite;
 }
 @keyframes notfoundFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  0%, 100% { transform: translateY(0) rotate(-0.8deg); }
+  50% { transform: translateY(-9px) rotate(0.8deg); }
 }
 .notfound-code {
   font-size: clamp(4rem, 14vw, 6.5rem);

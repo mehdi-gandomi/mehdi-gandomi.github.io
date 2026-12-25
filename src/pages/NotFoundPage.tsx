@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { notFoundArt } from './notfound-art'
 
 /**
@@ -10,8 +11,32 @@ import { notFoundArt } from './notfound-art'
  * page downloads it.
  */
 export default function NotFoundPage() {
+  const heroRef = useRef<HTMLDivElement>(null)
+
+  // Subtle desktop parallax: the character leans toward the cursor.
+  // Skipped for touch pointers and prefers-reduced-motion.
+  const onPointerMove = (e: React.PointerEvent) => {
+    const el = heroRef.current
+    if (!el || e.pointerType !== 'mouse') return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const x = e.clientX / window.innerWidth - 0.5
+    const y = e.clientY / window.innerHeight - 0.5
+    el.style.setProperty('--px', `${(x * 7).toFixed(1)}px`)
+    el.style.setProperty('--py', `${(y * 5).toFixed(1)}px`)
+    el.style.setProperty('--ry', `${(x * 3.5).toFixed(2)}deg`)
+    el.style.setProperty('--rx', `${(-y * 2.5).toFixed(2)}deg`)
+  }
+  const onPointerLeave = () => {
+    const el = heroRef.current
+    if (!el) return
+    el.style.setProperty('--px', '0px')
+    el.style.setProperty('--py', '0px')
+    el.style.setProperty('--rx', '0deg')
+    el.style.setProperty('--ry', '0deg')
+  }
+
   return (
-    <div className="notfound">
+    <div className="notfound" onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}>
       <div className="notfound-orb notfound-orb--a" aria-hidden="true" />
       <div className="notfound-orb notfound-orb--b" aria-hidden="true" />
       <main className="notfound-main">
@@ -20,13 +45,15 @@ export default function NotFoundPage() {
         </span>
 
         <div className="notfound-hero notfound-rise" style={{ animationDelay: '0.15s' }}>
-          <img
+          <div className="notfound-parallax" ref={heroRef}>
+            <img
             className="notfound-art"
             src={notFoundArt}
             width={720}
             height={689}
-            alt="Mehdi Gandomi's 3D character searching for the lost page with a magnifying glass — مهدی گندمی با ذره‌بین دنبال صفحهٔ گمشده می‌گردد"
-          />
+              alt="Mehdi Gandomi's 3D character searching for the lost page with a magnifying glass — مهدی گندمی با ذره‌بین دنبال صفحهٔ گمشده می‌گردد"
+            />
+          </div>
         </div>
 
         <h1 className="notfound-code notfound-rise" style={{ animationDelay: '0.25s' }}>
