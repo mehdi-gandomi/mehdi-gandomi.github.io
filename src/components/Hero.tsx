@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from '../i18n'
 import { Mail, ArrowDown } from 'lucide-react'
-import { GithubIcon, LinkedinIcon } from './Icons'
+import { GithubIcon, LinkedinIcon, InstagramIcon, TelegramIcon, WhatsAppIcon } from './Icons'
 import HeroTerminal from './HeroTerminal'
 import { PAGE_MAX_WIDTH } from '../constants/layout'
 import { displayName, type Lang } from '../data/site'
@@ -160,9 +160,9 @@ export default function Hero() {
               {[
                 { href: 'https://github.com/mehdi-gandomi', icon: <GithubIcon size={18} />, label: 'GitHub — mehdi-gandomi' },
                 { href: 'https://linkedin.com/in/mehdi-gandomi', icon: <LinkedinIcon size={18} />, label: 'LinkedIn — Mehdi Gandomi' },
-                { href: 'https://www.instagram.com/mgandomi.ir/', icon: <span>IG</span>, label: 'Instagram — @mgandomi.ir' },
-                { href: 'https://t.me/mehdigandomi', icon: <span>TG</span>, label: 'Telegram — @mehdigandomi' },
-                { href: 'https://wa.me/989389318493', icon: <span>WA</span>, label: 'WhatsApp — +98 938 931 8493' },
+                { href: 'https://www.instagram.com/mgandomi.ir/', icon: <InstagramIcon size={18} />, label: 'Instagram — @mgandomi.ir' },
+                { href: 'https://t.me/mehdigandomi', icon: <TelegramIcon size={18} />, label: 'Telegram — @mehdigandomi' },
+                { href: 'https://wa.me/989389318493', icon: <WhatsAppIcon size={18} />, label: 'WhatsApp — +98 938 931 8493' },
                 { href: 'mailto:mgandomi.ir@gmail.com', icon: <Mail size={18} />, label: 'Email — mgandomi.ir@gmail.com' },
               ].map(({ href, icon, label }) => (
                 <a
