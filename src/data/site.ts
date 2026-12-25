@@ -39,11 +39,22 @@ export function articlePath(lang: Lang, slug: string): string {
   return lang === 'fa' ? `/fa/blog/${slug}/` : `/blog/${slug}/`
 }
 
+export function blogIndexPath(lang: Lang): string {
+  return lang === 'fa' ? '/fa/blog/' : '/blog/'
+}
+
+export function resumePath(lang: Lang): string {
+  return lang === 'fa' ? '/fa/resume/' : '/resume/'
+}
+
 /** The same page in the other language, used by the language switcher. */
 export function alternatePath(pathname: string): string {
   const lang = langFromPath(pathname)
+  const other: Lang = lang === 'fa' ? 'en' : 'fa'
   const slug = pathname.match(/\/blog\/([^/]+)\/?$/)?.[1]
-  if (slug) return articlePath(lang === 'fa' ? 'en' : 'fa', slug)
+  if (slug) return articlePath(other, slug)
+  if (/^\/(fa\/)?blog\/?$/.test(pathname)) return blogIndexPath(other)
+  if (/^\/(fa\/)?resume\/?$/.test(pathname)) return resumePath(other)
   return lang === 'fa' ? '/' : '/fa/'
 }
 

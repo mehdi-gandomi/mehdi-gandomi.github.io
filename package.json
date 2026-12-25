@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build:frontend": "tsc -b && vite build",
-    "build": "npm run build:frontend && node scripts/site.mjs",
+    "build": "npm run build:frontend && node scripts/og-image.mjs && node scripts/site.mjs",
     "lint": "eslint .",
     "editor": "node scripts/editor.mjs",
     "publish": "node scripts/publish.mjs"

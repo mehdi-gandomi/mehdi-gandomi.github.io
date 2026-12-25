@@ -6,7 +6,8 @@ import { PAGE_MAX_WIDTH } from '../constants/layout'
 
 export default function Contact() {
   const ref = useReveal()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const lang = i18n.language === 'fa' ? 'fa' : 'en'
 
   const socials = [
     {
@@ -29,7 +30,7 @@ export default function Contact() {
     },
     {
       label: t('contact.socials.instagram'),
-      value: 'mgandomi.ir',
+      value: lang === 'fa' ? '@mgandomi.ir — مهدی گندمی' : '@mgandomi.ir — Mehdi Gandomi',
       href: 'https://www.instagram.com/mgandomi.ir/',
       icon: <span>IG</span>,
     },

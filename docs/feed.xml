@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Writing about development | Mehdi Gandomi</title>
+    <link>https://mgandomi.ir/blog/</link>
+    <description>Notes by Mehdi Gandomi on Laravel, PHP, Node.js, APIs and running web services in production.</description>
+    <language>en-US</language>
+    <atom:link href="https://mgandomi.ir/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Sharing a Laravel API between a website and a mobile app</title>
+      <link>https://mgandomi.ir/blog/web-mobile-laravel-api/</link>
+      <guid isPermaLink="true">https://mgandomi.ir/blog/web-mobile-laravel-api/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description>An order-tracking example for a web storefront and a Flutter app: choose response fields, enforce ownership and keep older clients working.</description>
+      <content:encoded><![CDATA[<p>A customer places an order on the website and checks it later in the mobile app. The site says “Shipped.” The app says “Preparing.” Which part of the system decides the order status?</p>
+<p>In this example both clients read <code>GET /api/v1/orders/42</code>. The backend returns a stable value such as <code>shipped</code>. Each client translates that value into the customer's language. Changing the app language should never change the tracking logic.</p>
+<h2>What should reach the phone?</h2>
+<p>The tracking screen needs an ID, a status and the time of the last change. It doesn't need supplier costs or internal notes. A Laravel API Resource makes that choice explicit:</p>
+<pre><code class="language-php">// app/Http/Resources/OrderResource.php
+public function toArray(Request $request): array
+{
+    return [
+        'id' =&gt; $this-&gt;id,
+        'status' =&gt; $this-&gt;status,
+        'updated_at' =&gt; $this-&gt;updated_at?-&gt;toISOString(),
+    ];
+}
+</code></pre>
+<p>Filtering fields doesn't establish ownership. This route in <code>routes/api.php</code> assumes Sanctum is configured and <code>OrderPolicy::view</code> checks that the authenticated customer owns the order:</p>
+<pre><code class="language-php">Route::get('/v1/orders/{order}', function (Order $order) {
+    Gate::authorize('view', $order);
+    return new OrderResource($order);
+})-&gt;middleware('auth:sanctum');
+</code></pre>
+<p>With Laravel's default resource wrapping, the app reads <code>data.status</code>. Define permissions and response fields separately for sellers and couriers. Hiding a field in the interface still sends it to the device.</p>
+<h2>What happens to older apps?</h2>
+<p>Suppose the backend introduces <code>returned</code>. The web team can ship a new label today, but some customers will keep their current app for weeks. Give unknown values a neutral fallback in Flutter, such as “Status changed. Check order details.” Defaulting to “Delivered” would tell the customer the opposite of what happened.</p>
+<h2>Three checks before release</h2>
+<ol>
+<li>Request the order as its owner. Expect <code>200</code> and verify that <code>data.internal_note</code> is absent.</li>
+<li>Request the same URL as another customer. With the policy described above, expect <code>403</code>.</li>
+<li>Feed the app an unfamiliar status in a widget test. Check that the tracking screen renders without crashing or inventing a status.</li>
+</ol>
+<p>For more background, see <a href="/blog/scalable-laravel-apis/">structuring Laravel APIs</a> and Laravel's documentation on <a href="https://laravel.com/docs/12.x/eloquent-resources">API Resources</a> and <a href="https://laravel.com/docs/12.x/authorization">authorization</a>.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Building Scalable Laravel APIs</title>
+      <link>https://mgandomi.ir/blog/scalable-laravel-apis/</link>
+      <guid isPermaLink="true">https://mgandomi.ir/blog/scalable-laravel-apis/</guid>
+      <pubDate>Wed, 12 Mar 2025 00:00:00 GMT</pubDate>
+      <description>Practical patterns for structuring controllers, services, and validation in production Laravel APIs.</description>
+      <content:encoded><![CDATA[<p>When an API grows beyond a handful of endpoints, the biggest risk is not performance — it is structure. Controllers that accumulate business logic become hard to test and harder to change.</p>
+<p>A simple service layer keeps controllers thin. Move orchestration into dedicated classes, inject dependencies through the container, and return consistent response shapes using API resources or DTOs.</p>
+<p>Validation belongs at the boundary. Form requests for HTTP input, custom rules for domain constraints, and explicit authorization policies so every endpoint declares who can do what.</p>
+<p>Version your API early. Even a <code>/v1</code> prefix saves pain when mobile clients or third parties depend on stable contracts. Document breaking changes and deprecate with headers before removal.</p>
+<p>Finally, observe what you ship: structured logs, request IDs, and slow-query alerts. Scalable APIs are as much about operability as they are about clean code.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Redis Caching Patterns for Backend Services</title>
+      <link>https://mgandomi.ir/blog/redis-caching-patterns/</link>
+      <guid isPermaLink="true">https://mgandomi.ir/blog/redis-caching-patterns/</guid>
+      <pubDate>Sat, 08 Feb 2025 00:00:00 GMT</pubDate>
+      <description>Cache-aside, TTL strategy, and invalidation approaches that work in real Laravel and Node projects.</description>
+      <content:encoded><![CDATA[<p>Caching is easy to add and hard to get right. The cache-aside pattern — read from cache, on miss load from DB and populate — remains the default for good reason.</p>
+<p>Choose TTL based on how stale your users can tolerate data. Catalog listings might live for minutes; user session flags might need seconds. Document the trade-off per key namespace.</p>
+<p>Invalidation beats guessing TTL when correctness matters. Tag-based cache flush in Laravel, or explicit key deletion on write paths, prevents serving outdated inventory or permissions.</p>
+<p>Watch memory and hot keys. A single unbounded list or JSON blob can evict everything else. Use Redis memory policies and monitor hit rate — a cache that always misses is just latency.</p>
+<p>Treat Redis as a performance layer, not a source of truth. Persistence and backups are for recovery, not for skipping your primary database design.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Lessons from Maintaining Long-Running PHP Codebases</title>
+      <link>https://mgandomi.ir/blog/maintaining-long-running-php/</link>
+      <guid isPermaLink="true">https://mgandomi.ir/blog/maintaining-long-running-php/</guid>
+      <pubDate>Wed, 15 Jan 2025 00:00:00 GMT</pubDate>
+      <description>What a decade of Laravel maintenance taught me about upgrades, debt, and team velocity.</description>
+      <content:encoded><![CDATA[<p>Long-lived PHP projects do not fail on syntax — they fail on coupling. Hidden dependencies between modules make every Laravel upgrade a archaeology expedition.</p>
+<p>Invest in automated tests around critical paths first: checkout, auth, billing, integrations. You do not need 100% coverage; you need confidence where money moves.</p>
+<p>Upgrade PHP and framework versions on a schedule, not when security forces your hand. Small incremental jumps beat a two-major-version leap every three years.</p>
+<p>Replace copy-paste with shared packages only when the duplication is real and stable. Premature extraction creates versioning pain across repos.</p>
+<p>Document the weird stuff: cron jobs, queue workers, manual SQL fixes. Future you — or the next developer — will thank you when production behaves differently from staging.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Why I Choose NestJS for Greenfield Node Services</title>
+      <link>https://mgandomi.ir/blog/nestjs-greenfield-node/</link>
+      <guid isPermaLink="true">https://mgandomi.ir/blog/nestjs-greenfield-node/</guid>
+      <pubDate>Mon, 02 Dec 2024 00:00:00 GMT</pubDate>
+      <description>When a new backend needs structure, TypeScript, and room to grow — NestJS has been my default.</description>
+      <content:encoded><![CDATA[<p>Express gets you moving fast; NestJS gets you organized fast. Modules, providers, and decorators mirror patterns Laravel teams already understand.</p>
+<p>TypeScript from day one catches integration bugs at compile time — especially valuable when DTOs define API contracts shared with frontend teams.</p>
+<p>Built-in support for validation, configuration, scheduling, and microservice transports means less glue code and fewer ad-hoc libraries.</p>
+<p>The learning curve is real. New contributors need to understand dependency injection and module boundaries before shipping features.</p>
+<p>For small scripts or prototypes, NestJS is overkill. For services expected to live years with multiple developers, the structure pays for itself.</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

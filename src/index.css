@@ -1226,3 +1226,20 @@ html[lang='fa'] .hero-terminal-launcher-prompt {
     font-size: 0.68rem;
   }
 }
+
+.notfound-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.65rem 1.4rem;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  color: #e2e2e2;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.notfound-link:hover {
+  border-color: rgba(74, 222, 128, 0.4);
+  color: #4ade80;
+}

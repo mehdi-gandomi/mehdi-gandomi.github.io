@@ -159,7 +159,9 @@
     "readMoreArrow": "←",
     "readTime": "{{minutes}} دقیقه مطالعه",
     "backHome": "بازگشت به خانه",
-    "notFound": "مطلب یافت نشد"
+    "notFound": "مطلب یافت نشد",
+    "indexDescription": "نوشته‌های مهدی گندمی دربارهٔ Laravel، PHP، Node.js، طراحی API و اجرای سرویس‌های وب در محیط واقعی.",
+    "viewAll": "مشاهدهٔ همهٔ مقاله‌ها"
   },
   "contact": {
     "label": "۰۸. تماس",

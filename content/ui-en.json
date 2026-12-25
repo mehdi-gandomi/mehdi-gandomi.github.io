@@ -159,7 +159,9 @@
     "readMoreArrow": "→",
     "readTime": "{{minutes}} min read",
     "backHome": "Back to home",
-    "notFound": "Post not found"
+    "notFound": "Post not found",
+    "indexDescription": "Notes by Mehdi Gandomi on Laravel, PHP, Node.js, APIs and running web services in production.",
+    "viewAll": "View all articles"
   },
   "contact": {
     "label": "08. Contact",
