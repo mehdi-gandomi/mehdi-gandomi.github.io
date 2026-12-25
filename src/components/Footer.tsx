@@ -1,5 +1,5 @@
 import { useTranslation } from '../i18n'
-import { blogIndexPath, type Lang } from '../data/site'
+import { blogIndexPath, resumePath, type Lang } from '../data/site'
 
 export default function Footer() {
   const { t, i18n } = useTranslation()
@@ -31,6 +31,9 @@ export default function Footer() {
       >
         <a href={blogIndexPath(lang)} style={linkStyle}>
           {t('nav.blog')}
+        </a>
+        <a href={resumePath(lang)} style={linkStyle}>
+          {t('resume.title')}
         </a>
         <a href={lang === 'fa' ? '/fa/feed.xml' : '/feed.xml'} style={linkStyle}>
           RSS

@@ -177,5 +177,71 @@
   },
   "footer": {
     "designedBy": "Designed & built by"
+  },
+  "services": {
+    "label": "Services",
+    "title": "What I can build for you",
+    "description": "Backend-first development for web products and mobile apps — from the first API design to running the service in production.",
+    "cta": "Start a conversation",
+    "items": [
+      {
+        "title": "Backend & APIs",
+        "description": "Laravel and Node.js backends with clean architecture, validation, queues and documented API contracts.",
+        "stack": [
+          "Laravel",
+          "PHP",
+          "Node.js",
+          "NestJS"
+        ]
+      },
+      {
+        "title": "Web applications",
+        "description": "Full-stack web apps and admin panels, from database design to a polished, responsive interface.",
+        "stack": [
+          "Vue.js",
+          "React",
+          "MySQL",
+          "PostgreSQL"
+        ]
+      },
+      {
+        "title": "Mobile app APIs",
+        "description": "One shared, versioned API for your website and mobile apps, with auth, caching and room to grow.",
+        "stack": [
+          "REST API",
+          "Redis",
+          "Flutter clients"
+        ]
+      },
+      {
+        "title": "DevOps & deployment",
+        "description": "Docker-based deployment and Linux server setup so releases stay boring and repeatable.",
+        "stack": [
+          "Docker",
+          "Linux",
+          "CI"
+        ]
+      },
+      {
+        "title": "VoIP & Issabel",
+        "description": "Telephony integration with Issabel/Asterisk for support lines and call workflows.",
+        "stack": [
+          "Issabel",
+          "VoIP"
+        ]
+      }
+    ]
+  },
+  "resume": {
+    "title": "Resume",
+    "description": "Resume of Mehdi Gandomi, full-stack web developer in Birjand, Iran — Laravel, PHP, Node.js and mobile app APIs.",
+    "print": "Print / Save as PDF",
+    "summary": "Summary",
+    "experience": "Work experience",
+    "projects": "Projects",
+    "skills": "Skills",
+    "education": "Education",
+    "languages": "Languages",
+    "contact": "Contact"
   }
 }

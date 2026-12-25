@@ -69,8 +69,20 @@ async function loadPortfolio(articles) {
       if (![tagline, description, period].every(value => value?.trim())) throw new Error(`Incomplete ${lang} project: ${name}`);
     }
   }
+  // Experience is shown most-recent-start first, in the same order in both
+  // languages, whatever order the editor saved.
+  const monthIndex = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+  const jobStart = (period) => {
+    const match = period.match(/^([A-Z][a-z]{2}) (\d{4})/);
+    return match ? Number(match[2]) * 12 + monthIndex[match[1]] : 0;
+  };
+  const enPage = await readContent('en');
+  const jobOrder = [...enPage.jobs]
+    .sort((a, b) => jobStart(b.period) - jobStart(a.period))
+    .map(job => job.company);
   for (const lang of languages) {
-    const page = await readContent(lang);
+    const page = lang === 'en' ? enPage : await readContent(lang);
+    page.jobs = [...page.jobs].sort((a, b) => jobOrder.indexOf(a.company) - jobOrder.indexOf(b.company));
     const copy = await readContent(`ui-${lang}`);
     const name = lang === 'fa' ? 'مهدی گندمی' : 'Mehdi Gandomi';
     const role = page.hero.roles[0];
@@ -116,7 +128,10 @@ async function loadArticles() {
         new Date(date).toISOString().slice(0, 10) !== date || !Number.isInteger(readTime) || readTime < 1) {
       throw new Error(`${file}: enter a date and a positive reading time.`);
     }
-    const article = { slug, date, readTime };
+    // Reading time comes from the actual text (200 wpm), not a hand-written
+    // number, so short posts never claim several minutes.
+    const words = Math.max(...languages.map(lang => (data[lang]?.body ?? '').trim().split(/\s+/).filter(Boolean).length));
+    const article = { slug, date, readTime: Math.max(1, Math.ceil(words / 200)) };
     for (const language of languages) {
       const { title = '', excerpt = '', body = '' } = data[language] ?? {};
       if (![title, excerpt, body].some((value) => value.trim())) continue;
@@ -272,7 +287,7 @@ function pageHtml(template, language, kind, article, snapshot = '') {
   const { nav, blog, footer } = copies[language];
   const copy = kind === 'home' || kind === 'resume'
     ? copies[language]
-    : { nav, blog, footer, contact: { socials: copies[language].contact.socials } };
+    : { nav, blog, footer, contact: { socials: copies[language].contact.socials }, resume: { title: copies[language].resume.title } };
   const script = [
     `window.portfolioArticles = ${JSON.stringify(data)};`,
     kind === 'article' && snapshot && `window.portfolioArticles[0].${language}.html = document.querySelector('.article-body').innerHTML;`,
@@ -378,6 +393,7 @@ const paths = new Map();
 for (const language of languages) {
   paths.set(route(language), { language, kind: 'home' });
   paths.set(pageRoute(language, 'blogIndex'), { language, kind: 'blogIndex' });
+  paths.set(pageRoute(language, 'resume'), { language, kind: 'resume' });
   for (const article of articles.filter((article) => article[language])) {
     paths.set(route(language, article.slug), { language, kind: 'article', article });
   }
@@ -433,6 +449,11 @@ try {
           const href = route(language, item.slug);
           if (!snapshot.includes(`href="${href}"`)) throw new Error(`${path}: missing link to ${href}`);
         }
+      } else if (kind === 'resume') {
+        for (const job of copies[language].experience.jobs) {
+          if (!snapshot.includes(escapeHtml(job.company))) throw new Error(`${path}: missing job ${job.company}`);
+        }
+        if (!snapshot.includes('mgandomi.ir@gmail.com')) throw new Error(`${path}: missing contact email`);
       } else if (kind === 'notfound') {
         for (const href of ['/', '/blog/', '/fa/', '/fa/blog/']) {
           if (!snapshot.includes(`href="${href}"`)) throw new Error(`${path}: missing link to ${href}`);

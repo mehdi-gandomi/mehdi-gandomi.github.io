@@ -177,5 +177,71 @@
   },
   "footer": {
     "designedBy": "طراحی و ساخت توسط"
+  },
+  "services": {
+    "label": "خدمات",
+    "title": "چه چیزی می‌توانم برایتان بسازم",
+    "description": "توسعهٔ بک‌اند‌محور برای محصول‌های وب و اپ موبایل؛ از طراحی اولین API تا اجرای سرویس در محیط واقعی.",
+    "cta": "شروع گفت‌وگو",
+    "items": [
+      {
+        "title": "بک‌اند و API",
+        "description": "بک‌اند با Laravel و Node.js، با معماری تمیز، اعتبارسنجی، صف و قرارداد API مستند.",
+        "stack": [
+          "Laravel",
+          "PHP",
+          "Node.js",
+          "NestJS"
+        ]
+      },
+      {
+        "title": "وب‌اپلیکیشن",
+        "description": "وب‌اپ و پنل مدیریت فول‌استک؛ از طراحی دیتابیس تا رابط کاربری تمیز و واکنش‌گرا.",
+        "stack": [
+          "Vue.js",
+          "React",
+          "MySQL",
+          "PostgreSQL"
+        ]
+      },
+      {
+        "title": "API اپ موبایل",
+        "description": "یک API مشترک و نسخه‌بندی‌شده برای وب‌سایت و اپ موبایل، با احراز هویت و کش و جای رشد.",
+        "stack": [
+          "REST API",
+          "Redis",
+          "Flutter clients"
+        ]
+      },
+      {
+        "title": "DevOps و استقرار",
+        "description": "استقرار با Docker و راه‌اندازی سرور لینوکسی تا انتشارها ساده و تکرارپذیر بمانند.",
+        "stack": [
+          "Docker",
+          "Linux",
+          "CI"
+        ]
+      },
+      {
+        "title": "VoIP و Issabel",
+        "description": "یکپارچه‌سازی تلفنی با Issabel/Asterisk برای خط پشتیبانی و گردش‌کار تماس.",
+        "stack": [
+          "Issabel",
+          "VoIP"
+        ]
+      }
+    ]
+  },
+  "resume": {
+    "title": "رزومه",
+    "description": "رزومهٔ مهدی گندمی، برنامه‌نویس فول‌استک وب در بیرجند — Laravel، PHP، Node.js و طراحی API اپ موبایل.",
+    "print": "چاپ / ذخیرهٔ PDF",
+    "summary": "خلاصه",
+    "experience": "سابقهٔ کاری",
+    "projects": "پروژه‌ها",
+    "skills": "مهارت‌ها",
+    "education": "تحصیلات",
+    "languages": "زبان‌ها",
+    "contact": "تماس"
   }
 }

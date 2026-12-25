@@ -2,6 +2,7 @@ import ScrollToTop from './components/ScrollToTop'
 import HomePage from './pages/HomePage'
 import BlogPostPage from './pages/BlogPostPage'
 import BlogIndexPage from './pages/BlogIndexPage'
+import ResumePage from './pages/ResumePage'
 import NotFoundPage from './pages/NotFoundPage'
 
 /**
@@ -17,6 +18,8 @@ export default function App() {
     page = <BlogIndexPage />
   } else if (/^\/(fa\/)?blog\/[^/]+\/?$/.test(path)) {
     page = <BlogPostPage />
+  } else if (/^\/(fa\/)?resume\/?$/.test(path)) {
+    page = <ResumePage />
   }
   return (
     <>
