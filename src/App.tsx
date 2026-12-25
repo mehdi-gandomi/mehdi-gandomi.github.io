@@ -3,7 +3,10 @@ import HomePage from './pages/HomePage'
 import BlogPostPage from './pages/BlogPostPage'
 import BlogIndexPage from './pages/BlogIndexPage'
 import ResumePage from './pages/ResumePage'
-import NotFoundPage from './pages/NotFoundPage'
+import { lazy, Suspense } from 'react'
+
+// Lazy: the 404 page carries its hero artwork, so only unknown URLs load it.
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
 /**
  * Every page is prerendered by scripts/site.mjs and navigation uses real
@@ -11,7 +14,11 @@ import NotFoundPage from './pages/NotFoundPage'
  */
 export default function App() {
   const path = window.location.pathname
-  let page = <NotFoundPage />
+  let page = (
+    <Suspense fallback={null}>
+      <NotFoundPage />
+    </Suspense>
+  )
   if (path === '/' || path === '/fa' || path === '/fa/') {
     page = <HomePage />
   } else if (/^\/(fa\/)?blog\/?$/.test(path)) {
