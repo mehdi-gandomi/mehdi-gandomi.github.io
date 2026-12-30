@@ -2,6 +2,7 @@ import { Mail, Globe } from 'lucide-react'
 import { useTranslation } from '../i18n'
 import { GithubIcon, LinkedinIcon, InstagramIcon, TelegramIcon, WhatsAppIcon } from './Icons'
 import { useReveal } from '../hooks/useReveal'
+import ContactForm from './ContactForm'
 import { PAGE_MAX_WIDTH } from '../constants/layout'
 
 export default function Contact() {
@@ -115,6 +116,8 @@ export default function Contact() {
         </a>
 
       </div>
+
+      <ContactForm />
 
       <div className="contact-grid">
         {socials.map(s => (

@@ -175,6 +175,44 @@
       "telegram": "Telegram",
       "whatsapp": "WhatsApp",
       "website": "Website"
+    },
+    "form": {
+      "title": "Start a project",
+      "description": "Have a project in mind? Tell me a little about it; your message lands straight in my inbox and I will get back to you soon.",
+      "name": "Your name",
+      "namePlaceholder": "e.g. Sara Mohammadi",
+      "contact": "How can I reach you?",
+      "contactPlaceholder": "Phone number or email",
+      "type": "Project type",
+      "types": [
+        "Website or online store",
+        "Chatbot and AI",
+        "Backend and API",
+        "Automation and bots",
+        "Consulting",
+        "Other"
+      ],
+      "budget": "Approximate budget",
+      "budgets": [
+        "Not sure yet",
+        "Small",
+        "Medium",
+        "Large",
+        "Enterprise"
+      ],
+      "timeline": "Timeline",
+      "timelines": [
+        "Flexible",
+        "As soon as possible",
+        "About a month",
+        "One to three months"
+      ],
+      "message": "About the project",
+      "messagePlaceholder": "What would you like to build? The goal, key features, anything that comes to mind…",
+      "submit": "Send request",
+      "sending": "Sending…",
+      "success": "Got it, thank you! I will reply soon.",
+      "error": "Sending failed; please try again or message me on Telegram or WhatsApp."
     }
   },
   "footer": {
