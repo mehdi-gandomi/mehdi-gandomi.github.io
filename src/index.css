@@ -1795,3 +1795,15 @@ html[lang='fa'] .hero-terminal-launcher-prompt {
     grid-template-columns: 1fr;
   }
 }
+
+/* Persian nav: brand and menu together on the right, language switch far left. */
+html[lang='fa'] .nav-inner {
+  justify-content: flex-start;
+  gap: 2.5rem;
+}
+html[lang='fa'] .nav-desktop {
+  flex: 1;
+}
+html[lang='fa'] .nav-lang-switch--desktop {
+  margin-inline-start: auto;
+}
