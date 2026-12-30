@@ -13,7 +13,9 @@
       <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
       <description>A circuit board designed by Claude Code that worked first time, free Antigravity app hosting, an OpenCode permission change to check, and a 2.6 GB model you can run at home.</description>
       <content:encoded><![CDATA[<p>Today's selection from the world of AI agents: a sensor board designed by a coding agent, free app hosting from Google, permission changes worth checking, and a small model you can run at home.</p>
+<p><img src="/uploads/ai-agent-digest-2026-12-30-cover.webp" alt="A robot assistant assembling a circuit board beside a pinball machine"></p>
 <h2>Built with agents</h2>
+<p><img src="/uploads/ai-agent-digest-2026-12-30-kitchen.webp" alt="A smart kitchen with a shopping list turning into a phone checklist and a coconut game on a handheld console"></p>
 <h3>A home sensor board designed by Claude Code, working on the first try</h3>
 <p>Martin Harizanov gave Claude Code the idea and the requirements for a smart-home thermometer, and got back the schematic, board layout, routing and a parts list with components that actually exist at the board maker. The agent also wrote the firmware. The finished sensor pairs a 2.9-inch e-paper display with an nRF52840 chip and talks to Home Assistant over Zigbee. The assembled boards powered up and worked straight away, though firmware updates over Zigbee take about 40 minutes and Harizanov is clear that his own layout experience still mattered. No design files are published yet, so treat it as a promising report rather than a kit you can copy today.</p>
 <h3>Photograph the kitchen shopping list, get it in your app</h3>
@@ -32,6 +34,7 @@
 <h3>OpenClaw tightened shell checks; some plugins need a new flag</h3>
 <p>OpenClaw's 2026.12.23 release adds approval or blocking when a shell command contains a hidden separator that could smuggle in a second command, and rechecks chat access before acting on queued messages. The breaking edge: plugins now need conversation access to receive messages before a chat is summarized or reset. If you rely on a third-party plugin, set <code>plugins.entries.&lt;id&gt;.hooks.allowConversationAccess</code> to <code>true</code> before upgrading. Bundled plugins keep access unless you denied it.</p>
 <h2>Run it at home</h2>
+<p><img src="/uploads/ai-agent-digest-2026-12-30-model.webp" alt="A laptop running a small glowing AI model, with a shield protecting a golden key"></p>
 <h3>Marlin-4B: a free 2.6 GB model for Ollama or LM Studio</h3>
 <p>Marlin-4B, from Simeron Technologies, is built on Qwen3.5-4B, is Apache-2.0 licensed, and its compressed file is 2.6 GB. It runs in Ollama with one command, and also loads in llama.cpp and LM Studio — where you may need to switch Speculative Decoding off. The makers report around 60 tokens per second on a free Colab T4. Keep expectations in proportion: on their own six-test average it scores below larger models such as Gemma 4 12B and Qwen3.5-9B, so the honest claim is best-in-class at its size, not a giant-killer. The README says nothing about tool calling, so do not count on it to drive an agent yet.</p>
 <h2>Worth knowing</h2>
