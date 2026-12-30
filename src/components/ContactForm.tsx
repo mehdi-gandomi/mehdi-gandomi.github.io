@@ -27,8 +27,6 @@ export default function ContactForm() {
   const { t } = useTranslation()
   const [status, setStatus] = useState<Status>('idle')
   const types = t<string[]>('contact.form.types', { returnObjects: true })
-  const budgets = t<string[]>('contact.form.budgets', { returnObjects: true })
-  const timelines = t<string[]>('contact.form.timelines', { returnObjects: true })
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -85,18 +83,6 @@ export default function ContactForm() {
             <label style={labelStyle} htmlFor="cf-type">{t('contact.form.type')}</label>
             <select id="cf-type" name="type" style={inputStyle} defaultValue={Array.isArray(types) ? types[0] : ''}>
               {Array.isArray(types) && types.map(v => <option key={v} value={v}>{v}</option>)}
-            </select>
-          </div>
-          <div>
-            <label style={labelStyle} htmlFor="cf-budget">{t('contact.form.budget')}</label>
-            <select id="cf-budget" name="budget" style={inputStyle} defaultValue={Array.isArray(budgets) ? budgets[0] : ''}>
-              {Array.isArray(budgets) && budgets.map(v => <option key={v} value={v}>{v}</option>)}
-            </select>
-          </div>
-          <div>
-            <label style={labelStyle} htmlFor="cf-timeline">{t('contact.form.timeline')}</label>
-            <select id="cf-timeline" name="timeline" style={inputStyle} defaultValue={Array.isArray(timelines) ? timelines[0] : ''}>
-              {Array.isArray(timelines) && timelines.map(v => <option key={v} value={v}>{v}</option>)}
             </select>
           </div>
         </div>
