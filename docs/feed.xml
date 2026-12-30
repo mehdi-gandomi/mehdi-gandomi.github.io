@@ -7,6 +7,43 @@
     <language>en-US</language>
     <atom:link href="https://mgandomi.ir/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Daily AI Agent Digest — December 30, 2026</title>
+      <link>https://mgandomi.ir/blog/ai-agent-digest-2026-12-30/</link>
+      <guid isPermaLink="true">https://mgandomi.ir/blog/ai-agent-digest-2026-12-30/</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A circuit board designed by Claude Code that worked first time, free Antigravity app hosting, an OpenCode permission change to check, and a 2.6 GB model you can run at home.</description>
+      <content:encoded><![CDATA[<p>Today's selection from the world of AI agents: a sensor board designed by a coding agent, free app hosting from Google, permission changes worth checking, and a small model you can run at home.</p>
+<h2>Built with agents</h2>
+<h3>A home sensor board designed by Claude Code, working on the first try</h3>
+<p>Martin Harizanov gave Claude Code the idea and the requirements for a smart-home thermometer, and got back the schematic, board layout, routing and a parts list with components that actually exist at the board maker. The agent also wrote the firmware. The finished sensor pairs a 2.9-inch e-paper display with an nRF52840 chip and talks to Home Assistant over Zigbee. The assembled boards powered up and worked straight away, though firmware updates over Zigbee take about 40 minutes and Harizanov is clear that his own layout experience still mattered. No design files are published yet, so treat it as a promising report rather than a kit you can copy today.</p>
+<h3>Photograph the kitchen shopping list, get it in your app</h3>
+<p>A Home Assistant integration called Shopping OCR turns a photo of a handwritten fridge list into items in the Bring! shopping app. You check a preview, fix anything the model misread, and confirm items it is unsure about before sending. It runs on Home Assistant's AI Tasks, so you choose the model yourself, and it strips photo metadata such as GPS coordinates before upload. It needs Home Assistant 2026.11 or later, installs through HACS, and is MIT-licensed.</p>
+<h3>A family vibe-coded the same game for browser, Playdate and Cardputer</h3>
+<p>Coconut Island is a small adventure about a coconut looking for its siblings, built by Marcello Bastéa-Forte with his daughter while Claude wrote the code. It runs in the browser and switches between three presentations: full web, a 240×135 Cardputer view, and black-and-white for the Playdate handheld. All 61 versions are kept and playable, and the devlog is the interesting part — it shows family feedback turning into new versions over four days, including real instruments after the music was judged too slow and phones getting hot during play.</p>
+<h3>A new Sega Master System pinball game, made with Claude</h3>
+<p>Volt Orchard Pinball is an 864 KB game for the 1980s console with four tables, a table editor and two-player mode, released on itch.io with an AI-assisted label. It builds with the usual homebrew toolchain. Whether it has been tested on real hardware is not stated, so an emulator is the sensible first stop.</p>
+<h3>A touchscreen for old Honeywell alarm panels</h3>
+<p>An owner of a Honeywell Vista-20P panel built a 7-inch touchscreen keypad on ESPHome and an ESP32-P4 board. It speaks the panel's own protocol over the existing wiring, so the alarm side keeps working when Wi-Fi or Home Assistant is down, and it shows Home Assistant tiles when the network is up. Claude helped with code and documentation, on top of a library the maker had written long before. It is a hobby project, not a certified safety device, and a regular keypad stays on the panel.</p>
+<h2>What changed</h2>
+<h3>Antigravity can now publish your app, free for up to 10 apps</h3>
+<p>If you pay for Google AI Pro or Ultra, Google's Antigravity agent can build a web app and put it on a live <code>.cloud.run</code> address, handling the Google Cloud setup, a database and Google Sign-In for you. The free Starter Tier covers up to 10 apps with one running copy each. Free, AI Plus and work or school accounts are not eligible, and availability depends on region.</p>
+<h3>OpenCode 2.7: check your permissions before updating</h3>
+<p>OpenCode 2.7.0, released December 29, quietly changes what an existing setup allows. The separate web-fetch tool is gone; fetching now goes through Code Mode's <code>fetch</code>, still gated by the <code>webfetch</code> permission. If you restrict <code>shell</code>, add a rule for the new <code>opencode_api</code> permission. And leftover <code>experimental.</code> flags in your config are now ignored, so old <code>false</code> opt-outs no longer apply. Worth a two-minute config review before you update.</p>
+<h3>OpenClaw tightened shell checks; some plugins need a new flag</h3>
+<p>OpenClaw's 2026.12.23 release adds approval or blocking when a shell command contains a hidden separator that could smuggle in a second command, and rechecks chat access before acting on queued messages. The breaking edge: plugins now need conversation access to receive messages before a chat is summarized or reset. If you rely on a third-party plugin, set <code>plugins.entries.&lt;id&gt;.hooks.allowConversationAccess</code> to <code>true</code> before upgrading. Bundled plugins keep access unless you denied it.</p>
+<h2>Run it at home</h2>
+<h3>Marlin-4B: a free 2.6 GB model for Ollama or LM Studio</h3>
+<p>Marlin-4B, from Simeron Technologies, is built on Qwen3.5-4B, is Apache-2.0 licensed, and its compressed file is 2.6 GB. It runs in Ollama with one command, and also loads in llama.cpp and LM Studio — where you may need to switch Speculative Decoding off. The makers report around 60 tokens per second on a free Colab T4. Keep expectations in proportion: on their own six-test average it scores below larger models such as Gemma 4 12B and Qwen3.5-9B, so the honest claim is best-in-class at its size, not a giant-killer. The README says nothing about tool calling, so do not count on it to drive an agent yet.</p>
+<h2>Worth knowing</h2>
+<h3>Why AI-made browser games all look the same</h3>
+<p>A December 28 post by Himanshu Kattelu points at near-identical titles, two racing-game prompts sharing 23 words in a row, and one account behind 476 of 547 games listed on a game site in four weeks. His explanation is the sunk-cost fallacy of AI subscription quotas: people generate because the quota is there, starting from similar prompts — three.js racers, zombie shooters, names like Frostline. The practical lesson for builders: search your title first, start from your own idea rather than a one-line prompt, and treat play counts with suspicion.</p>
+<h3>An Obsidian plugin that warns before you paste an API key into a chatbot</h3>
+<p>After twice nearly pasting an old key along with a note's frontmatter, a developer built a plugin that bundles notes for Claude or ChatGPT, strips frontmatter, estimates tokens, and warns when it spots a key pattern from OpenAI, Anthropic, AWS, GitHub, Slack, Google or Stripe. It runs locally, the core is free and MIT-licensed, with an optional one-time Pro tier. Even without the plugin, the habit is worth copying: read your note's properties before it goes into a chat.</p>
+<hr>
+<p>Story selection via <a href="https://substratics.com/intake/2026-12-30/">Substratics Intake, December 30, 2026</a>, which links to the original source of every story.</p>
+]]></content:encoded>
+    </item>
+    <item>
       <title>Sharing a Laravel API between a website and a mobile app</title>
       <link>https://mgandomi.ir/blog/web-mobile-laravel-api/</link>
       <guid isPermaLink="true">https://mgandomi.ir/blog/web-mobile-laravel-api/</guid>
