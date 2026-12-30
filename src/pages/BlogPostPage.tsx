@@ -2,6 +2,7 @@ import type { MouseEvent } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { useTranslation } from '../i18n'
 import Nav from '../components/Nav'
+import Comments from '../components/Comments'
 import { displayName, getArticle, homePath, type Lang, localizeDigits } from '../data/site'
 import { BLOG_POST_MAX_WIDTH } from '../constants/layout'
 
@@ -91,6 +92,8 @@ export default function BlogPostPage() {
                   className="article-body"
                   dangerouslySetInnerHTML={{ __html: post.html ?? '' }}
                 />
+
+                <Comments lang={lang} />
               </article>
           )
         )}
