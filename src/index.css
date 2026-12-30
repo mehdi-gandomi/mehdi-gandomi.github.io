@@ -1761,3 +1761,37 @@ html[lang='fa'] .hero-terminal-launcher-prompt {
 .article-comments .wl-avatar {
   display: none !important;
 }
+
+/* Compact contact: form and cards side by side, less scroll. */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.contact-layout .contact-grid {
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+}
+.contact-layout .contact-card {
+  min-height: 50px;
+  padding: 0.45rem 0.8rem;
+}
+.contact-layout .contact-card-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+@media (max-width: 900px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+  .contact-layout .contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .contact-layout .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}

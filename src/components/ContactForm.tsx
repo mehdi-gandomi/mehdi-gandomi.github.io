@@ -52,15 +52,14 @@ export default function ContactForm() {
       style={{
         border: '1px solid #222',
         borderRadius: 16,
-        padding: '1.75rem',
-        marginBottom: '2.5rem',
+        padding: '1.25rem 1.4rem',
         background: '#0d0d0d',
       }}
     >
       <h3 style={{ fontSize: '1.15rem', fontWeight: 600, color: '#f0f0f0', marginBottom: '0.5rem' }}>
         {t('contact.form.title')}
       </h3>
-      <p style={{ color: '#8f8f8f', fontSize: '0.9rem', lineHeight: 1.8, marginBottom: '1.5rem' }}>
+      <p style={{ color: '#8f8f8f', fontSize: '0.9rem', lineHeight: 1.8, marginBottom: '1rem' }}>
         {t('contact.form.description')}
       </p>
       <form onSubmit={onSubmit}>
@@ -93,7 +92,7 @@ export default function ContactForm() {
             name="message"
             required
             maxLength={3000}
-            rows={5}
+            rows={3}
             style={{ ...inputStyle, resize: 'vertical', lineHeight: 1.9 }}
             placeholder={t('contact.form.messagePlaceholder')}
           />

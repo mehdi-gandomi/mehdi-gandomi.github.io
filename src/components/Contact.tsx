@@ -65,61 +65,35 @@ export default function Contact() {
       style={{
         maxWidth: PAGE_MAX_WIDTH,
         margin: '0 auto',
-        padding: '5rem 2rem 5.5rem',
+        padding: '3rem 2rem 3.5rem',
         width: '100%',
       }}
     >
       <span className="section-label">{t('contact.label')}</span>
 
-      <div style={{ maxWidth: 560, marginTop: '2.5rem' }}>
+      <div style={{ marginTop: '1.25rem', marginBottom: '1.5rem' }}>
         <h2
           style={{
-            fontSize: '2rem',
+            fontSize: '1.7rem',
             fontWeight: 600,
             color: '#f0f0f0',
             letterSpacing: '-0.02em',
-            marginBottom: '1rem',
+            marginBottom: '0.4rem',
           }}
         >
           {t('contact.title')}
         </h2>
-        <p style={{ color: '#8f8f8f', lineHeight: 1.8, marginBottom: '2.5rem', fontSize: '0.95rem' }}>
+        <p style={{ color: '#8f8f8f', lineHeight: 1.7, marginBottom: '0', fontSize: '0.95rem' }}>
           {t('contact.description')}
         </p>
 
-        <a
-          href="mailto:mgandomi.ir@gmail.com"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.6rem',
-            padding: '0.75rem 1.75rem',
-            background: 'transparent',
-            color: '#4ade80',
-            border: '1px solid #4ade80',
-            borderRadius: 6,
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: '0.85rem',
-            letterSpacing: '0.05em',
-            transition: 'background 0.2s ease, color 0.2s ease',
-            marginBottom: '2.25rem',
-          }}
-          onMouseEnter={e => {
-            e.currentTarget.style.background = 'rgba(74,222,128,0.08)'
-          }}
-          onMouseLeave={e => {
-            e.currentTarget.style.background = 'transparent'
-          }}
-        >
-          <Mail size={15} />
-          {t('contact.sayHello')}
-        </a>
 
       </div>
 
-      <ContactForm />
+      <div className="contact-layout">
+        <ContactForm />
 
-      <div className="contact-grid">
+        <div className="contact-grid">
         {socials.map(s => (
           <a
             key={s.label}
@@ -135,6 +109,7 @@ export default function Contact() {
             </span>
           </a>
         ))}
+        </div>
       </div>
     </section>
   )
