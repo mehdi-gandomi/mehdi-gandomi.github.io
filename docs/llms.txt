@@ -1,0 +1,33 @@
+# مهدی گندمی — Mehdi Gandomi
+
+> برنامه‌نویس فول‌استک وب (Laravel/PHP، Node.js) و سازندهٔ محصولات هوش مصنوعی فارسی: چت‌بات پشتیبانی منبع‌دار، مدیریت سفارش فروشگاه‌های چندکاناله و اتوماسیون کسب‌وکار. سایت دوزبانه است؛ نسخهٔ فارسی در /fa/ و انگلیسی در ریشه.
+> Full-stack web developer (Laravel/PHP, Node.js) building Persian AI products: source-grounded support chatbots, multi-channel shop order management, and business automation. Bilingual site: Persian under /fa/, English at the root.
+
+## Main pages / صفحه‌های اصلی
+
+- [خانه (فارسی)](https://mgandomi.ir/fa/): معرفی، پروژه‌ها و فرم سفارش پروژه
+- [Home (English)](https://mgandomi.ir/): intro, projects and project-order form
+- [رزومه](https://mgandomi.ir/fa/resume/): سابقه و مهارت‌ها
+- [Resume](https://mgandomi.ir/resume/): background and skills
+
+## Blog / وبلاگ
+
+- [نوشته‌ها (فارسی)](https://mgandomi.ir/fa/blog/): همهٔ مقاله‌ها با جستجو و فیلتر دسته
+- [Blog (English)](https://mgandomi.ir/blog/): all articles with search and category filter
+- [اخبار هوش مصنوعی](https://mgandomi.ir/fa/blog/category/ai-news/): خبرهای مهم AI با راستی‌آزمایی از منبع اصلی و تحلیل کاربردی
+- [کارهای جالب با هوش مصنوعی](https://mgandomi.ir/fa/blog/category/ai-use-cases/): کاربردهای واقعی ایجنت‌ها در کسب‌وکار و زندگی
+- [ابزارها و مدل‌های هوش مصنوعی](https://mgandomi.ir/fa/blog/category/ai-tools/): بررسی ابزار و مدل تازه
+- [توسعه نرم‌افزار](https://mgandomi.ir/fa/blog/category/development/): Laravel، API، Redis و نگهداری کدبیس
+
+## Feeds / خوراک‌ها
+
+- [RSS فارسی](https://mgandomi.ir/fa/feed.xml)
+- [RSS English](https://mgandomi.ir/feed.xml)
+- [Sitemap](https://mgandomi.ir/sitemap.xml)
+
+## Profiles / پروفایل‌ها
+
+- [GitHub](https://github.com/mehdi-gandomi)
+- [LinkedIn](https://www.linkedin.com/in/mehdi-gandomi/)
+- [Instagram](https://www.instagram.com/mgandomi.ir/)
+- [Telegram](https://t.me/mehdigandomi)
