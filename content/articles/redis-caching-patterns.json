@@ -2,6 +2,24 @@
   "slug": "redis-caching-patterns",
   "date": "2025-02-08",
   "readTime": 1,
+  "categories": [
+    "development"
+  ],
+  "tags": {
+    "fa": [
+      "Redis",
+      "کش",
+      "Laravel",
+      "Node.js",
+      "لاراول"
+    ],
+    "en": [
+      "Redis",
+      "caching",
+      "Laravel",
+      "Node.js"
+    ]
+  },
   "en": {
     "title": "Redis Caching Patterns for Backend Services",
     "excerpt": "Cache-aside, TTL strategy, and invalidation approaches that work in real Laravel and Node projects.",

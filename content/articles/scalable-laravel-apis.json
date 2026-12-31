@@ -2,6 +2,24 @@
   "slug": "scalable-laravel-apis",
   "date": "2025-03-12",
   "readTime": 1,
+  "categories": [
+    "development"
+  ],
+  "tags": {
+    "fa": [
+      "Laravel",
+      "API",
+      "PHP",
+      "معماری نرم‌افزار",
+      "لاراول"
+    ],
+    "en": [
+      "Laravel",
+      "API",
+      "PHP",
+      "software architecture"
+    ]
+  },
   "en": {
     "title": "Building Scalable Laravel APIs",
     "excerpt": "Practical patterns for structuring controllers, services, and validation in production Laravel APIs.",

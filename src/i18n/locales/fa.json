@@ -480,7 +480,17 @@
     "indexDescription": "نوشته‌های مهدی گندمی دربارهٔ Laravel، PHP، Node.js، طراحی API و اجرای سرویس‌های وب در محیط واقعی.",
     "viewAll": "مشاهدهٔ همهٔ مقاله‌ها",
     "commentsTitle": "نظرات",
-    "commentsNote": "بدون نیاز به ثبت‌نام؛ فقط نامتان را بنویسید و نظر بدهید. نظرها پس از تأیید نمایش داده می‌شوند."
+    "commentsNote": "بدون نیاز به ثبت‌نام؛ فقط نامتان را بنویسید و نظر بدهید. نظرها پس از تأیید نمایش داده می‌شوند.",
+    "searchLabel": "جستجو در مقاله‌ها",
+    "searchPlaceholder": "جستجو: مثلاً Laravel، ایجنت، Redis…",
+    "clearSearch": "پاک کردن جستجو",
+    "allCategories": "همهٔ مقاله‌ها",
+    "noResults": "مقاله‌ای با این جستجو پیدا نشد.",
+    "resultsCount": "{{count}} مقاله",
+    "relatedTitle": "مقاله‌های مرتبط",
+    "backToBlog": "بازگشت به وبلاگ",
+    "categoriesLabel": "دسته‌بندی مقاله‌ها",
+    "tagsLabel": "برچسب‌ها"
   },
   "contact": {
     "label": "۰۸. تماس",

@@ -2,6 +2,24 @@
   "slug": "maintaining-long-running-php",
   "date": "2025-01-15",
   "readTime": 1,
+  "categories": [
+    "development"
+  ],
+  "tags": {
+    "fa": [
+      "PHP",
+      "Laravel",
+      "بدهی فنی",
+      "نگهداری نرم‌افزار",
+      "لاراول"
+    ],
+    "en": [
+      "PHP",
+      "Laravel",
+      "technical debt",
+      "maintenance"
+    ]
+  },
   "en": {
     "title": "Lessons from Maintaining Long-Running PHP Codebases",
     "excerpt": "What a decade of Laravel maintenance taught me about upgrades, debt, and team velocity.",

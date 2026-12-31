@@ -1,4 +1,18 @@
+import categoriesData from '../../content/categories.json'
+
 export type Lang = 'en' | 'fa'
+
+export type Category = {
+  slug: string
+  fa: { name: string; intro: string }
+  en: { name: string; intro: string }
+}
+
+export const CATEGORIES: Category[] = categoriesData.items
+
+export function getCategory(slug: string): Category | undefined {
+  return CATEGORIES.find(category => category.slug === slug)
+}
 
 export type SiteArticle = {
   slug: string
@@ -7,12 +21,20 @@ export type SiteArticle = {
   title: string
   excerpt?: string
   html?: string
+  categories: string[]
+  tags: string[]
+  cover?: { src: string; alt: string }
+  searchText?: string
 }
 
 type InjectedArticle = {
   slug: string
   date: string
   readTime: number
+  categories?: string[]
+  tags?: string[]
+  cover?: { src: string; alt: string }
+  searchText?: string
   en?: { title: string; excerpt?: string; html?: string } | boolean
   fa?: { title: string; excerpt?: string; html?: string } | boolean
 }
@@ -41,6 +63,10 @@ export function blogIndexPath(lang: Lang): string {
   return lang === 'fa' ? '/fa/blog/' : '/blog/'
 }
 
+export function categoryPath(lang: Lang, slug: string): string {
+  return lang === 'fa' ? `/fa/blog/category/${slug}/` : `/blog/category/${slug}/`
+}
+
 export function resumePath(lang: Lang): string {
   return lang === 'fa' ? '/fa/resume/' : '/resume/'
 }
@@ -49,6 +75,8 @@ export function resumePath(lang: Lang): string {
 export function alternatePath(pathname: string): string {
   const lang = langFromPath(pathname)
   const other: Lang = lang === 'fa' ? 'en' : 'fa'
+  const category = pathname.match(/\/blog\/category\/([^/]+)\/?$/)?.[1]
+  if (category) return categoryPath(other, category)
   const slug = pathname.match(/\/blog\/([^/]+)\/?$/)?.[1]
   if (slug) return articlePath(other, slug)
   if (/^\/(fa\/)?blog\/?$/.test(pathname)) return blogIndexPath(other)
@@ -58,6 +86,40 @@ export function alternatePath(pathname: string): string {
 
 export function displayName(lang: Lang): string {
   return lang === 'fa' ? 'مهدی گندمی' : 'Mehdi Gandomi'
+}
+
+/**
+ * Search normalization so Persian queries match regardless of keyboard:
+ * Arabic ي/ك become Persian ی/ک, ZWNJ and diacritics are dropped, and
+ * Persian/Arabic digits become Latin digits.
+ */
+export function normalizeSearchText(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[يى]/g, 'ی')
+    .replace(/ك/g, 'ک')
+    .replace(/ة/g, 'ه')
+    .replace(/[ً-ٰٟ‌‏‎]/g, '')
+    .replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
+    .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)))
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+export function articleMatchesSearch(article: SiteArticle, lang: Lang, query: string): boolean {
+  const terms = normalizeSearchText(query).split(' ').filter(Boolean)
+  if (!terms.length) return true
+  const categoryNames = article.categories
+    .map(slug => getCategory(slug)?.[lang].name ?? slug)
+    .join(' ')
+  const haystack = normalizeSearchText([
+    article.title,
+    article.excerpt ?? '',
+    article.tags.join(' '),
+    categoryNames,
+    article.searchText ?? '',
+  ].join(' '))
+  return terms.every(term => haystack.includes(term))
 }
 
 /**
@@ -93,6 +155,10 @@ export function getArticles(lang: Lang): SiteArticle[] {
         title: content.title,
         excerpt: content.excerpt,
         html: content.html,
+        categories: article.categories ?? [],
+        tags: article.tags ?? [],
+        cover: article.cover,
+        searchText: article.searchText,
       }]
     })
   }
@@ -103,6 +169,9 @@ export function getArticles(lang: Lang): SiteArticle[] {
     title: post[lang].title,
     excerpt: post[lang].excerpt,
     html: post[lang].content.map(paragraph => `<p>${paragraph}</p>`).join('\n'),
+    categories: ['development'],
+    tags: [],
+    searchText: post[lang].content.join(' '),
   }))
 }
 

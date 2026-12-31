@@ -139,6 +139,38 @@ collections:
         pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Use lowercase English letters, numbers and hyphens."]
       - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
       - { label: Reading time in minutes, name: readTime, widget: number, value_type: int, min: 1, default: 5 }
+      - label: Categories
+        name: categories
+        widget: select
+        multiple: true
+        default: [development]
+        hint: First category is the primary one (breadcrumb and article section).
+        options:
+          - { label: "اخبار هوش مصنوعی / AI News", value: ai-news }
+          - { label: "کارهای جالب با هوش مصنوعی / AI Use Cases", value: ai-use-cases }
+          - { label: "ابزارها و مدل‌های هوش مصنوعی / AI Tools", value: ai-tools }
+          - { label: "توسعه نرم‌افزار / Development", value: development }
+      - label: Tags
+        name: tags
+        widget: object
+        required: false
+        fields:
+          - { label: "برچسب‌های فارسی", name: fa, widget: list, required: false, hint: "Separate with commas" }
+          - { label: English tags, name: en, widget: list, required: false, hint: "Separate with commas" }
+      - label: Cover image
+        name: cover
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { label: Image, name: src, widget: image, required: false, choose_url: false }
+          - label: Alt text
+            name: alt
+            widget: object
+            required: false
+            fields:
+              - { label: "متن جایگزین فارسی", name: fa, required: false }
+              - { label: English alt text, name: en, required: false }
       - label: English
         name: en
         widget: object

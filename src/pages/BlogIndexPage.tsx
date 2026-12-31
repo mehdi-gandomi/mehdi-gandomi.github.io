@@ -1,13 +1,50 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Search, X } from 'lucide-react'
 import { useTranslation } from '../i18n'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
-import { articlePath, blogIndexPath, getArticles, type Lang, localizeDigits } from '../data/site'
+import BlogCard from '../components/BlogCard'
+import {
+  articleMatchesSearch,
+  blogIndexPath,
+  CATEGORIES,
+  categoryPath,
+  getArticles,
+  getCategory,
+  type Lang,
+  localizeDigits,
+} from '../data/site'
 import { PAGE_MAX_WIDTH } from '../constants/layout'
 
-export default function BlogIndexPage() {
+export default function BlogIndexPage({ categorySlug }: { categorySlug?: string }) {
   const { t, i18n } = useTranslation()
   const lang: Lang = i18n.language === 'fa' ? 'fa' : 'en'
-  const posts = getArticles(lang)
+  const category = categorySlug ? getCategory(categorySlug) : undefined
+  const allPosts = getArticles(lang)
+  const posts = category
+    ? allPosts.filter(post => post.categories.includes(category.slug))
+    : allPosts
+
+  const [query, setQuery] = useState(() =>
+    typeof window === 'undefined'
+      ? ''
+      : new URLSearchParams(window.location.search).get('q') ?? '',
+  )
+
+  // Keep ?q= in the URL so a search can be shared or bookmarked, without
+  // reloading the prerendered page.
+  useEffect(() => {
+    const url = new URL(window.location.href)
+    if (query.trim()) url.searchParams.set('q', query.trim())
+    else url.searchParams.delete('q')
+    window.history.replaceState(null, '', url)
+  }, [query])
+
+  const visible = useMemo(
+    () => posts.filter(post => articleMatchesSearch(post, lang, query)),
+    [posts, lang, query],
+  )
+  const searching = query.trim().length > 0
 
   return (
     <div style={{ position: 'relative', minHeight: '100vh' }}>
@@ -32,79 +69,73 @@ export default function BlogIndexPage() {
             lineHeight: 1.25,
           }}
         >
-          {t('blog.title')}
+          {category ? category[lang].name : t('blog.title')}
         </h1>
-        <p style={{ color: '#888', lineHeight: 1.8, maxWidth: 640, marginBottom: '3rem' }}>
-          {t('blog.indexDescription')}
+        <p style={{ color: '#888', lineHeight: 1.8, maxWidth: 640, marginBottom: '1.75rem' }}>
+          {category ? category[lang].intro : t('blog.indexDescription')}
         </p>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-            gap: '1.25rem',
-          }}
-        >
-          {posts.map(post => (
+        <div className="blog-toolbar">
+          <div className="blog-search">
+            <Search size={16} aria-hidden="true" />
+            <label className="sr-only" htmlFor="blog-search-input">
+              {t('blog.searchLabel')}
+            </label>
+            <input
+              id="blog-search-input"
+              type="search"
+              value={query}
+              onChange={event => setQuery(event.target.value)}
+              placeholder={t('blog.searchPlaceholder')}
+              autoComplete="off"
+            />
+            {searching && (
+              <button
+                type="button"
+                className="blog-search-clear"
+                onClick={() => setQuery('')}
+                aria-label={t('blog.clearSearch')}
+              >
+                <X size={15} aria-hidden="true" />
+              </button>
+            )}
+          </div>
+          <nav className="category-filter" aria-label={t('blog.categoriesLabel')}>
             <a
-              key={post.slug}
-              href={articlePath(lang, post.slug)}
-              className="project-card"
-              style={{ display: 'block' }}
+              href={blogIndexPath(lang)}
+              className={!category ? 'category-chip is-active' : 'category-chip'}
+              aria-current={!category ? 'page' : undefined}
             >
-              <time
-                dateTime={post.date}
-                style={{
-                  fontFamily: "'JetBrains Mono', monospace",
-                  fontSize: '0.65rem',
-                  color: '#8f8f8f',
-                  letterSpacing: '0.04em',
-                }}
-              >
-                {new Date(post.date).toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US', {
-                  year: 'numeric',
-                  month: 'short',
-                  day: 'numeric',
-                })}
-                {' · '}
-                {t('blog.readTime', { minutes: localizeDigits(post.readTime, lang) })}
-              </time>
-              <h2
-                style={{
-                  color: '#f0f0f0',
-                  fontWeight: 500,
-                  fontSize: '1.05rem',
-                  marginTop: '0.75rem',
-                  marginBottom: '0.5rem',
-                  lineHeight: 1.5,
-                }}
-              >
-                {post.title}
-              </h2>
-              <p style={{ color: '#777', fontSize: '0.85rem', lineHeight: 1.7, marginBottom: '1rem' }}>
-                {post.excerpt}
-              </p>
-              <span
-                style={{
-                  fontFamily: "'JetBrains Mono', monospace",
-                  fontSize: '0.68rem',
-                  color: '#4ade80',
-                  letterSpacing: '0.04em',
-                }}
-              >
-                {lang === 'fa' ? (
-                  <>
-                    {t('blog.readMoreArrow')} {t('blog.readMore')}
-                  </>
-                ) : (
-                  <>
-                    {t('blog.readMore')} {t('blog.readMoreArrow')}
-                  </>
-                )}
-              </span>
+              {t('blog.allCategories')}
             </a>
-          ))}
+            {CATEGORIES.map(item => (
+              <a
+                key={item.slug}
+                href={categoryPath(lang, item.slug)}
+                className={category?.slug === item.slug ? 'category-chip is-active' : 'category-chip'}
+                aria-current={category?.slug === item.slug ? 'page' : undefined}
+              >
+                {item[lang].name}
+              </a>
+            ))}
+          </nav>
         </div>
+
+        {searching && (
+          <p className="blog-results-count" role="status">
+            {t('blog.resultsCount', { count: localizeDigits(visible.length, lang) })}
+          </p>
+        )}
+
+        {visible.length ? (
+          <div className="blog-grid">
+            {visible.map(post => (
+              <BlogCard key={post.slug} lang={lang} post={post} />
+            ))}
+          </div>
+        ) : (
+          <p className="blog-empty">{t('blog.noResults')}</p>
+        )}
 
         <p style={{ marginTop: '3rem', fontSize: '0.85rem' }}>
           <a href={lang === 'fa' ? '/fa/feed.xml' : '/feed.xml'} style={{ color: '#4ade80' }}>

@@ -23,6 +23,8 @@ export default function App() {
     page = <HomePage />
   } else if (/^\/(fa\/)?blog\/?$/.test(path)) {
     page = <BlogIndexPage />
+  } else if (/^\/(fa\/)?blog\/category\/[^/]+\/?$/.test(path)) {
+    page = <BlogIndexPage categorySlug={path.match(/\/blog\/category\/([^/]+)\/?$/)?.[1]} />
   } else if (/^\/(fa\/)?blog\/[^/]+\/?$/.test(path)) {
     page = <BlogPostPage />
   } else if (/^\/(fa\/)?resume\/?$/.test(path)) {

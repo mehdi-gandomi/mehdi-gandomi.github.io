@@ -2,6 +2,24 @@
   "slug": "web-mobile-laravel-api",
   "date": "2026-12-18",
   "readTime": 2,
+  "categories": [
+    "development"
+  ],
+  "tags": {
+    "fa": [
+      "Laravel",
+      "API",
+      "اپ موبایل",
+      "وب",
+      "لاراول"
+    ],
+    "en": [
+      "Laravel",
+      "API",
+      "mobile app",
+      "web"
+    ]
+  },
   "fa": {
     "title": "طراحی API مشترک برای وب و اپ موبایل با لاراول",
     "excerpt": "با مثال پیگیری سفارش ببینیم چطور یک بک‌اند Laravel به سایت و اپ Flutter پاسخ می‌دهد، بدون اینکه اطلاعات داخلی فروشگاه را به کاربر بدهد.",

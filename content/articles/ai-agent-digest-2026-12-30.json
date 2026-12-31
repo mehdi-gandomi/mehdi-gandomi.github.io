@@ -11,5 +11,30 @@
     "title": "دایجست روزانهٔ ایجنت‌های هوش مصنوعی — ۳۰ دسامبر ۲۰۲۶"
   },
   "readTime": 6,
+  "categories": [
+    "ai-use-cases",
+    "ai-tools"
+  ],
+  "tags": {
+    "fa": [
+      "ایجنت هوش مصنوعی",
+      "Claude Code",
+      "خانه هوشمند",
+      "مدل محلی"
+    ],
+    "en": [
+      "AI agents",
+      "Claude Code",
+      "smart home",
+      "local models"
+    ]
+  },
+  "cover": {
+    "src": "/uploads/ai-agent-digest-2026-12-30-cover.webp",
+    "alt": {
+      "fa": "دستیار رباتی در حال مونتاژ برد مدار کنار دستگاه پین‌بال",
+      "en": "A robot assistant assembling a circuit board next to a pinball machine"
+    }
+  },
   "slug": "ai-agent-digest-2026-12-30"
 }

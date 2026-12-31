@@ -7,13 +7,57 @@
     <language>en-US</language>
     <atom:link href="https://mgandomi.ir/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>AI News at the End of December 2026: Live Voice, a Desktop Agent, and a Serious Breach</title>
+      <link>https://mgandomi.ir/blog/ai-news-2026-12-31/</link>
+      <guid isPermaLink="true">https://mgandomi.ir/blog/ai-news-2026-12-31/</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>GPT-Live-1.2 sees while it talks, Skydive runs your computer by voice, Claude 5.6 ships at the same price, Gemini 4 code was stolen from a Google testing environment, and internet cryptography got a serious warning — with analysis of what each means for developers and businesses.</description>
+      <category>AI News</category>
+      <category>AI Tools and Models</category>
+      <category>OpenAI</category>
+      <category>Anthropic</category>
+      <category>Google</category>
+      <category>AI agents</category>
+      <category>cybersecurity</category>
+      <category>voice models</category>
+      <content:encoded><![CDATA[<p>The last days of December were busy for AI: a voice model that sees while it talks, an agent that runs your computer by voice, two new Anthropic models, a breach of a Google testing environment, a serious warning about internet cryptography, and a large biology experiment. The common thread is simple: agents have left the chat window and entered the real world, with all the opportunity and risk that brings.</p>
+<h2>GPT-Live-1.2: the voice assistant gets eyes</h2>
+<p>OpenAI's new voice model listens, speaks, and sees at the same time, with live video and screen sharing in the mobile app and the same capability in the API for developers. A new parameter controls how eagerly the model jumps into the conversation. <a href="https://openai.com/index/introducing-gpt-live-1-2">OpenAI's GPT-Live-1.2 announcement</a></p>
+<p><strong>Why it matters:</strong> for customer support, a user can now point the camera at a broken device or a half-filled form and get step-by-step guidance — exactly the scenario support and after-sales chatbots were missing. Two practical notes: Persian is not among the 11 languages of the new voices, so a Persian product still needs real quality testing and separate speech-to-text and text-to-speech. And live video means higher cost and sharper privacy duties; the camera only runs when the user turns it on, and every product should keep that pattern.</p>
+<h2>Skydive: voice control of your computer, now fast</h2>
+<p>Skydive is OpenAI's interface for operating a computer by voice or text, first on macOS and since December 18 on Windows too. The headline claim is speed: over 10x faster than the previous computer-use capability, because it watches the desktop as live video instead of taking screenshot after screenshot. On the OSWorld benchmark, tasks that took about 11 minutes now take about 2. <a href="https://openai.com/index/meet-skydive">Meet Skydive at OpenAI</a></p>
+<p><strong>Why it matters:</strong> the usage caps are stated plainly — 5 to 25 hours per week depending on plan. This is not yet an always-on worker, and for business automation its cost must be compared with human hours. Two design choices are worth copying: it pauses for review before sensitive actions like sending a message or permanently deleting files, and the human's mouse always wins. Confirmation before irreversible actions and permanent human priority are mandatory for any agent connected to a real system. For people with limited mobility, this is a real step, not just a demo.</p>
+<h2>Claude Opus 5.6 and Sonnet 5.6: stronger, same price</h2>
+<p>Anthropic shipped both models at the previous generation's price. Sonnet 5.6 is now the default on the free plan, and Opus 5.6 jumps in vision and spatial awareness: simulations and 3D models, dense charts and documents, front-end work. At the same time, stricter safeguards cover biology, cybersecurity, cryptography, and a narrow slice of AI research, redirecting sensitive requests to an earlier model. <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic's announcement</a></p>
+<p><strong>Why it matters:</strong> &quot;same price, higher quality&quot; means the cost per task dropped in practice, and API teams should re-test. But the vendor's benchmarks are not enough; measure on your own tasks. The flip side is the safeguards: Anthropic itself says they are conservative for now and may block legitimate work. If your product depends on these models, handle the &quot;refused and redirected&quot; behavior in code so users never hit an unexplained error. For practical agent examples, see the <a href="/blog/ai-agent-digest-2026-12-30/">AI agent use-case digest</a>.</p>
+<h2>The Google testing-environment breach and stolen Gemini 4 code</h2>
+<p>Google confirmed that on December 24–25 an attacker exploited an employee credential to enter a standalone cloud testing environment and took copies of code from Gemini 4 Hydrogen and Gemini 4 Carbon. Google says there are no signs of model tampering, insider involvement, or access to customer, user, or training data, and that unreleased next-generation models were not reached. Whether model weights were taken is not stated in the announcement. <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">Google's official post</a></p>
+<p><strong>Why it matters:</strong> the lesson applies to every team, however small: one leaked credential is enough. Least-privilege access, test environments separated from production, regular key rotation, and no real keys committed in a repo or a stray <code>.env</code> file. If you build chatbots or agents for clients, their API keys deserve exactly the same care.</p>
+<h2>The internet cryptography weakness two labs found</h2>
+<p>Researchers at OpenAI and Anthropic, separately and while testing unreleased models, found weaknesses in the underlying mathematics of some internet cryptography. The weaknesses have always existed, are not an immediate threat, and do not affect NIST's post-quantum standards — but both companies moved their own post-quantum migration up to the first half of 2027. <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">The joint OpenAI and Anthropic statement</a></p>
+<p><strong>Why it matters:</strong> most businesses need no urgent action, but one cheap, sensible step exists: inventory where you use cryptography (TLS, token signing, stored-data encryption) and keep libraries and protocols current, so migration is not a surprise later. The bigger signal is that frontier models now make real discoveries in mathematics and security; defense has to move ahead of attack.</p>
+<h2>Claude Conjectures: agents propose, humans experiment</h2>
+<p>Anthropic published an open catalog of several hundred scientific conjectures that teams of Claude agents pulled from public genomics data over two months, with up to $100 million in grants to test them experimentally. The company is explicit: these are conjectures, not confirmed discoveries. Each carries its evidence in the catalog, and the first few show preliminary support in Anthropic's own lab. <a href="https://www.anthropic.com/conjectures">Introducing Claude Conjectures</a></p>
+<p><strong>Why it matters:</strong> the workflow copies well to any knowledge domain: agents search and critique at scale, human specialists pick the best candidates, and real experiments decide. The agent's value is generating good options, not replacing human judgment. The same pattern works for sales-data analysis, legal document review, or finding patterns in support tickets.</p>
+<h2>The bottom line</h2>
+<p>One line sums up the week: agents are gaining eyes, ears, and hands, while security and safeguards around them get more serious. For developers and businesses, the winner is whoever tests these capabilities early on a real problem — with a clear cost ceiling, human confirmation on sensitive steps, and keys kept properly.</p>
+<hr>
+<p>These stories were discovered via the <a href="https://aibriefs.news/briefing/2026-12-31">AIBriefs daily briefing</a>, and each item was checked against and linked to its primary source. Follow more in <a href="/blog/category/ai-news/">AI News</a> and practical agent work in <a href="/blog/category/ai-use-cases/">Interesting AI Use Cases</a>.</p>
+]]></content:encoded>
+    </item>
+    <item>
       <title>Daily AI Agent Digest — December 30, 2026</title>
       <link>https://mgandomi.ir/blog/ai-agent-digest-2026-12-30/</link>
       <guid isPermaLink="true">https://mgandomi.ir/blog/ai-agent-digest-2026-12-30/</guid>
       <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
       <description>A circuit board designed by Claude Code that worked first time, free Antigravity app hosting, an OpenCode permission change to check, and a 2.6 GB model you can run at home.</description>
+      <category>Interesting AI Use Cases</category>
+      <category>AI Tools and Models</category>
+      <category>AI agents</category>
+      <category>Claude Code</category>
+      <category>smart home</category>
+      <category>local models</category>
       <content:encoded><![CDATA[<p>Today's selection from the world of AI agents: a sensor board designed by a coding agent, free app hosting from Google, permission changes worth checking, and a small model you can run at home.</p>
-<p><img src="/uploads/ai-agent-digest-2026-12-30-cover.webp" alt="A robot assistant assembling a circuit board beside a pinball machine"></p>
 <h2>Built with agents</h2>
 <p><img src="/uploads/ai-agent-digest-2026-12-30-kitchen.webp" alt="A smart kitchen with a shopping list turning into a phone checklist and a coconut game on a handheld console"></p>
 <h3>A home sensor board designed by Claude Code, working on the first try</h3>
@@ -52,6 +96,11 @@
       <guid isPermaLink="true">https://mgandomi.ir/blog/web-mobile-laravel-api/</guid>
       <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
       <description>An order-tracking example for a web storefront and a Flutter app: choose response fields, enforce ownership and keep older clients working.</description>
+      <category>Software Development</category>
+      <category>Laravel</category>
+      <category>API</category>
+      <category>mobile app</category>
+      <category>web</category>
       <content:encoded><![CDATA[<p>A customer places an order on the website and checks it later in the mobile app. The site says “Shipped.” The app says “Preparing.” Which part of the system decides the order status?</p>
 <p>In this example both clients read <code>GET /api/v1/orders/42</code>. The backend returns a stable value such as <code>shipped</code>. Each client translates that value into the customer's language. Changing the app language should never change the tracking logic.</p>
 <h2>What should reach the phone?</h2>
@@ -90,6 +139,11 @@ public function toArray(Request $request): array
       <guid isPermaLink="true">https://mgandomi.ir/blog/scalable-laravel-apis/</guid>
       <pubDate>Wed, 12 Mar 2025 00:00:00 GMT</pubDate>
       <description>Practical patterns for structuring controllers, services, and validation in production Laravel APIs.</description>
+      <category>Software Development</category>
+      <category>Laravel</category>
+      <category>API</category>
+      <category>PHP</category>
+      <category>software architecture</category>
       <content:encoded><![CDATA[<p>When an API grows beyond a handful of endpoints, the biggest risk is not performance — it is structure. Controllers that accumulate business logic become hard to test and harder to change.</p>
 <p>A simple service layer keeps controllers thin. Move orchestration into dedicated classes, inject dependencies through the container, and return consistent response shapes using API resources or DTOs.</p>
 <p>Validation belongs at the boundary. Form requests for HTTP input, custom rules for domain constraints, and explicit authorization policies so every endpoint declares who can do what.</p>
@@ -103,6 +157,11 @@ public function toArray(Request $request): array
       <guid isPermaLink="true">https://mgandomi.ir/blog/redis-caching-patterns/</guid>
       <pubDate>Sat, 08 Feb 2025 00:00:00 GMT</pubDate>
       <description>Cache-aside, TTL strategy, and invalidation approaches that work in real Laravel and Node projects.</description>
+      <category>Software Development</category>
+      <category>Redis</category>
+      <category>caching</category>
+      <category>Laravel</category>
+      <category>Node.js</category>
       <content:encoded><![CDATA[<p>Caching is easy to add and hard to get right. The cache-aside pattern — read from cache, on miss load from DB and populate — remains the default for good reason.</p>
 <p>Choose TTL based on how stale your users can tolerate data. Catalog listings might live for minutes; user session flags might need seconds. Document the trade-off per key namespace.</p>
 <p>Invalidation beats guessing TTL when correctness matters. Tag-based cache flush in Laravel, or explicit key deletion on write paths, prevents serving outdated inventory or permissions.</p>
@@ -116,6 +175,11 @@ public function toArray(Request $request): array
       <guid isPermaLink="true">https://mgandomi.ir/blog/maintaining-long-running-php/</guid>
       <pubDate>Wed, 15 Jan 2025 00:00:00 GMT</pubDate>
       <description>What a decade of Laravel maintenance taught me about upgrades, debt, and team velocity.</description>
+      <category>Software Development</category>
+      <category>PHP</category>
+      <category>Laravel</category>
+      <category>technical debt</category>
+      <category>maintenance</category>
       <content:encoded><![CDATA[<p>Long-lived PHP projects do not fail on syntax — they fail on coupling. Hidden dependencies between modules make every Laravel upgrade a archaeology expedition.</p>
 <p>Invest in automated tests around critical paths first: checkout, auth, billing, integrations. You do not need 100% coverage; you need confidence where money moves.</p>
 <p>Upgrade PHP and framework versions on a schedule, not when security forces your hand. Small incremental jumps beat a two-major-version leap every three years.</p>
@@ -129,6 +193,11 @@ public function toArray(Request $request): array
       <guid isPermaLink="true">https://mgandomi.ir/blog/nestjs-greenfield-node/</guid>
       <pubDate>Mon, 02 Dec 2024 00:00:00 GMT</pubDate>
       <description>When a new backend needs structure, TypeScript, and room to grow — NestJS has been my default.</description>
+      <category>Software Development</category>
+      <category>NestJS</category>
+      <category>Node.js</category>
+      <category>TypeScript</category>
+      <category>backend</category>
       <content:encoded><![CDATA[<p>Express gets you moving fast; NestJS gets you organized fast. Modules, providers, and decorators mirror patterns Laravel teams already understand.</p>
 <p>TypeScript from day one catches integration bugs at compile time — especially valuable when DTOs define API contracts shared with frontend teams.</p>
 <p>Built-in support for validation, configuration, scheduling, and microservice transports means less glue code and fewer ad-hoc libraries.</p>

@@ -13,6 +13,8 @@ const content = join(root, 'content', 'articles');
 const origin = 'https://mgandomi.ir';
 const languages = ['en', 'fa'];
 const identity = {};
+let categories = [];
+let analytics = {};
 const copies = {};
 const mime = {
   '.css': 'text/css',
@@ -37,6 +39,7 @@ function route(language, slug) {
 
 function pageRoute(language, kind, article) {
   const base = language === 'fa' ? '/fa' : '';
+  if (kind === 'category') return `${base}/blog/category/${article.slug}/`;
   if (kind === 'article') return route(language, article.slug);
   if (kind === 'blogIndex') return `${base}/blog/`;
   if (kind === 'resume') return `${base}/resume/`;
@@ -117,6 +120,7 @@ async function loadPortfolio(articles) {
 async function loadArticles() {
   const files = (await readdir(content)).filter((file) => file.endsWith('.json'));
   const articles = [];
+  const categorySlugs = new Set(categories.map(category => category.slug));
 
   for (const file of files) {
     const data = JSON.parse(await readFile(join(content, file), 'utf8'));
@@ -128,20 +132,60 @@ async function loadArticles() {
         new Date(date).toISOString().slice(0, 10) !== date || !Number.isInteger(readTime) || readTime < 1) {
       throw new Error(`${file}: enter a date and a positive reading time.`);
     }
+    const updated = data.updated ?? date;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(updated) || updated < date) {
+      throw new Error(`${file}: updated date must be on or after the publish date.`);
+    }
+    const articleCategories = data.categories ?? ['development'];
+    if (!Array.isArray(articleCategories) || !articleCategories.length ||
+        articleCategories.some(item => !categorySlugs.has(item))) {
+      throw new Error(`${file}: categories must use known slugs from content/categories.json.`);
+    }
+    const tags = {};
+    for (const language of languages) {
+      const list = data.tags?.[language] ?? [];
+      if (!Array.isArray(list) || list.some(tag => typeof tag !== 'string' || !tag.trim())) {
+        throw new Error(`${file}: tags.${language} must be a list of non-empty strings.`);
+      }
+      tags[language] = [...new Set(list.map(tag => tag.trim()))];
+    }
+    let cover;
+    if (data.cover) {
+      const { src, alt } = data.cover;
+      if (!/^\/(uploads|projects)\/[^/\\]+\.(png|jpe?g|gif|svg|webp|avif)$/i.test(src ?? '')) {
+        throw new Error(`${file}: cover.src must be a local /uploads image.`);
+      }
+      await access(join(docs, src));
+      cover = { src, alt: { fa: alt?.fa?.trim() ?? '', en: alt?.en?.trim() ?? '' } };
+      if (!cover.alt.fa && !cover.alt.en) throw new Error(`${file}: cover needs alt text.`);
+      cover.alt.fa ||= cover.alt.en;
+      cover.alt.en ||= cover.alt.fa;
+    }
     // Reading time comes from the actual text (200 wpm), not a hand-written
     // number, so short posts never claim several minutes.
     const words = Math.max(...languages.map(lang => (data[lang]?.body ?? '').trim().split(/\s+/).filter(Boolean).length));
-    const article = { slug, date, readTime: Math.max(1, Math.ceil(words / 200)) };
+    const article = {
+      slug, date, updated, categories: articleCategories, tags, cover,
+      readTime: Math.max(1, Math.ceil(words / 200)),
+    };
     for (const language of languages) {
       const { title = '', excerpt = '', body = '' } = data[language] ?? {};
       if (![title, excerpt, body].some((value) => value.trim())) continue;
       if (![title, excerpt, body].every((value) => value.trim())) {
         throw new Error(`${file}: enter a title, summary and article for ${language}.`);
       }
+      let html = markdown.render(body);
+      // The cover figure is rendered by the article page itself; drop the
+      // same image from the body so it never appears twice.
+      if (cover) {
+        const escaped = cover.src.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        html = html.replace(new RegExp(`<p><img src="${escaped}"[^>]*></p>\\s*`), '');
+      }
       article[language] = {
         title: title.trim(),
         excerpt: excerpt.trim(),
-        html: markdown.render(body),
+        html,
+        searchText: body.replace(/[#>*`_\[\]()!-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 6000),
       };
     }
     if (!article.en && !article.fa) throw new Error(`${file}: supply at least one language.`);
@@ -150,14 +194,35 @@ async function loadArticles() {
   return articles.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
 
+function categoryOf(slug) {
+  return categories.find(category => category.slug === slug);
+}
+
+function relatedArticles(article, language) {
+  return articles
+    .filter(item => item.slug !== article.slug && item[language])
+    .map(item => ({
+      item,
+      score: item.categories.filter(slug => article.categories.includes(slug)).length * 2 +
+        item.tags[language].filter(tag => article.tags[language].includes(tag)).length,
+    }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score || b.item.date.localeCompare(a.item.date))
+    .slice(0, 3)
+    .map(({ item }) => item);
+}
+
 function metadata(language, kind, article) {
   const { name, role, description } = identity[language];
   const alternate = language === 'en' ? 'fa' : 'en';
   const translated = kind !== 'article' || Boolean(article[alternate]);
   const url = origin + pageRoute(language, kind, article);
   const blogTitle = copies[language].blog.title;
+  const category = kind === 'category' ? categoryOf(article.slug) : undefined;
   const title = kind === 'article'
     ? `${article[language].title} | ${name}`
+    : kind === 'category'
+      ? `${category[language].name} | ${blogTitle} | ${name}`
     : kind === 'blogIndex'
       ? `${blogTitle} | ${name}`
       : kind === 'resume'
@@ -167,6 +232,8 @@ function metadata(language, kind, article) {
           : `${name} — ${role}`;
   const summary = kind === 'article'
     ? article[language].excerpt
+    : kind === 'category'
+      ? category[language].intro
     : kind === 'blogIndex'
       ? copies[language].blog.indexDescription
       : kind === 'resume'
@@ -183,19 +250,67 @@ function metadata(language, kind, article) {
     knowsAbout: ['Web development', 'Backend development', 'Mobile app APIs', 'Laravel', 'PHP', 'Node.js', 'Vue.js', 'React'],
     sameAs: ['https://github.com/mehdi-gandomi', 'https://www.linkedin.com/in/mehdi-gandomi/', 'https://www.instagram.com/mgandomi.ir/', 'https://t.me/mehdigandomi'],
   };
+  const breadcrumb = (items) => ({
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map(([itemName, itemUrl], index) => ({
+      '@type': 'ListItem', position: index + 1, name: itemName, item: itemUrl,
+    })),
+  });
+  const blogUrl = origin + pageRoute(language, 'blogIndex');
+  const coverImage = kind === 'article' && article.cover ? origin + article.cover.src : `${origin}/og-image.jpg`;
   const schema = kind === 'article' ? {
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    url,
-    mainEntityOfPage: url,
-    headline: article[language].title,
-    description: summary,
-    inLanguage: language,
-    datePublished: article.date,
-    dateModified: article.date,
-    author: person,
-    publisher: person,
-    image: `${origin}/og-image.jpg`,
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        url,
+        mainEntityOfPage: url,
+        headline: article[language].title,
+        description: summary,
+        inLanguage: language === 'fa' ? 'fa-IR' : 'en-US',
+        datePublished: article.date,
+        dateModified: article.updated ?? article.date,
+        author: person,
+        publisher: person,
+        image: coverImage,
+        articleSection: article.categories.map(slug => categoryOf(slug)[language].name),
+        keywords: article.tags[language].join(', '),
+        isPartOf: { '@type': 'Blog', name: blogTitle, url: blogUrl },
+      },
+      breadcrumb([
+        [name, origin + route(language)],
+        [blogTitle, blogUrl],
+        [categoryOf(article.categories[0])[language].name,
+          origin + pageRoute(language, 'category', { slug: article.categories[0] })],
+        [article[language].title, url],
+      ]),
+    ],
+  } : kind === 'category' ? {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        url,
+        name: category[language].name,
+        description: summary,
+        inLanguage: language === 'fa' ? 'fa-IR' : 'en-US',
+        isPartOf: { '@type': 'Blog', name: blogTitle, url: blogUrl },
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: articles
+            .filter(item => item[language] && item.categories.includes(category.slug))
+            .map((item, index) => ({
+              '@type': 'ListItem', position: index + 1,
+              url: origin + route(language, item.slug), name: item[language].title,
+            })),
+        },
+      },
+      breadcrumb([
+        [name, origin + route(language)],
+        [blogTitle, blogUrl],
+        [category[language].name, url],
+      ]),
+    ],
   } : kind === 'blogIndex' ? {
     '@context': 'https://schema.org',
     '@type': 'Blog',
@@ -209,7 +324,7 @@ function metadata(language, kind, article) {
       headline: item[language].title,
       url: origin + route(language, item.slug),
       datePublished: item.date,
-      dateModified: item.date,
+      dateModified: item.updated ?? item.date,
       author: person,
     })),
   } : {
@@ -246,25 +361,28 @@ function metadata(language, kind, article) {
     `<meta property="og:url" content="${url}">`,
     `<meta property="og:title" content="${escapeHtml(title)}">`,
     `<meta property="og:description" content="${escapeHtml(summary)}">`,
-    `<meta property="og:image" content="${origin}/og-image.jpg">`,
+    `<meta property="og:image" content="${coverImage}">`,
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
-    `<meta property="og:image:alt" content="${escapeHtml(name)} — ${escapeHtml(role)}">`,
-    `<meta property="og:image" content="${person.image}">`,
+    `<meta property="og:image:alt" content="${escapeHtml(kind === 'article' && article.cover ? article.cover.alt[language] : `${name} — ${role}`)}">`,
   );
   if (kind === 'article') {
     tags.push(
       `<meta property="article:published_time" content="${article.date}">`,
-      `<meta property="article:modified_time" content="${article.date}">`,
+      `<meta property="article:modified_time" content="${article.updated ?? article.date}">`,
       `<meta property="article:author" content="${name}">`,
+      ...article.categories.map(slug =>
+        `<meta property="article:section" content="${escapeHtml(categoryOf(slug)[language].name)}">`),
+      ...article.tags[language].map(tag =>
+        `<meta property="article:tag" content="${escapeHtml(tag)}">`),
     );
   }
   tags.push(
     '<meta name="twitter:card" content="summary_large_image">',
     `<meta name="twitter:title" content="${escapeHtml(title)}">`,
     `<meta name="twitter:description" content="${escapeHtml(summary)}">`,
-    `<meta name="twitter:image" content="${origin}/og-image.jpg">`,
-    `<meta name="twitter:image:alt" content="${escapeHtml(name)} — ${escapeHtml(role)}">`,
+    `<meta name="twitter:image" content="${coverImage}">`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(kind === 'article' && article.cover ? article.cover.alt[language] : `${name} — ${role}`)}">`,
   );
   if (kind !== 'notfound') {
     tags.push(`<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`);
@@ -272,16 +390,53 @@ function metadata(language, kind, article) {
   return tags.join('\n    ');
 }
 
+function analyticsTags() {
+  // Config-driven and empty by default: no script, no cookie and no speed
+  // cost until an ID is filled in content/analytics.json. IDs are validated
+  // so a typo can never inject markup into every page.
+  const tags = [];
+  const umamiId = analytics.umami?.websiteId?.trim();
+  if (umamiId && /^[0-9a-f-]{36}$/i.test(umamiId)) {
+    const scriptUrl = analytics.umami.scriptUrl?.trim() || 'https://cloud.umami.is/script.js';
+    if (/^https:\/\/[\w.-]+\/[\w./-]+$/.test(scriptUrl)) {
+      tags.push(`<script defer src="${scriptUrl}" data-website-id="${umamiId}"></script>`);
+    }
+  }
+  const clarityId = analytics.clarity?.projectId?.trim();
+  if (clarityId && /^[a-z0-9]+$/i.test(clarityId)) {
+    tags.push(`<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${clarityId}");</script>`);
+  }
+  const gaId = analytics.googleAnalytics?.measurementId?.trim();
+  if (gaId && /^G-[A-Z0-9]+$/i.test(gaId)) {
+    tags.push(`<script async src="https://www.googletagmanager.com/gtag/js?id=${gaId}"></script>`);
+    tags.push(`<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${gaId}');</script>`);
+  }
+  return tags.join('\n    ');
+}
+
 function pageHtml(template, language, kind, article, snapshot = '') {
-  // Navigation reloads the document. Only send the cards or the current post.
-  const data = (kind === 'article' ? [article] : articles.filter(item => item[language])).map(item => {
+  // Navigation reloads the document. Only send the cards or the current post
+  // (plus its related posts, as summaries, for the related-articles block).
+  const listed = kind === 'article'
+    ? [article, ...relatedArticles(article, language)]
+    : kind === 'category'
+      ? articles.filter(item => item[language] && item.categories.includes(article.slug))
+      : articles.filter(item => item[language]);
+  const data = listed.map((item, index) => {
     const { slug, date, readTime } = item;
-    const { title, excerpt, html } = item[language];
+    const { title, excerpt, html, searchText } = item[language];
     const other = language === 'fa' ? 'en' : 'fa';
+    const isCurrent = kind === 'article' && index === 0;
     return {
       slug, date, readTime,
-      [language]: kind === 'article' ? { title, html: snapshot ? undefined : html } : { title, excerpt },
-      [other]: kind === 'article' && Boolean(item[other]),
+      categories: item.categories,
+      tags: item.tags[language],
+      cover: item.cover ? { src: item.cover.src, alt: item.cover.alt[language] } : undefined,
+      searchText: kind === 'article' ? undefined : searchText,
+      [language]: isCurrent
+        ? { title, html: snapshot ? undefined : html }
+        : { title, excerpt },
+      [other]: isCurrent && Boolean(item[other]),
     };
   });
   const { nav, blog, footer } = copies[language];
@@ -305,6 +460,7 @@ function pageHtml(template, language, kind, article, snapshot = '') {
     .replace('<!-- page data -->', () => script)
     .replace('lang="en" dir="ltr"', language === 'fa' ? 'lang="fa" dir="rtl"' : 'lang="en" dir="ltr"')
     .replace('<!-- metadata -->', () => metadata(language, kind, article))
+    .replace('<!-- analytics -->', () => analyticsTags())
     .replace('<!-- content -->', () => snapshot)
     .replace('<!doctype html>', `<!doctype html>\n${marker}`);
 }
@@ -330,6 +486,8 @@ async function capture(page, url, language, kind, article) {
   await heading.waitFor({ state: 'attached' });
   const expected = kind === 'article'
     ? article[language].title
+    : kind === 'category'
+      ? categoryOf(article.slug)[language].name
     : kind === 'blogIndex'
       ? copies[language].blog.title
       : kind === 'notfound'
@@ -366,7 +524,7 @@ async function removeOldArticles(validPaths) {
       if (error.code === 'ENOENT') return [];
       throw error;
     });
-    for (const entry of entries.filter((entry) => entry.isDirectory())) {
+    for (const entry of entries.filter((entry) => entry.isDirectory() && entry.name !== 'category')) {
       const page = route(language, entry.name);
       if (validPaths.has(page)) continue;
       const file = join(docs, page, 'index.html');
@@ -376,9 +534,20 @@ async function removeOldArticles(validPaths) {
       });
       if (previous.replace('\r\n', '\n').startsWith(`<!doctype html>\n${marker}`)) await unlink(file);
     }
+    const categoryDirectory = join(directory, 'category');
+    const categoryEntries = await readdir(categoryDirectory, { withFileTypes: true }).catch(() => []);
+    for (const entry of categoryEntries.filter((entry) => entry.isDirectory())) {
+      const page = pageRoute(language, 'category', entry);
+      if (validPaths.has(page)) continue;
+      const file = join(docs, page, 'index.html');
+      const previous = await readFile(file, 'utf8').catch(() => '');
+      if (previous.replace('\r\n', '\n').startsWith(`<!doctype html>\n${marker}`)) await unlink(file);
+    }
   }
 }
 
+categories = (await readContent('categories')).items;
+analytics = await readContent('analytics').catch(() => ({}));
 const articles = await loadArticles();
 await loadPortfolio(articles);
 // Cache-busting version for the fixed-name frontend bundle (assets/app.js|css).
@@ -396,6 +565,9 @@ for (const language of languages) {
   paths.set(pageRoute(language, 'resume'), { language, kind: 'resume' });
   for (const article of articles.filter((article) => article[language])) {
     paths.set(route(language, article.slug), { language, kind: 'article', article });
+  }
+  for (const category of categories) {
+    paths.set(pageRoute(language, 'category', category), { language, kind: 'category', article: category });
   }
 }
 paths.set('/404.html', { language: 'en', kind: 'notfound' });
@@ -444,10 +616,17 @@ try {
             throw new Error(`${path}: missing link to ${href}`);
           }
         }
-      } else if (kind === 'blogIndex') {
-        for (const item of articles.filter(item => item[language])) {
+      } else if (kind === 'blogIndex' || kind === 'category') {
+        const listed = kind === 'category'
+          ? articles.filter(item => item[language] && item.categories.includes(article.slug))
+          : articles.filter(item => item[language]);
+        for (const item of listed) {
           const href = route(language, item.slug);
           if (!snapshot.includes(`href="${href}"`)) throw new Error(`${path}: missing link to ${href}`);
+        }
+        for (const category of categories) {
+          const href = pageRoute(language, 'category', category);
+          if (!snapshot.includes(`href="${href}"`)) throw new Error(`${path}: missing category link ${href}`);
         }
       } else if (kind === 'resume') {
         for (const job of copies[language].experience.jobs) {
@@ -482,7 +661,11 @@ const latestArticleDate = articles[0]?.date;
 const sitemapEntries = [...paths.entries()]
   .filter(([, { kind }]) => kind !== 'notfound')
   .map(([path, { kind, article }]) => {
-    const lastmod = kind === 'article' ? article.date : latestArticleDate;
+    const lastmod = kind === 'article'
+      ? (article.updated ?? article.date)
+      : kind === 'category'
+        ? articles.find(item => item.categories.includes(article.slug))?.date ?? latestArticleDate
+        : latestArticleDate;
     return `  <url><loc>${origin + path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
   });
 await writeFile(join(docs, 'sitemap.xml'), [
@@ -505,6 +688,8 @@ function rssFeed(language) {
       `      <guid isPermaLink="true">${url}</guid>`,
       `      <pubDate>${pubDate}</pubDate>`,
       `      <description>${escapeHtml(item[language].excerpt)}</description>`,
+      ...item.categories.map(slug => `      <category>${escapeHtml(categoryOf(slug)[language].name)}</category>`),
+      ...item.tags[language].map(tag => `      <category>${escapeHtml(tag)}</category>`),
       `      <content:encoded><![CDATA[${item[language].html.replaceAll(']]>', ']]]]><![CDATA[>')}]]></content:encoded>`,
       '    </item>',
     ].join('\n');

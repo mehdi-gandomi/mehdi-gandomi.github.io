@@ -163,7 +163,17 @@
     "indexDescription": "Notes by Mehdi Gandomi on Laravel, PHP, Node.js, APIs and running web services in production.",
     "viewAll": "View all articles",
     "commentsTitle": "Comments",
-    "commentsNote": "No account needed: just add your name and share your thoughts. Comments appear after approval."
+    "commentsNote": "No account needed: just add your name and share your thoughts. Comments appear after approval.",
+    "searchLabel": "Search articles",
+    "searchPlaceholder": "Search: e.g. Laravel, agents, Redis…",
+    "clearSearch": "Clear search",
+    "allCategories": "All articles",
+    "noResults": "No articles match this search.",
+    "resultsCount": "{{count}} articles",
+    "relatedTitle": "Related articles",
+    "backToBlog": "Back to blog",
+    "categoriesLabel": "Article categories",
+    "tagsLabel": "Tags"
   },
   "contact": {
     "label": "08. Contact",

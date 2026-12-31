@@ -2,6 +2,23 @@
   "slug": "nestjs-greenfield-node",
   "date": "2024-12-02",
   "readTime": 1,
+  "categories": [
+    "development"
+  ],
+  "tags": {
+    "fa": [
+      "NestJS",
+      "Node.js",
+      "TypeScript",
+      "بک‌اند"
+    ],
+    "en": [
+      "NestJS",
+      "Node.js",
+      "TypeScript",
+      "backend"
+    ]
+  },
   "en": {
     "title": "Why I Choose NestJS for Greenfield Node Services",
     "excerpt": "When a new backend needs structure, TypeScript, and room to grow — NestJS has been my default.",
