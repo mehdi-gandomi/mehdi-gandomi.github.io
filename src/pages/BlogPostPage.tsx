@@ -154,6 +154,19 @@ export default function BlogPostPage() {
               </p>
             )}
 
+            <aside className="article-cta">
+              <h2>{t('blog.ctaTitle')}</h2>
+              <p>{t('blog.ctaText')}</p>
+              <div className="article-cta-actions">
+                <a className="article-cta-primary" href={lang === 'fa' ? '/fa/#contact' : '/#contact'}>
+                  {t('blog.ctaButton')}
+                </a>
+                <a className="article-cta-secondary" href={lang === 'fa' ? '/fa/#services' : '/#services'}>
+                  {t('blog.ctaServices')}
+                </a>
+              </div>
+            </aside>
+
             <Comments lang={lang} />
           </article>
         )}

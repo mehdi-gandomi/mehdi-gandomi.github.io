@@ -173,7 +173,11 @@
     "relatedTitle": "Related articles",
     "backToBlog": "Back to blog",
     "categoriesLabel": "Article categories",
-    "tagsLabel": "Tags"
+    "tagsLabel": "Tags",
+    "ctaTitle": "Want something like this for your business?",
+    "ctaText": "I build source-grounded support chatbots, multi-channel shop order management, and AI automation — from idea to production.",
+    "ctaButton": "Start a project",
+    "ctaServices": "See services"
   },
   "contact": {
     "label": "08. Contact",
