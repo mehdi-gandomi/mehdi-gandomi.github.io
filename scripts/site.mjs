@@ -120,6 +120,7 @@ async function loadPortfolio(articles) {
 async function loadArticles() {
   const files = (await readdir(content)).filter((file) => file.endsWith('.json'));
   const articles = [];
+  const scheduled = [];
   const categorySlugs = new Set(categories.map(category => category.slug));
 
   for (const file of files) {
@@ -135,6 +136,24 @@ async function loadArticles() {
     const updated = data.updated ?? date;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(updated) || updated < date) {
       throw new Error(`${file}: updated date must be on or after the publish date.`);
+    }
+    // Optional scheduled publishing: publishAt is an ISO 8601 datetime with
+    // a timezone offset (e.g. 2027-01-02T09:00:00+03:30). Until that moment
+    // the article is validated like any other but excluded from every
+    // public output; the first rebuild after it passes publishes it. The
+    // display/sort `date` stays required and should match publishAt's date.
+    let publishAt;
+    if (data.publishAt != null && data.publishAt !== '') {
+      const match = typeof data.publishAt === 'string' &&
+        data.publishAt.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?(Z|[+-]\d{2}:\d{2})$/);
+      const [, year, month, day, hour, minute, second] = match || [];
+      const daysInMonth = match ? new Date(Date.UTC(+year, +month, 0)).getUTCDate() : 0;
+      if (!match || +month < 1 || +month > 12 || +day < 1 || +day > daysInMonth ||
+          +hour > 23 || +minute > 59 || +(second ?? 0) > 59 ||
+          !Number.isFinite(Date.parse(data.publishAt))) {
+        throw new Error(`${file}: publishAt must be an ISO 8601 datetime with timezone, e.g. 2027-01-02T09:00:00+03:30.`);
+      }
+      publishAt = Date.parse(data.publishAt);
     }
     const articleCategories = data.categories ?? ['development'];
     if (!Array.isArray(articleCategories) || !articleCategories.length ||
@@ -189,7 +208,14 @@ async function loadArticles() {
       };
     }
     if (!article.en && !article.fa) throw new Error(`${file}: supply at least one language.`);
+    if (publishAt != null && publishAt > Date.now()) {
+      scheduled.push(`${slug} (${data.publishAt})`);
+      continue;
+    }
     articles.push(article);
+  }
+  if (scheduled.length) {
+    console.log(`Scheduled, not yet published: ${scheduled.join(', ')}`);
   }
   return articles.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }

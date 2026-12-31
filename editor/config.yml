@@ -137,7 +137,15 @@ collections:
         widget: string
         hint: Use lowercase English letters, numbers and hyphens. Keep this value after publishing.
         pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Use lowercase English letters, numbers and hyphens."]
-      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, hint: "Display and sorting date. For a scheduled post, set this to the scheduled day." }
+      - label: "زمان انتشار زمان‌بندی‌شده / Scheduled publish time"
+        name: publishAt
+        widget: datetime
+        required: false
+        format: "YYYY-MM-DDTHH:mm:ssZ"
+        date_format: "YYYY-MM-DD"
+        time_format: "HH:mm"
+        hint: "اختیاری: خالی بگذارید تا با بیلد بعدی فوراً منتشر شود. اگر زمان آینده بدهید، مقاله تا رسیدن آن زمان هیچ‌جا دیده نمی‌شود و در اولین بیلد زمان‌بندی‌شده بعد از آن (حدود ۰۹:۰۵ و ۲۱:۰۰ تهران) خودکار منتشر می‌شود. / Optional: leave empty to publish on the next build. A future time hides the post everywhere until the first scheduled rebuild after that time (~09:05 and ~21:00 Tehran) publishes it automatically."
       - { label: Reading time in minutes, name: readTime, widget: number, value_type: int, min: 1, default: 5 }
       - label: Categories
         name: categories
