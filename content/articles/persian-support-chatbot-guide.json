@@ -1,0 +1,42 @@
+{
+  "categories": [
+    "ai-tools",
+    "development"
+  ],
+  "cover": {
+    "alt": {
+      "en": "Editorial illustration: a Persian support chatbot interface with cited documents",
+      "fa": "تصویر تحریریه: رابط چت‌بات پشتیبانی فارسی و سندهایی با نشانهٔ منبع"
+    },
+    "src": "/uploads/persian-support-chatbot-guide-cover.webp"
+  },
+  "date": "2026-12-31",
+  "en": {
+    "body": "Most support chatbots fail at one point: they answer fluently, but nobody knows where the answer came from. For a shop, a service company, or any organization with fixed rules and tariffs, a wrong answer is worse than no answer. The fix is a **source-grounded** chatbot: it answers only from your approved documents and shows the source under every reply.\n\n## Architecture at a glance\n\nThree layers are enough. The knowledge layer: documents, help pages, FAQs, and PDFs, chunked and stored as embeddings. The retrieval layer: for each question, the most relevant chunks are found and the language model writes only from those. The delivery layer: a chat widget on your site, an operator panel, and a human-handoff queue for when the answer is not certain.\n\nThe key point: the model holds no knowledge; your documents do. Swap the model and the knowledge stays. That is why the model connection should be OpenAI-compatible, so a better model later means a config change, not a rewrite.\n\n## Good data is half the work\n\nBefore any model, organize the documents: one topic per document, a clear title, an update date, and an owner. Real customer questions from past tickets and chats are the best FAQ source, because they are written in the customer's own words.\n\nFor long documents, chunk by heading and paragraph, not by blind thousand-character cuts. A chunk sliced mid-sentence hurts both retrieval and source citation.\n\n## The golden rule: no source, no answer\n\nThree simple rules build trust. First, if no relevant chunk is found, the bot says so plainly and offers a contact route. Second, sources appear collapsed under every answer so customers and operators can verify. Third, sensitive questions — final prices, order status, legal matters — are read from the real system or handed to a human, never guessed by the model.\n\nGreetings and questions like \"what do you do\" are the exception; those are conversation, not document search.\n\n## Human handoff is part of the product\n\nA good chatbot does not remove the operator; it empties their queue. When a customer asks for a human or the bot is unsure, the conversation moves to the support inbox with its full history. Browser notifications for operators and a clear \"in queue\" state for customers make the wait bearable.\n\n## Cost and speed\n\nThe main cost is model tokens. Caching frequent answers, capping retrieved chunk length, and using a cheaper model for simple questions brings each conversation down to a small fraction of a dollar. For caching and queues, the patterns in [Redis caching patterns](/blog/redis-caching-patterns/) and [scalable Laravel APIs](/blog/scalable-laravel-apis/) apply directly.\n\n## Where to start\n\nStart small: FAQs for one product or one service. Watch answers and unanswered questions for two weeks, complete the documents, then widen the scope. The unanswered-question report is your content roadmap.\n\nIf you want such a chatbot for your business — source-grounded, Persian-first, with human handoff — send a message via the [project order form](/#contact). Real-world agent use cases are in the [AI agent digest](/blog/ai-agent-digest-2026-12-30/).",
+    "excerpt": "A support chatbot earns its keep when it answers from your own documents, shows its sources, and stays silent when unsure. This guide walks through architecture, data, models, and human handoff.",
+    "title": "The Complete Guide to a Source-Grounded Persian Support Chatbot"
+  },
+  "fa": {
+    "body": "بیشتر چت‌بات‌های پشتیبانی در یک نقطه شکست می‌خورند: جواب روان می‌دهند، اما معلوم نیست آن جواب از کجا آمده است. برای فروشگاه، شرکت خدماتی یا سازمانی که قانون و تعرفه و رویهٔ مشخص دارد، پاسخ اشتباه از پاسخ ندادن بدتر است. راه‌حل، چت‌بات **منبع‌دار** است؛ سیستمی که فقط از سندهای تأییدشدهٔ خود کسب‌وکار جواب می‌دهد و زیر هر پاسخ، منبعش را نشان می‌دهد.\n\n## معماری در یک نگاه\n\nسه لایه کافی است. لایهٔ دانش: سندها، صفحه‌های راهنما، پرسش‌های پرتکرار و فایل‌های PDF که تکه‌تکه و برداری (embedding) ذخیره می‌شوند. لایهٔ بازیابی: برای هر سؤال، مرتبط‌ترین تکه‌ها پیدا می‌شوند و مدل زبانی فقط بر اساس همان‌ها جواب می‌نویسد. لایهٔ تحویل: ویجت چت روی سایت، پنل مدیریت برای اپراتور و صف تحویل به انسان وقتی پاسخ مطمئن نیست.\n\nنکتهٔ کلیدی این است که مدل زبانی «دانش» ندارد؛ دانش در سندهای شماست. مدل عوض شود، دانش سر جایش می‌ماند. به همین دلیل بهتر است اتصال مدل OpenAI-compatible باشد تا هر وقت مدل بهتری آمد، بدون بازنویسی سیستم جابه‌جا شوید.\n\n## دادهٔ خوب، نصف راه است\n\nقبل از هر مدلی، سندها را مرتب کنید: هر موضوع یک سند، عنوان روشن، تاریخ به‌روزرسانی و مالک مشخص. متن‌های فارسی را با نیم‌فاصله و عددهای یکدست بنویسید؛ جستجوی برداری به متن تمیز حساس است. پرسش‌های واقعی مشتری‌ها از تیکت‌ها و چت‌های قبلی بهترین منبع برای بخش پرسش‌های پرتکرار است، چون دقیقاً با زبان خود مشتری نوشته شده‌اند.\n\nبرای سندهای بلند، تکه‌بندی باید بر اساس تیتر و پاراگراف باشد، نه برش کور هر هزار نویسه. تکه‌ای که وسط جمله بریده شده، هم بازیابی را خراب می‌کند هم نقل‌قول منبع را.\n\n## قانون طلایی: بدون منبع، بدون پاسخ\n\nسه قانون ساده اعتماد می‌سازد. اول، اگر تکهٔ مرتبطی پیدا نشد، ربات صریح بگوید نمی‌داند و راه تماس بدهد. دوم، زیر هر پاسخ منابع به‌صورت تاشو نمایش داده شود تا مشتری و اپراتور بتوانند بررسی کنند. سوم، سؤال‌های حساس مثل قیمت نهایی، وضعیت سفارش و امور حقوقی یا از سیستم واقعی خوانده شوند یا به انسان برسند، نه اینکه مدل حدس بزند.\n\nسلام و احوال‌پرسی و سؤال‌هایی مثل «چه کار می‌کنی» استثنا هستند؛ این‌ها مکالمه‌اند و نیازی به جستجو در سند ندارند.\n\n## تحویل به انسان، بخشی از محصول است\n\nچت‌بات خوب اپراتور را حذف نمی‌کند؛ صفش را خلوت می‌کند. وقتی مشتری درخواست انسان می‌کند یا ربات مطمئن نیست، گفتگو با کل سابقه‌اش به صندوق پشتیبانی می‌رود و اپراتور همان‌جا جواب می‌دهد. اعلان مرورگر برای اپراتور و نمایش وضعیت «در صف» برای مشتری، انتظار را قابل تحمل می‌کند.\n\n## هزینه و سرعت\n\nهزینهٔ اصلی، توکن مدل است. با کش‌کردن پاسخ سؤال‌های پرتکرار، محدودکردن طول تکه‌های بازیابی‌شده و انتخاب مدل ارزان برای سؤال‌های ساده، هزینهٔ هر گفتگو به چند صد تومان می‌رسد. برای کش و صف، همان الگوهایی کار می‌کنند که در [الگوهای کش Redis](/fa/blog/redis-caching-patterns/) و [ساخت APIهای مقیاس‌پذیر با Laravel](/fa/blog/scalable-laravel-apis/) توضیح داده‌ام.\n\n## از کجا شروع کنیم؟\n\nبا یک بخش کوچک شروع کنید: فقط پرسش‌های پرتکرار یک محصول یا یک خدمت. دو هفته پاسخ‌ها و سؤال‌های بی‌جواب را ببینید، سندها را کامل کنید، بعد دامنه را بزرگ کنید. گزارش سؤال‌های بی‌جواب، نقشهٔ راه محتوای شماست.\n\nاگر برای کسب‌وکارتان چنین چت‌باتی می‌خواهید — منبع‌دار، فارسی و با تحویل به انسان — از [فرم سفارش پروژه](/fa/#contact) پیام بدهید. نمونهٔ کاربردهای واقعی ایجنت‌ها را هم در [دایجست کاربردهای هوش مصنوعی](/fa/blog/ai-agent-digest-2026-12-30/) می‌توانید ببینید.",
+    "excerpt": "چت‌بات پشتیبانی وقتی به درد کسب‌وکار می‌خورد که از سندهای خودتان جواب بدهد، منبعش را نشان بدهد و وقتی مطمئن نیست ساکت بماند. این راهنما معماری، داده، مدل و تحویل به انسان را قدم‌به‌قدم توضیح می‌دهد.",
+    "title": "راهنمای جامع چت‌بات پشتیبانی فارسی منبع‌دار: از سند تا پاسخ قابل اعتماد"
+  },
+  "readTime": 9,
+  "slug": "persian-support-chatbot-guide",
+  "tags": {
+    "en": [
+      "support chatbot",
+      "RAG",
+      "source-grounded answers",
+      "Persian AI",
+      "Laravel"
+    ],
+    "fa": [
+      "چت‌بات پشتیبانی",
+      "RAG",
+      "پاسخ منبع‌دار",
+      "هوش مصنوعی فارسی",
+      "Laravel"
+    ]
+  }
+}

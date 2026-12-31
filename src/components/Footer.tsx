@@ -1,4 +1,5 @@
 import { useTranslation } from '../i18n'
+import { TelegramIcon } from './Icons'
 import { blogIndexPath, localizeDigits, resumePath, type Lang } from '../data/site'
 
 export default function Footer() {
@@ -48,6 +49,15 @@ export default function Footer() {
         </a>
         <a href="https://github.com/mehdi-gandomi" target="_blank" rel="noopener noreferrer" style={linkStyle}>
           GitHub
+        </a>
+        <a
+          href="https://t.me/dailyautomated"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ ...linkStyle, display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
+        >
+          <TelegramIcon size={14} />
+          {t('contact.socials.telegram')} @dailyautomated
         </a>
       </nav>
       <p
