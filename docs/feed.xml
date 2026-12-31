@@ -46,38 +46,6 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>The Complete Guide to a Source-Grounded Persian Support Chatbot</title>
-      <link>https://mgandomi.ir/blog/persian-support-chatbot-guide/</link>
-      <guid isPermaLink="true">https://mgandomi.ir/blog/persian-support-chatbot-guide/</guid>
-      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
-      <description>A support chatbot earns its keep when it answers from your own documents, shows its sources, and stays silent when unsure. This guide walks through architecture, data, models, and human handoff.</description>
-      <category>AI Tools and Models</category>
-      <category>Software Development</category>
-      <category>support chatbot</category>
-      <category>RAG</category>
-      <category>source-grounded answers</category>
-      <category>Persian AI</category>
-      <category>Laravel</category>
-      <content:encoded><![CDATA[<p>Most support chatbots fail at one point: they answer fluently, but nobody knows where the answer came from. For a shop, a service company, or any organization with fixed rules and tariffs, a wrong answer is worse than no answer. The fix is a <strong>source-grounded</strong> chatbot: it answers only from your approved documents and shows the source under every reply.</p>
-<h2>Architecture at a glance</h2>
-<p>Three layers are enough. The knowledge layer: documents, help pages, FAQs, and PDFs, chunked and stored as embeddings. The retrieval layer: for each question, the most relevant chunks are found and the language model writes only from those. The delivery layer: a chat widget on your site, an operator panel, and a human-handoff queue for when the answer is not certain.</p>
-<p>The key point: the model holds no knowledge; your documents do. Swap the model and the knowledge stays. That is why the model connection should be OpenAI-compatible, so a better model later means a config change, not a rewrite.</p>
-<h2>Good data is half the work</h2>
-<p>Before any model, organize the documents: one topic per document, a clear title, an update date, and an owner. Real customer questions from past tickets and chats are the best FAQ source, because they are written in the customer's own words.</p>
-<p>For long documents, chunk by heading and paragraph, not by blind thousand-character cuts. A chunk sliced mid-sentence hurts both retrieval and source citation.</p>
-<h2>The golden rule: no source, no answer</h2>
-<p>Three simple rules build trust. First, if no relevant chunk is found, the bot says so plainly and offers a contact route. Second, sources appear collapsed under every answer so customers and operators can verify. Third, sensitive questions — final prices, order status, legal matters — are read from the real system or handed to a human, never guessed by the model.</p>
-<p>Greetings and questions like &quot;what do you do&quot; are the exception; those are conversation, not document search.</p>
-<h2>Human handoff is part of the product</h2>
-<p>A good chatbot does not remove the operator; it empties their queue. When a customer asks for a human or the bot is unsure, the conversation moves to the support inbox with its full history. Browser notifications for operators and a clear &quot;in queue&quot; state for customers make the wait bearable.</p>
-<h2>Cost and speed</h2>
-<p>The main cost is model tokens. Caching frequent answers, capping retrieved chunk length, and using a cheaper model for simple questions brings each conversation down to a small fraction of a dollar. For caching and queues, the patterns in <a href="/blog/redis-caching-patterns/">Redis caching patterns</a> and <a href="/blog/scalable-laravel-apis/">scalable Laravel APIs</a> apply directly.</p>
-<h2>Where to start</h2>
-<p>Start small: FAQs for one product or one service. Watch answers and unanswered questions for two weeks, complete the documents, then widen the scope. The unanswered-question report is your content roadmap.</p>
-<p>If you want such a chatbot for your business — source-grounded, Persian-first, with human handoff — send a message via the <a href="/#contact">project order form</a>. Real-world agent use cases are in the <a href="/blog/ai-agent-digest-2026-12-30/">AI agent digest</a>.</p>
-]]></content:encoded>
-    </item>
-    <item>
       <title>Daily AI Agent Digest — December 30, 2026</title>
       <link>https://mgandomi.ir/blog/ai-agent-digest-2026-12-30/</link>
       <guid isPermaLink="true">https://mgandomi.ir/blog/ai-agent-digest-2026-12-30/</guid>
