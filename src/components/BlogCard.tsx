@@ -40,7 +40,7 @@ export default function BlogCard({
     <article className="project-card blog-card">
       {post.cover && (
         <a href={articlePath(lang, post.slug)} className="blog-card-cover" tabIndex={-1} aria-hidden="true">
-          <img src={post.cover.src} alt="" loading="lazy" width={1200} height={630} />
+          <img src={post.cover.src} alt={post.cover.alt} loading="lazy" width={1200} height={630} />
         </a>
       )}
       <div className="blog-card-meta">

@@ -47,7 +47,7 @@ export default function BlogPostPage() {
         style={{
           maxWidth: BLOG_POST_MAX_WIDTH,
           margin: '0 auto',
-          padding: '6rem 2rem 4rem',
+          padding: '4.75rem 1.25rem 3rem',
           width: '100%',
         }}
       >
@@ -61,7 +61,7 @@ export default function BlogPostPage() {
             fontSize: '0.75rem',
             color: '#8f8f8f',
             letterSpacing: '0.05em',
-            marginBottom: '1.5rem',
+            marginBottom: '0.75rem',
             transition: 'color 0.2s ease',
           }}
           onMouseEnter={(e: MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.color = '#4ade80')}
@@ -104,13 +104,13 @@ export default function BlogPostPage() {
 
             <h1
               style={{
-                fontSize: 'clamp(1.75rem, 4vw, 2.5rem)',
+                fontSize: 'clamp(1.5rem, 3vw, 2rem)',
                 fontWeight: 600,
                 color: '#f0f0f0',
                 letterSpacing: '-0.02em',
-                marginTop: '1rem',
-                marginBottom: '2rem',
-                lineHeight: 1.2,
+                marginTop: '0.6rem',
+                marginBottom: '0.75rem',
+                lineHeight: 1.35,
               }}
             >
               {post.title}
