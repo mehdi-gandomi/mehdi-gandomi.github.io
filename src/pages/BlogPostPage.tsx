@@ -1,4 +1,3 @@
-import type { MouseEvent } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { useTranslation } from '../i18n'
 import Nav from '../components/Nav'
@@ -51,55 +50,41 @@ export default function BlogPostPage() {
           width: '100%',
         }}
       >
-        <a
-          href={blogIndexPath(lang)}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.5rem',
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: '0.75rem',
-            color: 'var(--muted)',
-            letterSpacing: '0.05em',
-            marginBottom: '0.75rem',
-            transition: 'color 0.2s ease',
-          }}
-          onMouseEnter={(e: MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.color = 'var(--accent)')}
-          onMouseLeave={(e: MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.color = 'var(--faint)')}
-        >
-          <ArrowLeft size={16} />
-          {t('blog.backToBlog')}
-        </a>
+        {!post && (
+          <a className="article-back" href={blogIndexPath(lang)}>
+            <ArrowLeft size={15} />
+            {t('blog.backToBlog')}
+          </a>
+        )}
 
         {!post ? (
           <p style={{ color: 'var(--muted)', fontSize: '1rem' }}>{t('blog.notFound')}</p>
         ) : (
           <article>
-            <nav className="article-breadcrumb" aria-label="Breadcrumb">
-              <a href={home}>{displayName(lang)}</a>
-              <span aria-hidden="true">/</span>
-              <a href={blogIndexPath(lang)}>{t('blog.title')}</a>
-              {primaryCategory && (
-                <>
-                  <span aria-hidden="true">/</span>
-                  <a href={categoryPath(lang, primaryCategory.slug)}>
-                    {primaryCategory[lang].name}
-                  </a>
-                </>
-              )}
-            </nav>
-
-            <div className="blog-card-meta">
-              <time dateTime={post.date}>
-                {new Date(post.date).toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                })}
-                {' · '}
-                {t('blog.readTime', { minutes: localizeDigits(post.readTime, lang) })}
-              </time>
-              <CategoryChips lang={lang} categories={post.categories} />
+            <div className="article-meta-row">
+              <nav className="article-breadcrumb" aria-label="Breadcrumb">
+                <a href={blogIndexPath(lang)}>{t('blog.title')}</a>
+                {primaryCategory && (
+                  <>
+                    <span aria-hidden="true">/</span>
+                    <a href={categoryPath(lang, primaryCategory.slug)}>
+                      {primaryCategory[lang].name}
+                    </a>
+                  </>
+                )}
+              </nav>
+              <div className="article-meta-group">
+                <time dateTime={post.date}>
+                  {new Date(post.date).toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                  })}
+                  {' · '}
+                  {t('blog.readTime', { minutes: localizeDigits(post.readTime, lang) })}
+                </time>
+                <CategoryChips lang={lang} categories={post.categories} />
+              </div>
             </div>
 
             <h1
