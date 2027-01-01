@@ -7,6 +7,39 @@
     <language>en-US</language>
     <atom:link href="https://mgandomi.ir/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>MinerU 4.5: Turn PDFs and Office Files into RAG-Ready Markdown, on Your Own Machine</title>
+      <link>https://mgandomi.ir/blog/mineru-pdf-to-markdown-rag/</link>
+      <guid isPermaLink="true">https://mgandomi.ir/blog/mineru-pdf-to-markdown-rag/</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>The open-source MinerU converts complex documents — PDFs, Office files, scans and tables — locally, with no cloud bill, into structured Markdown and JSON with page citations; with four quality tiers, a license warning, and a note on testing your language first.</description>
+      <category>AI Tools and Models</category>
+      <category>Software Development</category>
+      <category>MinerU</category>
+      <category>RAG</category>
+      <category>document parsing</category>
+      <category>OCR</category>
+      <category>support chatbot</category>
+      <content:encoded><![CDATA[<p>Most chatbot and RAG projects stumble on one apparently simple step: turning PDFs, Word files and scans into text a model can actually understand. Tables collapse, column order is lost, formulas and figures vanish, and the model's answer ends up riding on broken text. MinerU, OpenDataLab's open-source project — on GitHub Trending these days, with over 90,000 stars when checked — targets exactly that step: it turns complex documents into LLM-ready Markdown and structured JSON. <a href="https://github.com/opendatalab/MinerU">The MinerU repo on GitHub</a></p>
+<h2>What it converts</h2>
+<p>PDF is not the only input: Microsoft Office, WPS, OpenDocument and Apple iWork files are parsed without converting to PDF first, and RTF, CSV/TSV, LaTeX sources, EPUB books and web documents are supported too. OCR runs on scans and document images, and the output is Markdown or structured JSON with text, tables, formulas and figures, plus the ability to read long documents in sections and cite the original page or block. That page-level citation is vital for source-grounded answers: a chatbot that says &quot;per page 12 of the manual&quot; is a different product from one that merely answers.</p>
+<h2>Four quality tiers, fast to precise</h2>
+<p>Version 4.5 offers four tiers — flash, basic, standard and advanced — trading speed, resources and quality. The benchmark numbers are the maker's own and should be read that way: Standard scores 95.71 on OmniDocBench 1.6, while Basic reaches 93.07 at half the model size, with the full small-model bundle around 400 MB, and runs about 3x faster than the previous version on Windows/Linux ONNX GPU. Skewed scans and perspective-distorted photos are rectified automatically, and ultra-tall or ultra-wide documents are supported.</p>
+<p>The key point for teams that cannot easily pay in dollars: it runs locally. The base package works on CPU, uses Intel, AMD and NVIDIA GPUs on Windows and Linux — including integrated graphics — and downloads its models on first use. Customer documents never have to leave for an external cloud service, and the per-page cost is your own hardware and electricity, not a dollar invoice. Installation is simple:</p>
+<pre><code>uv pip install -U &quot;mineru&gt;=4.0,&lt;5&quot;
+mineru-kit parse document.pdf -o document.md --tier standard
+</code></pre>
+<p>There is also a Python SDK and a ready-made Skill for agents, so an agent can read a long document a few pages at a time, check tables and formulas against the original, and cite the source page behind each answer.</p>
+<h2>Where to be careful</h2>
+<p>Three warnings before making it the backbone of a product. First, language coverage: the published benchmarks are mostly on English and Chinese documents, so right-to-left text, Persian tables and Persian numerals must be tested on your own real documents — product manuals, contracts, price spreadsheets — especially column reading order. Second, the license: the repo ships under the MinerU Open Source License, based on Apache 2.0 with additional conditions; read it in full before commercial use. Third, deployment: Docker deployment for non-NVIDIA devices is still pending an update, so plan a direct install or self-hosted API for CPU-only servers from the start.</p>
+<h2>Using it in a real project</h2>
+<p>The healthy pattern: parse with MinerU into Markdown and JSON, chunk by heading and table rather than blind fixed-length slices, keep the page number and document ID on every chunk, and return answers with a citation to that page. Then build a small test set of real customer questions and re-run it before every model or tier change. RAG quality depends on this first step more than on the language model; a good model on broken text gives fluent broken answers.</p>
+<p>MinerU can be tried online, but for business documents local execution is the advantage that makes it attractive: no foreign-currency cost, no documents sent outside, and precise page citations. Just test it first on ten of your real documents and check the tables with your own eyes; if it survives that, the rest of the road is smooth.</p>
+<hr>
+<p>This tool was discovered via GitHub Trending and every claim was checked against the <a href="https://github.com/opendatalab/MinerU">official MinerU repo</a>. More tools are in <a href="/blog/category/ai-tools/">AI Tools and Models</a> and practical agent builds in <a href="/blog/category/ai-use-cases/">Interesting AI Use Cases</a>.</p>
+<p>If you want a support chatbot for your shop or company that answers from your own manuals and documents with page citations, send a message through the <a href="/#contact">project order form</a>.</p>
+]]></content:encoded>
+    </item>
+    <item>
       <title>Heating That Follows You, a Plane Radar on the Dashboard, and a Family Tree Built by an Agent</title>
       <link>https://mgandomi.ir/blog/smart-heating-plane-radar-ai-home/</link>
       <guid isPermaLink="true">https://mgandomi.ir/blog/smart-heating-plane-radar-ai-home/</guid>
