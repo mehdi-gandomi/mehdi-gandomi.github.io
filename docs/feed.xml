@@ -237,6 +237,7 @@ mineru-kit parse document.pdf -o document.md --tier standard
       <category>mobile app</category>
       <category>web</category>
       <content:encoded><![CDATA[<p>A customer places an order on the website and checks it later in the mobile app. The site says &quot;Shipped.&quot; The app says &quot;Preparing.&quot; Which part of the system decides the order status? The healthy answer is one shared backend: both clients read from the same API, and neither repeats the core business rules on its own. This article uses order tracking to show how that shared backend is designed in Laravel, without leaking the store's internal data and without breaking older app versions at every small change.</p>
+<p><img src="/uploads/web-mobile-laravel-api-flow.webp" alt="Diagram of request flow from client through auth, validation, and service to response"></p>
 <p>In our example both clients read <code>GET /api/v1/orders/42</code>. The backend returns a stable value such as <code>shipped</code>, and each client translates it into the customer's language. Changing the app language should never change the tracking logic. That separation is the first rule of a shared design: the server states the fact, and each client presents it in its own way.</p>
 <h2>Fix the response contract on day one</h2>
 <p>The most important decision is the response shape, the contract. If the website gets one shape and the app another, you soon maintain two parallel backends. Decide early what a successful response looks like, how errors are returned, and which format dates, numbers and statuses use. Always send dates in a standard format with an explicit timezone, and leave local display to the client.</p>
@@ -310,11 +311,56 @@ public function toArray(Request $request): array
       <category>API</category>
       <category>PHP</category>
       <category>software architecture</category>
-      <content:encoded><![CDATA[<p>When an API grows beyond a handful of endpoints, the biggest risk is not performance — it is structure. Controllers that accumulate business logic become hard to test and harder to change.</p>
-<p>A simple service layer keeps controllers thin. Move orchestration into dedicated classes, inject dependencies through the container, and return consistent response shapes using API resources or DTOs.</p>
-<p>Validation belongs at the boundary. Form requests for HTTP input, custom rules for domain constraints, and explicit authorization policies so every endpoint declares who can do what.</p>
-<p>Version your API early. Even a <code>/v1</code> prefix saves pain when mobile clients or third parties depend on stable contracts. Document breaking changes and deprecate with headers before removal.</p>
-<p>Finally, observe what you ship: structured logs, request IDs, and slow-query alerts. Scalable APIs are as much about operability as they are about clean code.</p>
+      <content:encoded><![CDATA[<p>When an API grows beyond a handful of endpoints, the biggest risk is usually not performance; it is structure. A controller that accumulates business logic becomes hard to test and harder to change. Scalability starts there, before you add a single server.</p>
+<p><img src="/uploads/scalable-laravel-apis-layers.webp" alt="Diagram of API layers: route, validation, policy, service, and response"></p>
+<h2>Thin controllers, explicit services</h2>
+<p>A simple service layer keeps controllers thin. Orchestration lives in dedicated classes, dependencies are injected through the container, and responses keep a consistent shape through API resources or DTOs.</p>
+<pre><code class="language-php">public function store(StoreOrderRequest $request, CreateOrder $action)
+{
+    $order = $action-&gt;handle($request-&gt;validated(), $request-&gt;user());
+
+    return OrderResource::make($order)
+        -&gt;response()
+        -&gt;setStatusCode(201);
+}
+</code></pre>
+<p>In this pattern the controller does three things: takes validated input, delegates the work, and returns the response. When a business rule changes, you change one place and test that place. For a shared web and mobile contract, I explain this structure further in <a href="/blog/web-mobile-laravel-api/">the shared API article</a>.</p>
+<h2>Validation and authorization at the boundary</h2>
+<p>Validation belongs at the boundary: form requests for input, custom rules for domain constraints, and explicit policies so every endpoint declares who can do what. Data that passes the boundary should be trustworthy; inside the service you should not have to guess at every step whether the input is sane.</p>
+<pre><code class="language-php">public function authorize(): bool
+{
+    return $this-&gt;user()-&gt;can('create', Order::class);
+}
+
+public function rules(): array
+{
+    return [
+        'product_id' =&gt; ['required', 'integer', 'exists:products,id'],
+        'quantity' =&gt; ['required', 'integer', 'min:1', 'max:100'],
+    ];
+}
+</code></pre>
+<h2>Version early</h2>
+<p>Version your API early. Even a simple v1 prefix saves pain when mobile clients or third parties depend on a stable contract. Document breaking changes and announce them with deprecation headers before removal, so clients have time to migrate. The practical rule: adding a field is free; removing one or changing its meaning means a new version.</p>
+<h2>Performance: measure first</h2>
+<p>Most bottlenecks come from N+1 queries and missing indexes, not from the framework itself. Eager loading, always paginating, and caching frequent reads are the first three steps; I cover cache patterns separately in <a href="/blog/redis-caching-patterns/">the Redis caching article</a>. Push heavy work to a queue so the user response never waits for email sending or report generation.</p>
+<h2>Rate limiting and basic security</h2>
+<p>Per-client rate limiting, token auth for mobile and sessions for web, and a consistent error response that leaks no internals are minimums from day one. Errors have a contract too: the right status code, an understandable message, and a request ID for tracing.</p>
+<h2>Observability</h2>
+<p>Finally, observe what you ship: structured logs, request IDs, and slow-query alerts. When a user says their order did not go through, you should be able to find that exact request in the logs instead of guessing. A scalable API depends on operability as much as on clean code.</p>
+<h2>Folder structure and domain boundaries</h2>
+<p>In a large project, grouping by business domain reads better than grouping by file type: orders, payments, and users each have their own folder, with controller, service, and requests together. When a feature changes, the change stays in one area and code review gets faster. A service should not reach into everything either; it talks to its own domain and to others through clear contracts.</p>
+<h2>Contract tests</h2>
+<p>A feature test for each endpoint should cover at least three cases: the happy path, invalid input, and unauthorized access. Lock the response shape in the test too, so accidentally removing a field is caught there, not in the next mobile release. These tests are the cheapest insurance on your contract with clients.</p>
+<h2>Deployment and rollback</h2>
+<p>Scalability is not only code; deployment must be reversible. Write database migrations so the previous code version still works with them, because during deployment both versions are briefly alive together. With that rule in place, rolling back is a routine operation, not a midnight crisis.</p>
+<h2>Living contract documentation</h2>
+<p>A contract is valuable only when frontend and mobile teams can find it without asking the backend team. Documentation generated from the same requests and resources, or at least a maintained specification file, prevents guessing and integration errors. More important than the tool is the habit: every contract change lands in the docs the same day and is visible in code review. Stale documentation is worse than none, because it confidently points the wrong way.</p>
+<h2>Duplicate requests and idempotency</h2>
+<p>On a real network, clients sometimes send the same request twice, because a response was lost or a user tapped twice. For sensitive operations like orders and payments, use an idempotency key so the second attempt returns the first result instead of creating a twin order. This detail is invisible at small scale, but in real traffic it is the difference between a trustworthy system and support full of duplicate tickets.</p>
+<h2>Summary</h2>
+<p>Scalability means change stays cheap: thin controllers, clear contracts, validation at the boundary, early versioning, and observability from the start. Adding servers is the last step, not the first; the right structure is what makes that step unnecessary or painless.</p>
+<p>These small habits, present from day one, save the project from expensive rewrites, because every new change has a clear place to land and its impact is known in advance.</p>
 ]]></content:encoded>
     </item>
     <item>
@@ -328,11 +374,46 @@ public function toArray(Request $request): array
       <category>caching</category>
       <category>Laravel</category>
       <category>Node.js</category>
-      <content:encoded><![CDATA[<p>Caching is easy to add and hard to get right. The cache-aside pattern — read from cache, on miss load from DB and populate — remains the default for good reason.</p>
-<p>Choose TTL based on how stale your users can tolerate data. Catalog listings might live for minutes; user session flags might need seconds. Document the trade-off per key namespace.</p>
-<p>Invalidation beats guessing TTL when correctness matters. Tag-based cache flush in Laravel, or explicit key deletion on write paths, prevents serving outdated inventory or permissions.</p>
-<p>Watch memory and hot keys. A single unbounded list or JSON blob can evict everything else. Use Redis memory policies and monitor hit rate — a cache that always misses is just latency.</p>
-<p>Treat Redis as a performance layer, not a source of truth. Persistence and backups are for recovery, not for skipping your primary database design.</p>
+      <content:encoded><![CDATA[<p>Caching is easy to add and hard to get right. Most cache failures are not about the tool; they come from not knowing how stale each piece of data may be, and who is responsible for refreshing it. These are the patterns that have worked in real Laravel and Node projects.</p>
+<p><img src="/uploads/redis-caching-patterns-flow.webp" alt="Diagram of cache-aside: read, miss, load, fill, and invalidate on write"></p>
+<h2>The main pattern: cache first, database second</h2>
+<p>Cache-aside is a good default: read from cache, and on a miss load from the database and populate the cache so the next request is fast.</p>
+<pre><code class="language-php">$products = Cache::remember(
+    &quot;catalog:page:{$page}&quot;,
+    now()-&gt;addMinutes(5),
+    fn () =&gt; Product::query()-&gt;paginate(24, ['*'], 'page', $page)
+);
+</code></pre>
+<p>Its strength is simplicity and control; the application decides what is cached and for how long. Its weakness is that the first request after expiry is slower, and if a thousand requests arrive at that moment they all hit the database together. For hot keys, a short lock or proactive refresh prevents that stampede.</p>
+<h2>Take TTL from user tolerance</h2>
+<p>Choose the time to live based on how stale the data may look. A product listing may live for minutes, price and stock for seconds, and a permission flag may not be stale at all. Document that decision per key namespace so the next person does not guess. A practical trick: add a little randomness to expiry times so keys do not all expire at once and flood the database.</p>
+<h2>Invalidation when correctness matters</h2>
+<p>When correctness matters, invalidation beats guessing a TTL. On the write path, delete the affected key explicitly or flush a tagged group, so stale stock or permissions are never served.</p>
+<pre><code class="language-php">public function update(Product $product, array $data): Product
+{
+    $product-&gt;update($data);
+    Cache::tags(['catalog'])-&gt;flush();
+    return $product;
+}
+</code></pre>
+<p>My rule of thumb: wherever money, stock, or permissions are involved, invalidate explicitly; wherever it is only display and listings, a short TTL is enough. I use the same boundary for the service layer in <a href="/blog/scalable-laravel-apis/">building scalable Laravel APIs</a>.</p>
+<h2>Hot keys and memory</h2>
+<p>Watch memory and hot keys. One unbounded list or one huge blob can evict everything else. Choose the eviction policy deliberately and monitor the hit rate; a cache that always misses only adds latency. For large data, split it into smaller pieces instead of one giant key, so reads stay cheap and invalidation stays precise.</p>
+<h2>Queues and sessions live here too</h2>
+<p>In most projects Redis is not only a cache; job queues and user sessions sit on it as well. Treat the three separately in memory and importance: losing the cache only means slowness, losing the queue means unfinished work. At higher scale, give queues their own instance so cache pressure does not starve background jobs.</p>
+<h2>Redis is not the source of truth</h2>
+<p>Redis is a performance layer, not a source of truth. Persistence and backups exist for recovery, not as a substitute for designing the primary database. If the whole cache were wiped tomorrow, the application should only get slower, never lose data. Wherever that sentence is false, the data does not belong in the cache.</p>
+<h2>Naming keys</h2>
+<p>A good key explains itself: domain prefix, identifier, and version. For example, a product-list key with its page number and data-shape version. When the shape changes, bump the version so old keys expire on their own instead of flushing the whole cache. Random naming in a large project means nobody dares delete anything.</p>
+<h2>When the cache goes down</h2>
+<p>The application must keep working without the cache, only slower. If a Redis connection error takes down the whole request, the cache has turned from a performance layer into a failure point. For critical reads, set a short timeout, fall back to the database, and raise an alert; do not hold the user response hostage to cache health. Practice this behavior in staging, not during a real incident.</p>
+<h2>Measure before optimizing</h2>
+<p>Before adding another cache layer, check which query is actually slow and how often it repeats. Sometimes one correct database index beats the whole cache, with no invalidation burden. Reserve caching for frequent, expensive reads, not for covering a bad query. Every new key is a new obligation to keep it fresh.</p>
+<h2>Caching across several app instances</h2>
+<p>When the application runs on several servers, a shared Redis cache means everyone sees one version of the data, and invalidation from one instance refreshes the rest. That is exactly where per-server in-memory caching falls short and behaviors drift apart. In return, Redis network latency belongs in your response budget; for very hot, small data, a short-lived local cache in front of the shared one can be the best balance of speed and correctness, as long as you consciously accept a few seconds of staleness.</p>
+<h2>Summary</h2>
+<p>A good cache answers three questions up front: what is cached, how stale it may be, and who refreshes it. When those are clear, the rest is implementation detail. When they are not, even the fastest cache only delivers stale mistakes faster.</p>
+<p>Once a month, review large, low-hit keys and remove them; like code, a cache that is never pruned becomes cluttered and untrusted.</p>
 ]]></content:encoded>
     </item>
     <item>
@@ -347,6 +428,7 @@ public function toArray(Request $request): array
       <category>technical debt</category>
       <category>maintenance</category>
       <content:encoded><![CDATA[<p>Long-lived PHP projects rarely fail on syntax. They fail on coupling: hidden dependencies between modules, where a small change in billing breaks reporting and every Laravel upgrade becomes an archaeology expedition. Yet that old codebase has earned money and served customers for years. The right question is not how to get rid of it, but how to keep it safely and improve it gradually. These are the lessons that actually help when maintaining such a system.</p>
+<p><img src="/uploads/maintaining-long-running-php-strangler.webp" alt="Diagram of strangler migration: characterize, test, extract, replace, delete old path"></p>
 <h2>Record current behavior before changing anything</h2>
 <p>The first mistake with legacy code is touching it before understanding it. Before any change, pin down how the system behaves today. That is a characterization test: a test that says &quot;with this input, the system currently returns this output,&quot; even if the output looks odd or wrong. The point is not correctness; the point is noticing what changed unintentionally after your edit.</p>
 <p>Put automated tests around the critical paths first: checkout and payment, sign-in, billing, and external integrations. Full code coverage is not the goal, and chasing one hundred percent wastes effort. You need confidence where money moves. A few good tests on the money path are worth more than a hundred tests on display pages.</p>
@@ -381,11 +463,47 @@ public function toArray(Request $request): array
       <category>Node.js</category>
       <category>TypeScript</category>
       <category>backend</category>
-      <content:encoded><![CDATA[<p>Express gets you moving fast; NestJS gets you organized fast. Modules, providers, and decorators mirror patterns Laravel teams already understand.</p>
-<p>TypeScript from day one catches integration bugs at compile time — especially valuable when DTOs define API contracts shared with frontend teams.</p>
-<p>Built-in support for validation, configuration, scheduling, and microservice transports means less glue code and fewer ad-hoc libraries.</p>
-<p>The learning curve is real. New contributors need to understand dependency injection and module boundaries before shipping features.</p>
-<p>For small scripts or prototypes, NestJS is overkill. For services expected to live years with multiple developers, the structure pays for itself.</p>
+      <content:encoded><![CDATA[<p>When I start a new Node project, the main question is not which framework prints hello world fastest. It is whether the structure will still make sense six months later, when three developers share the same codebase. For services that are meant to stay and grow, this framework is my default.</p>
+<p><img src="/uploads/nestjs-greenfield-node-module.webp" alt="Diagram inside one module: controller, DTO, service, repository, and tests"></p>
+<h2>Structure from day one</h2>
+<p>In unstructured projects everyone invents their own folders and patterns, and soon nobody knows where a feature lives. Here, a module defines the boundary of each part: it owns its controllers, services, and dependencies, and exports only what others need. Dependency injection means services receive their collaborators from the framework instead of constructing them by hand, which makes testing and swapping implementations easier. For developers coming from Laravel, the pattern feels familiar, and that familiarity lowers the cost of joining the project.</p>
+<pre><code class="language-ts">@Module({
+  controllers: [OrdersController],
+  providers: [OrdersService, OrdersRepository],
+  exports: [OrdersService],
+})
+export class OrdersModule {}
+</code></pre>
+<h2>TypeScript and explicit contracts</h2>
+<p>TypeScript from day one means integration mistakes surface while writing code, not in production. A DTO makes the input and output contract of each endpoint explicit, and validation sits on that same contract, so bad data is rejected before it reaches business logic.</p>
+<pre><code class="language-ts">export class CreateOrderDto {
+  @IsInt()
+  @Min(1)
+  productId: number;
+
+  @IsInt()
+  @Min(1)
+  @Max(100)
+  quantity: number;
+}
+</code></pre>
+<p>When the frontend team shares these contracts, changing a field on the backend shows up everywhere immediately. That prevents a whole class of silent bugs in larger projects.</p>
+<h2>Things you do not have to build</h2>
+<p>Environment configuration, scheduling, queues, guards, middleware, and interceptors are present from the start with one consistent pattern. For service-to-service communication there are ready transports, from message queues to realtime channels. Instead of gluing ten inconsistent libraries together, you get one official way per need, documented in one place. I follow the same discipline for a shared web and mobile API in <a href="/blog/web-mobile-laravel-api/">the Laravel shared API article</a>: clear contracts and clear boundaries.</p>
+<h2>Testing and maintenance</h2>
+<p>The modular structure makes unit tests simple, because each service can be tested with fake dependencies. End-to-end tests run against the real application and cover the path from request to response. In a project that lives for years, those two layers are what make upgrades and gradual rewrites possible — the same lesson as in <a href="/blog/maintaining-long-running-php/">maintaining a legacy codebase</a>: good structure today lowers maintenance cost tomorrow.</p>
+<h2>Costs, and where I do not choose it</h2>
+<p>The learning curve is real. A newcomer must understand modules, providers, and dependency injection before shipping features, and that costs a small team in a hurry. For a one-off script, a throwaway prototype, or a very small service, this structure is overkill and a lighter framework gets there faster. And if the team is uncomfortable with TypeScript, forcing it only creates friction.</p>
+<h2>A folder structure that works in practice</h2>
+<p>In my projects each module has its own folder, with its controller, service, repository, and tests side by side, instead of all controllers in one folder and all services in another. When a feature breaks, you go straight to that folder. Genuinely shared parts, like authentication and logging, live in a shared module that others consume; but do not dump everything there in the name of sharing, or the same disorder returns under a new name.</p>
+<h2>Consistent errors and responses</h2>
+<p>An exception filter is the right place to give every error the same shape: correct status code, understandable message, and a tracing ID. When web and mobile share one error contract, showing messages to users stays simple and server logs stay searchable. These small details matter in a long-lived project, because each new error does not need designing from scratch.</p>
+<h2>When not to reach for microservices</h2>
+<p>Ready-made transports tempt you to split into several services from the start. My experience is the opposite: begin with one modular monolith with clear boundaries. If a part later truly needs independent scale, you extract that clean module. Splitting early only brings network, deployment, and debugging costs forward without solving any real problem.</p>
+<h2>Onboarding a new teammate</h2>
+<p>Clear structure has a hidden benefit: a new member can tell from the folders where each feature lives, and a small change does not require searching the whole project. A short setup document, one clean example module, and consistent naming bring the time to a first real change down from weeks to days. In a team with turnover, that predictability matters more than framework speed. Structure alone is not enough, though; code review must guard module boundaries, or hidden dependencies slowly eat the order and the project returns to square one, just with more folders.</p>
+<h2>Summary</h2>
+<p>My rule is simple: if the service will stay, several people will work on it, and its contract with web and mobile matters, ready-made structure beats a fast start. If it will be thrown away next week, pick the lightest tool. Choosing a framework is really choosing which cost you prefer to pay: a little discipline up front, or disorder later.</p>
 ]]></content:encoded>
     </item>
   </channel>
