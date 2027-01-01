@@ -19,31 +19,31 @@ export default function HomePage() {
       <Nav />
       <main>
         <Hero />
-        <div style={{ borderTop: '1px solid #141414' }}>
+        <div style={{ borderTop: '1px solid var(--surface-2)' }}>
           <About />
         </div>
-        <div style={{ borderTop: '1px solid #141414' }}>
+        <div style={{ borderTop: '1px solid var(--surface-2)' }}>
           <Experience />
         </div>
-        <div style={{ borderTop: '1px solid #141414' }}>
+        <div style={{ borderTop: '1px solid var(--surface-2)' }}>
           <Projects />
         </div>
-        <div style={{ borderTop: '1px solid #141414' }}>
+        <div style={{ borderTop: '1px solid var(--surface-2)' }}>
           <Skills />
         </div>
-        <div style={{ borderTop: '1px solid #141414' }}>
+        <div style={{ borderTop: '1px solid var(--surface-2)' }}>
           <Services />
         </div>
-        <div style={{ borderTop: '1px solid #141414' }}>
+        <div style={{ borderTop: '1px solid var(--surface-2)' }}>
           <Education />
         </div>
-        <div style={{ borderTop: '1px solid #141414' }}>
+        <div style={{ borderTop: '1px solid var(--surface-2)' }}>
           <Languages />
         </div>
-        <div style={{ borderTop: '1px solid #141414' }}>
+        <div style={{ borderTop: '1px solid var(--surface-2)' }}>
           <Blog />
         </div>
-        <div style={{ borderTop: '1px solid #141414' }}>
+        <div style={{ borderTop: '1px solid var(--surface-2)' }}>
           <Contact />
         </div>
       </main>

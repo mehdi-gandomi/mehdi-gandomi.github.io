@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, type MouseEvent } from 'react'
 import { Menu, X } from 'lucide-react'
 import { useTranslation } from '../i18n'
 import LanguageSwitch from './LanguageSwitch'
+import ThemeToggle from './ThemeToggle'
 import { getCurrentLang } from '../i18n'
 import { homePath } from '../data/site'
 
@@ -92,8 +93,11 @@ export default function Nav() {
   )
 
   const langSwitch = (
-    <div className="nav-lang-switch nav-lang-switch--mobile">
-      <LanguageSwitch />
+    <div className="nav-controls">
+      <ThemeToggle />
+      <div className="nav-lang-switch nav-lang-switch--mobile">
+        <LanguageSwitch />
+      </div>
     </div>
   )
 
@@ -108,9 +112,9 @@ export default function Nav() {
           right: 0,
           zIndex: 50,
           transition: 'background 0.3s ease, border-color 0.3s ease',
-          background: scrolled ? 'rgba(10,10,10,0.92)' : 'transparent',
+          background: scrolled ? 'var(--nav-bg)' : 'transparent',
           backdropFilter: scrolled ? 'blur(12px)' : 'none',
-          borderBottom: scrolled ? '1px solid #1a1a1a' : '1px solid transparent',
+          borderBottom: scrolled ? '1px solid var(--border-soft)' : '1px solid transparent',
         }}
       >
         <div className="nav-inner">
@@ -131,8 +135,11 @@ export default function Nav() {
                 </a>
               ))}
             </div>
-            <div className="nav-lang-switch nav-lang-switch--desktop">
-              <LanguageSwitch />
+            <div className="nav-controls">
+              <ThemeToggle />
+              <div className="nav-lang-switch nav-lang-switch--desktop">
+                <LanguageSwitch />
+              </div>
             </div>
           </div>
 

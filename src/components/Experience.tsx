@@ -34,7 +34,7 @@ export default function Experience() {
         style={{
           fontSize: '1.75rem',
           fontWeight: 600,
-          color: '#f0f0f0',
+          color: 'var(--heading)',
           letterSpacing: '-0.02em',
           marginTop: '0.75rem',
           marginBottom: '3rem',

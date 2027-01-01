@@ -21,7 +21,7 @@ export default function Languages() {
         style={{
           fontSize: '1.75rem',
           fontWeight: 600,
-          color: '#f0f0f0',
+          color: 'var(--heading)',
           letterSpacing: '-0.02em',
           marginTop: '0.75rem',
           marginBottom: '3rem',
@@ -37,19 +37,19 @@ export default function Languages() {
               display: 'flex',
               alignItems: 'center',
               gap: '1rem',
-              background: '#111',
-              border: '1px solid #1e1e1e',
+              background: 'var(--surface)',
+              border: '1px solid var(--border)',
               borderRadius: 6,
               padding: '1.25rem 1.5rem',
             }}
           >
-            <span style={{ color: '#f0f0f0', fontWeight: 500, fontSize: '0.95rem' }}>{item.name}</span>
+            <span style={{ color: 'var(--heading)', fontWeight: 500, fontSize: '0.95rem' }}>{item.name}</span>
             <span
               style={{
                 fontFamily: "'JetBrains Mono', monospace",
                 fontSize: '0.72rem',
-                color: '#4ade80',
-                border: '1px solid #2a3f33',
+                color: 'var(--accent)',
+                border: '1px solid var(--chip-border)',
                 borderRadius: 4,
                 padding: '0.2rem 0.6rem',
               }}

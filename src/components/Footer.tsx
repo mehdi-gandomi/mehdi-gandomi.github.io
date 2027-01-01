@@ -7,7 +7,7 @@ export default function Footer() {
   const lang: Lang = i18n.language === 'fa' ? 'fa' : 'en'
 
   const linkStyle = {
-    color: '#888',
+    color: 'var(--muted)',
     fontSize: '0.8rem',
     textDecoration: 'none',
   } as const
@@ -15,7 +15,7 @@ export default function Footer() {
   return (
     <footer
       style={{
-        borderTop: '1px solid #141414',
+        borderTop: '1px solid var(--surface-2)',
         padding: '2rem',
         textAlign: 'center',
       }}
@@ -64,12 +64,12 @@ export default function Footer() {
         style={{
           fontFamily: "'JetBrains Mono', monospace",
           fontSize: '0.72rem',
-          color: '#8f8f8f',
+          color: 'var(--muted)',
           letterSpacing: '0.06em',
         }}
       >
         {t('footer.designedBy')}{' '}
-        <span style={{ color: '#4ade80' }}>Mehdi Gandomi</span> · {localizeDigits(new Date().getFullYear(), lang)}
+        <span style={{ color: 'var(--accent)' }}>Mehdi Gandomi</span> · {localizeDigits(new Date().getFullYear(), lang)}
       </p>
     </footer>
   )

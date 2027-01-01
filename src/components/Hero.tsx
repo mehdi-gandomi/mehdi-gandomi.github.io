@@ -67,7 +67,7 @@ export default function Hero() {
               fontWeight: 600,
               lineHeight: 1.08,
               letterSpacing: '-0.03em',
-              color: '#f0f0f0',
+              color: 'var(--heading)',
               marginTop: '1rem',
               marginBottom: '0.5rem',
             }}
@@ -80,7 +80,7 @@ export default function Hero() {
             style={{
               fontFamily: "'JetBrains Mono', monospace",
               fontSize: 'clamp(0.9rem, 2vw, 1.2rem)',
-              color: '#4ade80',
+              color: 'var(--accent)',
               marginBottom: '1.5rem',
               minHeight: '1.8rem',
               display: 'flex',
@@ -97,7 +97,7 @@ export default function Hero() {
             style={{
               maxWidth: 480,
               lineHeight: 1.75,
-              color: '#777',
+              color: 'var(--faint)',
               fontSize: '0.95rem',
               marginBottom: '2.25rem',
             }}
@@ -116,15 +116,15 @@ export default function Hero() {
                 alignItems: 'center',
                 gap: '0.5rem',
                 padding: '0.65rem 1.4rem',
-                background: '#4ade80',
-                color: '#0a0a0a',
+                background: 'var(--accent)',
+                color: 'var(--bg)',
                 borderRadius: 6,
                 fontWeight: 500,
                 fontSize: '0.875rem',
                 transition: 'background 0.2s ease',
               }}
               onMouseEnter={e => (e.currentTarget.style.background = '#22c55e')}
-              onMouseLeave={e => (e.currentTarget.style.background = '#4ade80')}
+              onMouseLeave={e => (e.currentTarget.style.background = 'var(--accent)')}
             >
               {t('hero.viewProjects')}
             </a>
@@ -137,20 +137,20 @@ export default function Hero() {
                 gap: '0.5rem',
                 padding: '0.65rem 1.4rem',
                 background: 'transparent',
-                color: '#e2e2e2',
-                border: '1px solid #2a2a2a',
+                color: 'var(--text)',
+                border: '1px solid var(--border-strong)',
                 borderRadius: 6,
                 fontWeight: 400,
                 fontSize: '0.875rem',
                 transition: 'border-color 0.2s ease, color 0.2s ease',
               }}
               onMouseEnter={e => {
-                e.currentTarget.style.borderColor = '#4a4a4a'
-                e.currentTarget.style.color = '#fff'
+                e.currentTarget.style.borderColor = 'var(--muted)'
+                e.currentTarget.style.color = 'var(--heading)'
               }}
               onMouseLeave={e => {
-                e.currentTarget.style.borderColor = '#2a2a2a'
-                e.currentTarget.style.color = '#e2e2e2'
+                e.currentTarget.style.borderColor = 'var(--border-strong)'
+                e.currentTarget.style.color = 'var(--text)'
               }}
             >
               {t('hero.contactMe')}
@@ -177,18 +177,18 @@ export default function Hero() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#8f8f8f',
-                    border: '1px solid #1e1e1e',
+                    color: 'var(--muted)',
+                    border: '1px solid var(--border)',
                     borderRadius: 6,
                     transition: 'color 0.2s ease, border-color 0.2s ease',
                   }}
                   onMouseEnter={e => {
-                    e.currentTarget.style.color = '#4ade80'
+                    e.currentTarget.style.color = 'var(--accent)'
                     e.currentTarget.style.borderColor = 'rgba(74,222,128,0.3)'
                   }}
                   onMouseLeave={e => {
-                    e.currentTarget.style.color = '#666'
-                    e.currentTarget.style.borderColor = '#1e1e1e'
+                    e.currentTarget.style.color = 'var(--faint)'
+                    e.currentTarget.style.borderColor = 'var(--border)'
                   }}
                 >
                   {icon}
@@ -216,12 +216,12 @@ export default function Hero() {
           bottom: 32,
           left: '50%',
           transform: 'translateX(-50%)',
-          color: '#777',
+          color: 'var(--faint)',
           animation: 'fadeInUp 1s 1.5s ease both',
           transition: 'color 0.2s ease',
         }}
-        onMouseEnter={e => (e.currentTarget.style.color = '#4ade80')}
-        onMouseLeave={e => (e.currentTarget.style.color = '#2a2a2a')}
+        onMouseEnter={e => (e.currentTarget.style.color = 'var(--accent)')}
+        onMouseLeave={e => (e.currentTarget.style.color = 'var(--border-strong)')}
       >
         <ArrowDown size={20} />
       </a>

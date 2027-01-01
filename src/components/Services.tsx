@@ -11,7 +11,7 @@ type Service = {
 
 const icons = [Code2, Globe, Smartphone, Rocket, PhoneCall]
 const gradients = [
-  'linear-gradient(135deg,#4ade80,#16a34a)',
+  'linear-gradient(135deg,var(--accent),#16a34a)',
   'linear-gradient(135deg,#60a5fa,#2563eb)',
   'linear-gradient(135deg,#a78bfa,#7c3aed)',
   'linear-gradient(135deg,#fbbf24,#f97316)',
@@ -42,7 +42,7 @@ export default function Services() {
         style={{
           fontSize: '1.75rem',
           fontWeight: 600,
-          color: '#f0f0f0',
+          color: 'var(--heading)',
           letterSpacing: '-0.02em',
           marginTop: '0.75rem',
           marginBottom: '1rem',
@@ -50,7 +50,7 @@ export default function Services() {
       >
         {t('services.title')}
       </h2>
-      <p style={{ color: '#888', lineHeight: 1.8, maxWidth: 640, marginBottom: '3rem' }}>
+      <p style={{ color: 'var(--muted)', lineHeight: 1.8, maxWidth: 640, marginBottom: '3rem' }}>
         {t('services.description')}
       </p>
 
@@ -66,10 +66,10 @@ export default function Services() {
               >
                 <Icon size={24} color="#fff" />
               </span>
-              <h3 style={{ color: '#f0f0f0', fontWeight: 500, fontSize: '1.05rem', marginBottom: '0.5rem' }}>
+              <h3 style={{ color: 'var(--heading)', fontWeight: 500, fontSize: '1.05rem', marginBottom: '0.5rem' }}>
                 {item.title}
               </h3>
-              <p style={{ color: '#888', fontSize: '0.88rem', lineHeight: 1.75, marginBottom: '1rem' }}>
+              <p style={{ color: 'var(--muted)', fontSize: '0.88rem', lineHeight: 1.75, marginBottom: '1rem' }}>
                 {item.description}
               </p>
               <div className="project-card-tags">
@@ -92,8 +92,8 @@ export default function Services() {
             alignItems: 'center',
             gap: '0.5rem',
             padding: '0.7rem 1.5rem',
-            background: '#4ade80',
-            color: '#0a0a0a',
+            background: 'var(--accent)',
+            color: 'var(--bg)',
             borderRadius: 6,
             fontWeight: 500,
             fontSize: '0.875rem',

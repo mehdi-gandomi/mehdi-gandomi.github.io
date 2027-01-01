@@ -28,7 +28,7 @@ export default function Blog() {
         style={{
           fontSize: '1.75rem',
           fontWeight: 600,
-          color: '#f0f0f0',
+          color: 'var(--heading)',
           letterSpacing: '-0.02em',
           marginTop: '0.75rem',
           marginBottom: '3rem',
@@ -49,7 +49,7 @@ export default function Blog() {
           style={{
             fontFamily: "'JetBrains Mono', monospace",
             fontSize: '0.75rem',
-            color: '#4ade80',
+            color: 'var(--accent)',
             letterSpacing: '0.04em',
           }}
         >

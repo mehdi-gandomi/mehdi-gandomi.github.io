@@ -76,14 +76,14 @@ export default function Contact() {
           style={{
             fontSize: '1.7rem',
             fontWeight: 600,
-            color: '#f0f0f0',
+            color: 'var(--heading)',
             letterSpacing: '-0.02em',
             marginBottom: '0.4rem',
           }}
         >
           {t('contact.title')}
         </h2>
-        <p style={{ color: '#8f8f8f', lineHeight: 1.7, marginBottom: '0', fontSize: '0.95rem' }}>
+        <p style={{ color: 'var(--muted)', lineHeight: 1.7, marginBottom: '0', fontSize: '0.95rem' }}>
           {t('contact.description')}
         </p>
 

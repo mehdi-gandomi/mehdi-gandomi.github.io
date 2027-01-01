@@ -62,7 +62,7 @@ export default function BlogIndexPage({ categorySlug }: { categorySlug?: string 
           style={{
             fontSize: 'clamp(1.9rem, 4vw, 2.6rem)',
             fontWeight: 600,
-            color: '#f0f0f0',
+            color: 'var(--heading)',
             letterSpacing: '-0.02em',
             marginTop: '0.75rem',
             marginBottom: '1rem',
@@ -71,7 +71,7 @@ export default function BlogIndexPage({ categorySlug }: { categorySlug?: string 
         >
           {category ? category[lang].name : t('blog.title')}
         </h1>
-        <p style={{ color: '#888', lineHeight: 1.8, maxWidth: 640, marginBottom: '1.75rem' }}>
+        <p style={{ color: 'var(--muted)', lineHeight: 1.8, maxWidth: 640, marginBottom: '1.75rem' }}>
           {category ? category[lang].intro : t('blog.indexDescription')}
         </p>
 
@@ -138,11 +138,11 @@ export default function BlogIndexPage({ categorySlug }: { categorySlug?: string 
         )}
 
         <p style={{ marginTop: '3rem', fontSize: '0.85rem' }}>
-          <a href={lang === 'fa' ? '/fa/feed.xml' : '/feed.xml'} style={{ color: '#4ade80' }}>
+          <a href={lang === 'fa' ? '/fa/feed.xml' : '/feed.xml'} style={{ color: 'var(--accent)' }}>
             RSS
           </a>
           {' · '}
-          <a href={blogIndexPath(lang === 'fa' ? 'en' : 'fa')} hrefLang={lang === 'fa' ? 'en' : 'fa'} style={{ color: '#888' }}>
+          <a href={blogIndexPath(lang === 'fa' ? 'en' : 'fa')} hrefLang={lang === 'fa' ? 'en' : 'fa'} style={{ color: 'var(--muted)' }}>
             {lang === 'fa' ? 'English blog' : 'وبلاگ فارسی'}
           </a>
         </p>

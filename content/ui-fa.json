@@ -9,7 +9,9 @@
     "blog": "وبلاگ",
     "contact": "تماس",
     "menu": "منو",
-    "language": "زبان"
+    "language": "زبان",
+    "themeLight": "حالت روشن",
+    "themeDark": "حالت تاریک"
   },
   "hero": {
     "terminal": {

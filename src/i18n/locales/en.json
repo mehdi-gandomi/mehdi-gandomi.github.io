@@ -9,7 +9,9 @@
     "menu": "Menu",
     "language": "Language",
     "education": "Education",
-    "languages": "Languages"
+    "languages": "Languages",
+    "themeLight": "Light mode",
+    "themeDark": "Dark mode"
   },
   "hero": {
     "greeting": "Hello, world.",

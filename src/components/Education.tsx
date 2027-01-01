@@ -21,7 +21,7 @@ export default function Education() {
         style={{
           fontSize: '1.75rem',
           fontWeight: 600,
-          color: '#f0f0f0',
+          color: 'var(--heading)',
           letterSpacing: '-0.02em',
           marginTop: '0.75rem',
           marginBottom: '3rem',
@@ -39,13 +39,13 @@ export default function Education() {
         {items.map(item => (
           <div
             key={`${item.degree}-${item.period}`}
-            style={{ background: '#111', border: '1px solid #1e1e1e', borderRadius: 6, padding: '1.5rem' }}
+            style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '1.5rem' }}
           >
             <span
               style={{
                 fontFamily: "'JetBrains Mono', monospace",
                 fontSize: '0.72rem',
-                color: '#4ade80',
+                color: 'var(--accent)',
                 letterSpacing: '0.05em',
               }}
             >
@@ -55,14 +55,14 @@ export default function Education() {
               style={{
                 fontSize: '1rem',
                 fontWeight: 600,
-                color: '#f0f0f0',
+                color: 'var(--heading)',
                 marginTop: '0.75rem',
                 marginBottom: '0.35rem',
               }}
             >
               {item.degree}
             </h3>
-            <p style={{ color: '#888', fontSize: '0.875rem', lineHeight: 1.6 }}>{item.school}</p>
+            <p style={{ color: 'var(--muted)', fontSize: '0.875rem', lineHeight: 1.6 }}>{item.school}</p>
           </div>
         ))}
       </div>

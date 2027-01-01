@@ -83,7 +83,7 @@ export default function Comments({ lang }: { lang: Lang }) {
         requiredMeta: ['nick'],
         wordLimit: [1, 1000],
         pageSize: 10,
-        dark: true,
+        dark: 'html[data-theme="dark"]',
         reaction: false,
         search: false,
         imageUploader: false,

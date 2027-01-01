@@ -36,12 +36,12 @@ function SkillBar({
           alignItems: 'center',
         }}
       >
-        <span style={{ color: '#ccc', fontSize: '0.875rem' }}>{name}</span>
+        <span style={{ color: 'var(--body-soft)', fontSize: '0.875rem' }}>{name}</span>
         <span
           style={{
             fontFamily: "'JetBrains Mono', monospace",
             fontSize: '0.7rem',
-            color: '#4ade80',
+            color: 'var(--accent)',
             textTransform: 'uppercase',
           }}
         >
@@ -51,7 +51,7 @@ function SkillBar({
       <div
         style={{
           height: 3,
-          background: '#1a1a1a',
+          background: 'var(--border-soft)',
           borderRadius: 2,
           overflow: 'hidden',
         }}
@@ -109,7 +109,7 @@ export default function Skills() {
         style={{
           fontSize: '1.75rem',
           fontWeight: 600,
-          color: '#f0f0f0',
+          color: 'var(--heading)',
           letterSpacing: '-0.02em',
           marginTop: '0.75rem',
           marginBottom: '3rem',
@@ -132,12 +132,12 @@ export default function Skills() {
               style={{
                 fontFamily: "'JetBrains Mono', monospace",
                 fontSize: '0.72rem',
-                color: '#4ade80',
+                color: 'var(--accent)',
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
                 marginBottom: '1.25rem',
                 paddingBottom: '0.5rem',
-                borderBottom: '1px solid #1a1a1a',
+                borderBottom: '1px solid var(--border-soft)',
               }}
             >
               {group.group}

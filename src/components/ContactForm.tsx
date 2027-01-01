@@ -6,10 +6,10 @@ type Status = 'idle' | 'sending' | 'success' | 'error'
 
 const inputStyle: React.CSSProperties = {
   width: '100%',
-  background: '#111',
-  border: '1px solid #262626',
+  background: 'var(--surface)',
+  border: '1px solid var(--border-strong)',
   borderRadius: 10,
-  color: '#e2e2e2',
+  color: 'var(--text)',
   padding: '0.7rem 0.9rem',
   fontFamily: 'inherit',
   fontSize: '0.92rem',
@@ -19,7 +19,7 @@ const inputStyle: React.CSSProperties = {
 const labelStyle: React.CSSProperties = {
   display: 'block',
   fontSize: '0.82rem',
-  color: '#a3a3a3',
+  color: 'var(--muted)',
   marginBottom: '0.4rem',
 }
 
@@ -50,16 +50,16 @@ export default function ContactForm() {
   return (
     <div
       style={{
-        border: '1px solid #222',
+        border: '1px solid var(--border-strong)',
         borderRadius: 16,
         padding: '1.25rem 1.4rem',
-        background: '#0d0d0d',
+        background: 'var(--surface-3)',
       }}
     >
-      <h3 style={{ fontSize: '1.15rem', fontWeight: 600, color: '#f0f0f0', marginBottom: '0.5rem' }}>
+      <h3 style={{ fontSize: '1.15rem', fontWeight: 600, color: 'var(--heading)', marginBottom: '0.5rem' }}>
         {t('contact.form.title')}
       </h3>
-      <p style={{ color: '#8f8f8f', fontSize: '0.9rem', lineHeight: 1.8, marginBottom: '1rem' }}>
+      <p style={{ color: 'var(--muted)', fontSize: '0.9rem', lineHeight: 1.8, marginBottom: '1rem' }}>
         {t('contact.form.description')}
       </p>
       <form onSubmit={onSubmit}>
@@ -122,12 +122,12 @@ export default function ContactForm() {
             {status === 'sending' ? t('contact.form.sending') : t('contact.form.submit')}
           </button>
           {status === 'success' && (
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#4ade80', fontSize: '0.9rem' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--accent)', fontSize: '0.9rem' }}>
               <CheckCircle2 size={16} /> {t('contact.form.success')}
             </span>
           )}
           {status === 'error' && (
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#f87171', fontSize: '0.9rem' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--danger)', fontSize: '0.9rem' }}>
               <AlertCircle size={16} /> {t('contact.form.error')}
             </span>
           )}

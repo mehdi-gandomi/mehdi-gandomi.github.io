@@ -59,20 +59,20 @@ export default function BlogPostPage() {
             gap: '0.5rem',
             fontFamily: "'JetBrains Mono', monospace",
             fontSize: '0.75rem',
-            color: '#8f8f8f',
+            color: 'var(--muted)',
             letterSpacing: '0.05em',
             marginBottom: '0.75rem',
             transition: 'color 0.2s ease',
           }}
-          onMouseEnter={(e: MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.color = '#4ade80')}
-          onMouseLeave={(e: MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.color = '#666')}
+          onMouseEnter={(e: MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.color = 'var(--accent)')}
+          onMouseLeave={(e: MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.color = 'var(--faint)')}
         >
           <ArrowLeft size={16} />
           {t('blog.backToBlog')}
         </a>
 
         {!post ? (
-          <p style={{ color: '#888', fontSize: '1rem' }}>{t('blog.notFound')}</p>
+          <p style={{ color: 'var(--muted)', fontSize: '1rem' }}>{t('blog.notFound')}</p>
         ) : (
           <article>
             <nav className="article-breadcrumb" aria-label="Breadcrumb">
@@ -106,7 +106,7 @@ export default function BlogPostPage() {
               style={{
                 fontSize: 'clamp(1.5rem, 3vw, 2rem)',
                 fontWeight: 600,
-                color: '#f0f0f0',
+                color: 'var(--heading)',
                 letterSpacing: '-0.02em',
                 marginTop: '0.6rem',
                 marginBottom: '0.75rem',

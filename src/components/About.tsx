@@ -54,16 +54,16 @@ export default function About() {
             style={{
               fontSize: '2rem',
               fontWeight: 600,
-              color: '#f0f0f0',
+              color: 'var(--heading)',
               letterSpacing: '-0.02em',
               marginBottom: '1.25rem',
             }}
           >
             {t('about.title')}
           </h2>
-          <p style={{ color: '#888', lineHeight: 1.8, marginBottom: '1rem' }}>{t('about.p1')}</p>
-          <p style={{ color: '#888', lineHeight: 1.8, marginBottom: '1rem' }}>{t('about.p2')}</p>
-          <p style={{ color: '#888', lineHeight: 1.8 }}>{t('about.p3')}</p>
+          <p style={{ color: 'var(--muted)', lineHeight: 1.8, marginBottom: '1rem' }}>{t('about.p1')}</p>
+          <p style={{ color: 'var(--muted)', lineHeight: 1.8, marginBottom: '1rem' }}>{t('about.p2')}</p>
+          <p style={{ color: 'var(--muted)', lineHeight: 1.8 }}>{t('about.p3')}</p>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -74,8 +74,8 @@ export default function About() {
                 display: 'flex',
                 gap: '1rem',
                 padding: '0.85rem 1rem',
-                background: '#111',
-                border: '1px solid #1e1e1e',
+                background: 'var(--surface)',
+                border: '1px solid var(--border)',
                 borderRadius: 6,
                 alignItems: 'center',
               }}
@@ -87,19 +87,19 @@ export default function About() {
                   target={item.link.startsWith('http') ? '_blank' : undefined}
                   rel="noopener noreferrer"
                   style={{
-                    color: item.accent ? '#4ade80' : '#ccc',
+                    color: item.accent ? 'var(--accent)' : 'var(--body-soft)',
                     fontSize: '0.875rem',
                     transition: 'color 0.2s',
                   }}
-                  onMouseEnter={e => (e.currentTarget.style.color = '#4ade80')}
+                  onMouseEnter={e => (e.currentTarget.style.color = 'var(--accent)')}
                   onMouseLeave={e =>
-                    (e.currentTarget.style.color = item.accent ? '#4ade80' : '#ccc')
+                    (e.currentTarget.style.color = item.accent ? 'var(--accent)' : 'var(--body-soft)')
                   }
                 >
                   {item.value}
                 </a>
               ) : (
-                <span style={{ color: item.accent ? '#4ade80' : '#ccc', fontSize: '0.875rem' }}>
+                <span style={{ color: item.accent ? 'var(--accent)' : 'var(--body-soft)', fontSize: '0.875rem' }}>
                   {item.value}
                 </span>
               )}

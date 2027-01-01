@@ -9,7 +9,9 @@
     "menu": "منو",
     "language": "زبان",
     "education": "تحصیلات",
-    "languages": "زبان‌ها"
+    "languages": "زبان‌ها",
+    "themeLight": "حالت روشن",
+    "themeDark": "حالت تاریک"
   },
   "hero": {
     "greeting": "سلام، دنیا.",
