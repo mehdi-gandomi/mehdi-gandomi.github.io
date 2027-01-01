@@ -1495,7 +1495,7 @@ html[lang='fa'] .hero-terminal-launcher-prompt {
 .article-body pre { background: #161616; border-radius: 6px; padding: 1rem; overflow-x: auto; direction: ltr; text-align: left; }
 .article-body table { display: block; overflow-x: auto; border-collapse: collapse; }
 .article-body :is(th, td) { padding: .4rem .65rem; border: 1px solid #363636; }
-.article-body code { font-family: "JetBrains Mono", monospace; }
+.article-body code { font-family: "JetBrains Mono", monospace; direction: ltr; unicode-bidi: isolate; }
 
 .prerendered .section-reveal { opacity: 1; transform: none; }
 .prerendered [class*="animate-fade-in"] { animation: none; opacity: 1; transform: none; }
