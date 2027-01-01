@@ -7,6 +7,38 @@
     <language>en-US</language>
     <atom:link href="https://mgandomi.ir/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>AI News at the Start of January 2027: Two Privacy Slips, a New Model, and a Doubled Price</title>
+      <link>https://mgandomi.ir/blog/ai-news-2027-01-01/</link>
+      <guid isPermaLink="true">https://mgandomi.ir/blog/ai-news-2027-01-01/</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Chat titles went to an outside company for more than two years, uncommitted code changes were sent with analytics off, a new engineering model entered beta, and a cheap model's price doubled.</description>
+      <category>AI News</category>
+      <category>privacy</category>
+      <category>coding agents</category>
+      <category>language models</category>
+      <category>model pricing</category>
+      <category>AI law</category>
+      <content:encoded><![CDATA[<p>The new year in AI started with an old lesson: the data leaving a product is not always the data the user thinks it is. Two large companies spent the week explaining what went where, and since when. Alongside them: a new model for engineering work, a doubled price for a popular cheap model, and New York's frontier-model law taking effect.</p>
+<h2>Chat titles went to an outside company for over two years</h2>
+<p>Anthropic says in its own help-center notice that it unintentionally sent chat, project, and artifact titles to Sift, the fraud-detection vendor it uses — on the web and in Claude Desktop, across all plans, from June 2024 to December 2026. Full conversations were not sent, but titles are short summaries of those conversations and can quote the user's prompt word for word. In limited cases, mobile location data went too. The company says Sift did not need this data, deletion is under way, phone users should update the app, and everyone else should refresh open tabs and restart the desktop app. <a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider">The official notice</a></p>
+<p><strong>Why it matters:</strong> a chat title looks like metadata, but in practice it can hold a client name, a project name, or the summary of something sensitive. Any product that embeds a third-party tool in its pages needs to know exactly what that tool reads from the page — and the page title is part of the page.</p>
+<h2>Uncommitted code changes were sent with analytics off</h2>
+<p>On the other side, a developer showed in the official Codex repository that the desktop app sent raw code changes to the server after each turn — even with analytics disabled and model training turned off. Files modified before the task started and new untracked files were included, and credential-shaped values passed through unredacted in the test. Git-ignored files were not sent. <a href="https://github.com/openai/codex/issues/71902">The technical report on GitHub</a></p>
+<p>OpenAI accepted the same day that this was a bug shipped in June, that the diff path missed the settings checks, that the feature is now disabled server-side, and that the received data was stored without processing and is being deleted. Until a fixed app version ships, though, the off switch lives on their server, not in your settings.</p>
+<p><strong>Practical step:</strong> if a real key or password sat in an uncommitted or modified file inside a project you opened in that app, rotating it is cheap insurance. Keep secrets in files Git ignores and never commits.</p>
+<h2>A new model for engineering and coding, still in beta</h2>
+<p>Grok 5 has launched in beta, pitched at coding, engineering, and knowledge work. Access is not public yet — you apply — and list pricing is $2 per million input tokens and $6 per million output, halved during the beta. The maker says it leads public models on its own real SpaceX and Tesla engineering benchmarks and costs less per coding task than its main rival; those numbers are the company's own and should be tested on your work, not taken from the launch table. <a href="https://spacexsi.com/news/grok-5">The official announcement</a></p>
+<p>The more important point is price: if this capability level holds at this cost, choosing a coding-agent model stops being a pure quality contest. Budget at the full rate, though — beta discounts end.</p>
+<h2>Google's cheap model doubled in price</h2>
+<p>Paid Gemini Flash prices doubled today: input from $0.75 to $1.50 per million tokens, output from $3.75 to $7.50. This is the end of introductory pricing; the free tier stays free, with content used to improve the product. <a href="https://aistudio.google.com/docs/pricing">The official pricing page</a></p>
+<p>For any project built on a cheap model, the reminder is simple: never treat an introductory price as permanent. The layer that calls the model should be separate enough that swapping models or providers is not a rewrite. More such decisions are in the <a href="/blog/category/ai-tools/">AI tools articles</a>.</p>
+<h2>New York's frontier-model law took effect</h2>
+<p>New York's RAISE Act is in force from today: large frontier developers must publish their safety frameworks, file transparency reports, and report critical safety incidents within 72 hours. It only covers the biggest labs and creates no direct duty for businesses using ready models, but the direction is clear — safety documents and incident reporting are moving from voluntary to legally required. <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-raise-act-effective-state-ai-laws-jan2027/">A legal analysis of the law</a></p>
+<p>Today's summary in one line: trust in an AI product is no longer only about answer quality; it is about what the product does with your data, how stable its price is, and how fast and openly it admits mistakes. Yesterday's stories are in <a href="/blog/ai-news-2026-12-31/">AI news at the end of December</a>.</p>
+<p>These stories were discovered via the daily AIBriefs briefing and each was checked against its primary source. <a href="https://aibriefs.news/briefing/2027-01-01">Today's briefing</a></p>
+]]></content:encoded>
+    </item>
+    <item>
       <title>MinerU 4.5: Turn PDFs and Office Files into RAG-Ready Markdown, on Your Own Machine</title>
       <link>https://mgandomi.ir/blog/mineru-pdf-to-markdown-rag/</link>
       <guid isPermaLink="true">https://mgandomi.ir/blog/mineru-pdf-to-markdown-rag/</guid>
