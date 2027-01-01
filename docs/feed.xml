@@ -40,6 +40,36 @@ mineru-kit parse document.pdf -o document.md --tier standard
 ]]></content:encoded>
     </item>
     <item>
+      <title>Shannon: The AI Pentester That Reports Only When It Has Actually Broken In</title>
+      <link>https://mgandomi.ir/blog/shannon-ai-pentester-staging/</link>
+      <guid isPermaLink="true">https://mgandomi.ir/blog/shannon-ai-pentester-staging/</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>The open-source Shannon analyses your source code and executes real exploits against staging; only proven vulnerabilities are reported. Bring your own model key or a local model, get SARIF output and a CI gate — with one serious warning: never against production.</description>
+      <category>Software Development</category>
+      <category>AI Tools and Models</category>
+      <category>security</category>
+      <category>penetration testing</category>
+      <category>Shannon</category>
+      <category>CI/CD</category>
+      <category>Laravel</category>
+      <content:encoded><![CDATA[<p>Security scanners have an old problem: they produce hundreds of warnings, most of them wrong or unexploitable, and after a while the team ignores all of them. Shannon, Keygraph's open-source AI pentester — on GitHub Trending these days — has a simple rule: &quot;No exploit, no report.&quot; A vulnerability is reported only when the agent has actually proven it against the running application. <a href="https://github.com/KeygraphHQ/shannon">The Shannon repo on GitHub</a></p>
+<h2>How it works</h2>
+<p>Shannon first analyses the source code to map architecture, trust boundaries, interfaces and likely attack paths; then specialised agents attempt real attacks against the running application, with browser automation and command-line tools: injection, XSS, SSRF, broken authentication and authorisation, with an OWASP focus. Any hypothesis it cannot prove is discarded, and the output is an evidence-backed PDF and Markdown report plus JSON and SARIF 2.1.0 for other tools. Authenticated testing is supported — credentials, login flows, TOTP and rules of engagement are configurable — and workspaces are resumable so an interrupted scan does not restart from zero.</p>
+<p>The reason it exists is plain: with AI coding tools, teams ship code constantly while penetration testing happens once a year, leaving 364 days a year in which vulnerabilities can reach production. Shannon brings that test to the release cadence: on every build or release, against staging.</p>
+<h2>Rule one: staging only, with permission</h2>
+<p>This must come before anything else: Shannon is not a passive scanner. Its agents create users, submit forms, mutate application state and trigger outbound requests. The project itself warns explicitly to run it only against applications and environments you own or have explicit written authorisation to test, and never against production; a sandboxed or staging environment with disposable data is required. A full run takes roughly one to one and a half hours, and model API cost depends on application complexity.</p>
+<h2>Cost and models: your key, even a local model</h2>
+<p>The open-source edition is AGPL-3.0 and you pay only your own model costs. Shannon is provider-agnostic: Anthropic, OpenAI, xAI and AWS Bedrock are built in, any OpenAI-compatible provider connects through a custom base URL, and local models via Ollama, vLLM or LM Studio work too — in which case source data never leaves your environment. Two practical cautions: Anthropic and OpenAI cyber safeguards can interrupt a scan mid-run, so complete their legitimate-tester verification before the first run; and xAI models have recently started refusing cyber workloads and are currently unsupported. The cloud Pro edition is $50 per active developer per month and adds black-box testing and fix pull requests.</p>
+<h2>In CI: a gate that closes only on proof</h2>
+<p>Official GitHub Actions and GitLab CI integrations analyse the checked-out source, attack a running staging target, keep reports and SARIF as artifacts, and can fail the pipeline on a proven vulnerability at or above a chosen severity. The important design point is exactly that: a code-analysis hypothesis does not close the gate; only findings with exploited status count. An incomplete scan is also reported separately from a complete scan with no findings, so &quot;nothing found&quot; is never confused with &quot;the scan did not finish&quot;.</p>
+<h2>Starting on your Laravel or API project</h2>
+<p>The healthy order: build a staging copy with synthetic, disposable data; prepare test accounts with different roles — admin, regular user, unauthorised user; write the rules of engagement (which paths are off-limits, what the request ceiling is); run the first scan manually with a strong model and review findings by hand, since the project itself notes LLM reports can contain weak or incorrect details. Once the output is stable, wire it into CI with a severity gate. It is not a replacement for human pentesters, and the maker says so; its job is covering the internal apps and APIs that never get their turn.</p>
+<p>In the end, Shannon's value is not the agent itself but its reporting rule. Any security tool — indeed any agent — that speaks only when it has proof is more trustworthy than a scanner emitting a hundred speculative warnings. The same rule generalises to code review, testing and even chatbot answers: no evidence, no claim.</p>
+<hr>
+<p>This tool was discovered via GitHub Trending and every claim was checked against the <a href="https://github.com/KeygraphHQ/shannon">official Shannon repo</a>. More technical writing is in <a href="/blog/category/development/">Software Development</a>, and on building secure, scalable APIs in <a href="/blog/scalable-laravel-apis/">Building Scalable APIs with Laravel</a>.</p>
+]]></content:encoded>
+    </item>
+    <item>
       <title>Heating That Follows You, a Plane Radar on the Dashboard, and a Family Tree Built by an Agent</title>
       <link>https://mgandomi.ir/blog/smart-heating-plane-radar-ai-home/</link>
       <guid isPermaLink="true">https://mgandomi.ir/blog/smart-heating-plane-radar-ai-home/</guid>
