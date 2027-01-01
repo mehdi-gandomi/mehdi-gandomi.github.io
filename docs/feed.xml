@@ -236,8 +236,14 @@ mineru-kit parse document.pdf -o document.md --tier standard
       <category>API</category>
       <category>mobile app</category>
       <category>web</category>
-      <content:encoded><![CDATA[<p>A customer places an order on the website and checks it later in the mobile app. The site says “Shipped.” The app says “Preparing.” Which part of the system decides the order status?</p>
-<p>In this example both clients read <code>GET /api/v1/orders/42</code>. The backend returns a stable value such as <code>shipped</code>. Each client translates that value into the customer's language. Changing the app language should never change the tracking logic.</p>
+      <content:encoded><![CDATA[<p>A customer places an order on the website and checks it later in the mobile app. The site says &quot;Shipped.&quot; The app says &quot;Preparing.&quot; Which part of the system decides the order status? The healthy answer is one shared backend: both clients read from the same API, and neither repeats the core business rules on its own. This article uses order tracking to show how that shared backend is designed in Laravel, without leaking the store's internal data and without breaking older app versions at every small change.</p>
+<p>In our example both clients read <code>GET /api/v1/orders/42</code>. The backend returns a stable value such as <code>shipped</code>, and each client translates it into the customer's language. Changing the app language should never change the tracking logic. That separation is the first rule of a shared design: the server states the fact, and each client presents it in its own way.</p>
+<h2>Fix the response contract on day one</h2>
+<p>The most important decision is the response shape, the contract. If the website gets one shape and the app another, you soon maintain two parallel backends. Decide early what a successful response looks like, how errors are returned, and which format dates, numbers and statuses use. Always send dates in a standard format with an explicit timezone, and leave local display to the client.</p>
+<p>Add versioning from the start, even if you think you will never need it. The simplest approach is a version in the URL, such as <code>/api/v1/...</code>. You can redeploy the website the same day, but the mobile app lives on the customer's phone and some people skip updates for weeks. Versioning means that when the response shape must change, you publish a new version and keep the old one alive for a while. Not every change needs a new version: adding a field is usually safe, while removing a field or changing its meaning breaks the contract.</p>
+<h2>Signing in differs between web and mobile</h2>
+<p>Authentication is where web and mobile genuinely diverge. On the web, sessions and cookies are the natural, safe route, and Laravel ships them ready. Cookies are awkward in a mobile app, where tokens are the norm. Laravel Sanctum covers both: secure session authentication for a single-page web app and personal access tokens for mobile.</p>
+<p>A few practical rules from the start. Issue a separate token per device, so a lost phone can be signed out without killing every device. Give tokens an expiry, and build the logout and revocation endpoints immediately, not after the first stolen phone. Limit what each token may do; a customer app token should never perform admin actions. Sanctum expresses that limit with token abilities.</p>
 <h2>What should reach the phone?</h2>
 <p>The tracking screen needs an ID, a status and the time of the last change. It doesn't need supplier costs or internal notes. A Laravel API Resource makes that choice explicit:</p>
 <pre><code class="language-php">// app/Http/Resources/OrderResource.php
@@ -257,15 +263,40 @@ public function toArray(Request $request): array
 })-&gt;middleware('auth:sanctum');
 </code></pre>
 <p>With Laravel's default resource wrapping, the app reads <code>data.status</code>. Define permissions and response fields separately for sellers and couriers. Hiding a field in the interface still sends it to the device.</p>
+<h2>Lists: pagination, filtering and sorting</h2>
+<p>My orders, product listings and notifications are all lists, and no list should return without a cap. Laravel's simple pagination is fine to start with, but for long or time-ordered feeds, cursor pagination is steadier, because new records don't shift items between pages. Keep the list response shape identical across endpoints so the mobile team doesn't write fresh logic per screen.</p>
+<p>Do filtering and sorting on the server, not on the phone. The client sends parameters such as order status or a date range, and the server returns the ready list. Whitelist the fields allowed for filtering and sorting, so nobody can craft an expensive query with a strange parameter.</p>
+<h2>One stable error and validation format</h2>
+<p>The app must know what each error means and which message to show. Keep one error format: the correct status code, a readable message, and for validation failures the list of fields with their reasons. Laravel already returns a 422 response with per-field errors for API requests; the app can display that directly instead of inventing messages per screen. Never expose internal server error details to the user; details belong in server logs, while the user sees a simple message and a tracking code.</p>
+<h2>File uploads from mobile</h2>
+<p>Receipt photos, product images and attachments arrive sooner or later. Accept uploads with explicit size and type limits, store the file on disk or object storage, and keep only its path and metadata in the database. For large files, direct upload to storage with a signed URL takes the load off your server. Never keep the user's original filename on the server; generate a fresh name to avoid collisions and path tricks.</p>
+<h2>Speed, rate limits and caching</h2>
+<p>The app must work on a weak connection, so keep responses lean and cache the frequent endpoints; the category list, for example, doesn't need a database read on every request. I covered caching patterns in <a href="/blog/redis-caching-patterns/">the Redis caching article</a>. Turn on rate limiting from the start so one broken client or a simple attack can't take the server down. Laravel ships a limiter for API routes, and you can set stricter caps for login and message-sending endpoints.</p>
+<h2>Notifications and live updates</h2>
+<p>When an order status changes, the user shouldn't have to refresh. Push notifications are the usual route to the phone, and WebSockets through Laravel's broadcasting cover the open web page. Start with the simplest option that fits: if a delay of a few minutes is acceptable, push alone is enough and no live infrastructure is needed. The important point is that a notification is only a signal; the real data is still read from the same shared endpoint, otherwise you end up with two sources of truth again.</p>
 <h2>What happens to older apps?</h2>
-<p>Suppose the backend introduces <code>returned</code>. The web team can ship a new label today, but some customers will keep their current app for weeks. Give unknown values a neutral fallback in Flutter, such as “Status changed. Check order details.” Defaulting to “Delivered” would tell the customer the opposite of what happened.</p>
-<h2>Three checks before release</h2>
+<p>Suppose the backend introduces <code>returned</code>. The web team can ship a new label today, but some customers will keep their current app for weeks. Give unknown values a neutral fallback in Flutter, such as &quot;Status changed. Check order details.&quot; Defaulting to &quot;Delivered&quot; would tell the customer the opposite of what happened. The same rule applies to new fields and other enumerated values: an old client should cope calmly with new data. If a change is truly incompatible, publish a new API version and announce a clear end date for the old one.</p>
+<h2>Contract tests before release</h2>
+<p>Because two clients depend on this contract, Laravel feature tests are cheap insurance. Automate at least these three checks:</p>
 <ol>
 <li>Request the order as its owner. Expect <code>200</code> and verify that <code>data.internal_note</code> is absent.</li>
 <li>Request the same URL as another customer. With the policy described above, expect <code>403</code>.</li>
 <li>Feed the app an unfamiliar status in a widget test. Check that the tracking screen renders without crashing or inventing a status.</li>
 </ol>
-<p>For more background, see <a href="/blog/scalable-laravel-apis/">structuring Laravel APIs</a> and Laravel's documentation on <a href="https://laravel.com/docs/12.x/eloquent-resources">API Resources</a> and <a href="https://laravel.com/docs/12.x/authorization">authorization</a>.</p>
+<pre><code class="language-php">public function test_customer_cannot_see_another_customers_order(): void
+{
+    $owner = User::factory()-&gt;create();
+    $order = Order::factory()-&gt;for($owner)-&gt;create();
+
+    $this-&gt;actingAs(User::factory()-&gt;create(), 'sanctum')
+        -&gt;getJson(&quot;/api/v1/orders/{$order-&gt;id}&quot;)
+        -&gt;assertForbidden();
+}
+</code></pre>
+<h2>Common mistakes</h2>
+<p>A few errors show up again and again in shared projects. First, returning the database model directly instead of a resource, so every new column automatically reaches the user. Second, trusting an ID sent by the client without an ownership check. Third, building a separate endpoint for every app screen instead of a few clean, composable ones. Fourth, ignoring the old app version until release day. Fifth, putting pricing and status rules inside the app; the day the business rule changes, you wait for app store approval.</p>
+<h2>Summary</h2>
+<p>A good shared backend means one source of truth, a stable response contract, sign-in suited to each client, and respect for older app versions. With those four principles, the website and the app grow side by side without duplicated work. For more background, see <a href="/blog/scalable-laravel-apis/">structuring Laravel APIs</a> and Laravel's documentation on <a href="https://laravel.com/docs/12.x/eloquent-resources">API Resources</a> and <a href="https://laravel.com/docs/12.x/authorization">authorization</a>.</p>
 ]]></content:encoded>
     </item>
     <item>
@@ -315,11 +346,28 @@ public function toArray(Request $request): array
       <category>Laravel</category>
       <category>technical debt</category>
       <category>maintenance</category>
-      <content:encoded><![CDATA[<p>Long-lived PHP projects do not fail on syntax — they fail on coupling. Hidden dependencies between modules make every Laravel upgrade a archaeology expedition.</p>
-<p>Invest in automated tests around critical paths first: checkout, auth, billing, integrations. You do not need 100% coverage; you need confidence where money moves.</p>
-<p>Upgrade PHP and framework versions on a schedule, not when security forces your hand. Small incremental jumps beat a two-major-version leap every three years.</p>
-<p>Replace copy-paste with shared packages only when the duplication is real and stable. Premature extraction creates versioning pain across repos.</p>
-<p>Document the weird stuff: cron jobs, queue workers, manual SQL fixes. Future you — or the next developer — will thank you when production behaves differently from staging.</p>
+      <content:encoded><![CDATA[<p>Long-lived PHP projects rarely fail on syntax. They fail on coupling: hidden dependencies between modules, where a small change in billing breaks reporting and every Laravel upgrade becomes an archaeology expedition. Yet that old codebase has earned money and served customers for years. The right question is not how to get rid of it, but how to keep it safely and improve it gradually. These are the lessons that actually help when maintaining such a system.</p>
+<h2>Record current behavior before changing anything</h2>
+<p>The first mistake with legacy code is touching it before understanding it. Before any change, pin down how the system behaves today. That is a characterization test: a test that says &quot;with this input, the system currently returns this output,&quot; even if the output looks odd or wrong. The point is not correctness; the point is noticing what changed unintentionally after your edit.</p>
+<p>Put automated tests around the critical paths first: checkout and payment, sign-in, billing, and external integrations. Full code coverage is not the goal, and chasing one hundred percent wastes effort. You need confidence where money moves. A few good tests on the money path are worth more than a hundred tests on display pages.</p>
+<h2>Find the hidden coupling and reduce it</h2>
+<p>The main enemy of an old codebase is coupling: classes that know everything, global variables, database queries inside templates, and business rules scattered across controllers, models and scheduled scripts. Draw the map before rewriting anything. See what each part depends on, and which dependencies run in both directions. Two-way dependencies are where every change hurts.</p>
+<p>Reducing coupling is not a one-off project. Each time you touch code for a feature, leave that corner a little cleaner than you found it: move duplicated logic into a small service, pull a query out of a template, or at least draw a clear boundary around the new part. These small, safe refactors accumulate over months and make the codebase bearable again, without stopping the project for weeks.</p>
+<h2>Strangle gradually instead of rewriting at once</h2>
+<p>The permanent temptation is a full rewrite, and it kills more projects than it saves, because the old system is full of unwritten rules nobody remembers the reason for, but customers rely on them. The safer route is the strangler fig pattern: build the new capability beside the old system, move routes over one by one, and let the old part shrink gradually. The system stays usable at every moment, and rolling back a broken piece is simple.</p>
+<p>This works well for moving from plain PHP to Laravel, or from an old module to a separate service. Migrate one low-risk path first to test the team and the infrastructure, then move to the money-making paths. The new part also needs the same stable contract for web and mobile clients that I described in <a href="/blog/web-mobile-laravel-api/">sharing a Laravel API between web and mobile</a>.</p>
+<h2>Do not postpone PHP and framework upgrades</h2>
+<p>Upgrade PHP and the framework on a schedule, not when security forces your hand. Small, regular jumps beat a two-major-version leap every few years. Take breaking changes seriously at each step: a removed function, a parameter whose meaning changed, or a warning that is now an error. Read the official upgrade notes for each version, and rehearse with realistic traffic on a staging environment before touching production.</p>
+<p>Composer is your friend on this path, provided the lock file lives in the repository and everyone runs the same versions. Spot abandoned packages early; a package untouched for three years becomes the bottleneck of the next upgrade, and sometimes you end up maintaining or replacing it yourself. Know the replacement for every important package before you are forced to find one.</p>
+<h2>Logging and monitoring are the old system's eyes</h2>
+<p>Legacy code without logging means guessing in the dark. Record errors with full context and a request ID, so a user report can be traced to the exact request. Log the state of scheduled jobs and queues too; half of &quot;the system is broken&quot; in old projects is a job that silently stopped running weeks ago. Simple monitoring is enough: new errors, slow critical paths and a filling disk should reach you before they reach the customer.</p>
+<p>Document the weird stuff: the cron job that exists only on the production server, the manual monthly SQL fix, the setting that breaks payments if changed. Future you, or the next developer, will be grateful when production behaves differently from staging. A short note close to the code beats a long document nobody can find.</p>
+<h2>When should duplication become a shared package?</h2>
+<p>Replace copy-paste with a shared package only when the duplication is real and stable: the same logic, with the same rules, living in several places, where a change must land everywhere at once. Premature extraction creates versioning and release coordination pain across repositories, sometimes worse than the duplication itself. A simple rule: write it the first time, tolerate it the second, and extract on the third if the rules are truly identical.</p>
+<h2>Rewrite or maintain?</h2>
+<p>A rewrite makes sense when the system no longer serves the business, not when the team is merely tired of the code. If there are customers and revenue and the real problem is slow change, active maintenance with gradual refactoring is usually cheaper and safer. Choose a rewrite when the underlying technology is truly dead, security cannot be assured, or every small change costs more than building the new part. Even then, move gradually and keep the old system alive until the last day.</p>
+<h2>Summary</h2>
+<p>An old codebase is an asset, not trash; years of business rules and customer experience live inside it. With tests on the critical paths, gradually reduced coupling, regular version upgrades, and proper logging and monitoring, the same system can run reliably for years while slowly getting younger. For more, see <a href="/blog/scalable-laravel-apis/">structuring Laravel APIs</a> and <a href="/blog/redis-caching-patterns/">Redis caching patterns</a>.</p>
 ]]></content:encoded>
     </item>
     <item>
