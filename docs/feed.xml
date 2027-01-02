@@ -41,6 +41,40 @@
 ]]></content:encoded>
     </item>
     <item>
+      <title>A Creative Studio on Your Own Computer: Image, Video, and Voice With No Per-Generation Fee</title>
+      <link>https://mgandomi.ir/blog/unsloth-creative-studio-local-media/</link>
+      <guid isPermaLink="true">https://mgandomi.ir/blog/unsloth-creative-studio-local-media/</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <description>A free, open-source desktop app now puts image, video, music, and voice generation in one interface on your own machine; after the model downloads, generation is offline with no charge per output.</description>
+      <category>AI Tools and Models</category>
+      <category>local image generation</category>
+      <category>video generation</category>
+      <category>AI voice</category>
+      <category>open source</category>
+      <category>offline</category>
+      <content:encoded><![CDATA[<p>Making images, video, and voice with AI has meant separate services, separate subscriptions, and paying per generation. The free, open-source Unsloth desktop app now gathers them into one Creative Studio in its latest release: image, video, music, and voice, all on your own computer with models running locally. It is still beta, so expect rough edges — but the direction matters.</p>
+<h2>What is gathered in one app?</h2>
+<p>In Images you can generate from a prompt or edit an existing picture by describing the change, remove backgrounds, and upscale. Named image models include FLUX.3 and Qwen-Image 2.1. In Video, a still becomes a clip, models such as LTX-2.5 and MiniMax-H3 generate sound with the clip, and clips can be joined. In Audio, text-to-speech, voice cloning from a few seconds of sample, music creation, and stem separation sit together, and small speech models such as Kokoro work without a GPU. <a href="https://github.com/unslothai/unsloth/releases/tag/v0.1.944-beta">The official release notes</a></p>
+<p>New Windows and Linux installs are also lighter: the heavy training library is no longer downloaded up front, saving 1–2 GB, because generation runs on compact GGUF models and training can be added later.</p>
+<h2>What machine does it need?</h2>
+<p>Honesty required: &quot;on your own computer&quot; means something different per section. Speech is the easy entry point and works on an ordinary laptop. Images want a GPU, and more graphics memory means bigger models and more speed. Video is the heaviest part, needing high graphics memory and multi-tens-of-gigabytes downloads for the good models. The right trial order is speech first, images second, video last.</p>
+<p>For an Iranian user there is a real advantage: after the model download, generation is offline, you pay nothing per output, and client files or product photos never leave your machine. You pay with the initial download and hardware, not a monthly subscription. Without a GPU, start with audio and use a cloud service for images; do not force a local tool onto every job.</p>
+<h2>Three cautions before commercial use</h2>
+<p>First, a free app does not mean every model inside it is free for every use. Each model carries its own licence, and some image models are research or non-commercial, with commercial use tied to revenue conditions or a separate agreement. Read the licence of the exact model before selling output.</p>
+<p>Second, clone a voice only with its owner's consent. A few seconds of sample is enough to recreate someone's voice, and that ease raises the responsibility.</p>
+<p>Third, beta means fast updates and occasional breakage. For client work, keep your outputs and pin a specific version instead of relying on &quot;latest&quot;.</p>
+<h2>A one-week practical trial, step by step</h2>
+<p>Instead of installing every section on day one, pick one real, recurring job: a product voice-over, one catalogue photo, or a short shop teaser. On the first day, test only the audio section with your own real text and note three things: generation time, pronunciation of names and numbers, and how many attempts a publishable result took. Test Persian speech with brand names, prices, and long sentences, because a short simple sample hides the weaknesses.</p>
+<p>If audio passes, move to images and edit one real product photo: remove the background, upscale it, and place the result beside your current method's output. Zoom in on packaging text, product edges, and true colour; an output that looks beautiful at first glance and is wrong in the details is worse for sales than a plain, correct photo. For every output, keep the prompt, model name, app version, and settings in a file beside the final asset, so next week you can repeat the same style without guessing.</p>
+<p>Write the decision criteria down in advance. If you produce several outputs a week and the initial download plus waiting time on your machine costs less than the fees and friction of paying a foreign service, local wins. If you need a few outputs a month or have no GPU, a hybrid workflow is more sensible: drafts and voice on your machine, sensitive final output in a cloud service. In Iran, count model download size as part of the cost; a multi-tens-of-gigabytes download on limited internet is an economic decision, not an install detail.</p>
+<p>At the end of the week, ask one question: did this tool make a real job cheaper or more private without lowering quality? If the answer is unclear, do not rely on it for client work yet; run one more week on the same defined job, not scattered experiments.</p>
+<h2>Who is it for?</h2>
+<p>Content creators making photos and voice every week while per-generation fees add up, shops whose product photos should not leave the machine, and developers who want to test a local model beside their product. If you make two images a month, a cloud service is still simpler. More tool comparisons are in <a href="/blog/category/ai-tools/">AI tools and models</a>.</p>
+<p>If you want product-content generation or a source-grounded support chatbot for your business with cost and data under your own control, <a href="/#contact">get in touch here</a>.</p>
+<p>This tool was discovered via the daily Substratics Intake and GitHub Trending, and checked against its official release notes.</p>
+]]></content:encoded>
+    </item>
+    <item>
       <title>AI News at the Start of January 2027: Two Privacy Slips, a New Model, and a Doubled Price</title>
       <link>https://mgandomi.ir/blog/ai-news-2027-01-01/</link>
       <guid isPermaLink="true">https://mgandomi.ir/blog/ai-news-2027-01-01/</guid>
