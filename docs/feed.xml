@@ -7,6 +7,41 @@
     <language>en-US</language>
     <atom:link href="https://mgandomi.ir/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Agent Skills for Real Engineers: Ask First, Then Write Code</title>
+      <link>https://mgandomi.ir/blog/matt-pocock-agent-skills-real-engineers/</link>
+      <guid isPermaLink="true">https://mgandomi.ir/blog/matt-pocock-agent-skills-real-engineers/</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <description>One of the most-starred repositories right now is a set of small skills for coding agents targeting their four recurring failures: misunderstanding the ask, verbosity, broken code, and muddy architecture.</description>
+      <category>Software Development</category>
+      <category>coding agents</category>
+      <category>agent skills</category>
+      <category>testing</category>
+      <category>software architecture</category>
+      <category>developer workflow</category>
+      <content:encoded><![CDATA[<p>When a coding agent fails, it usually fails in four ways, and we have all seen each of them. The mattpocock/skills collection, high on GitHub Trending right now, is built for exactly those four failures: small, composable skills taken from the author's own working directory, usable with any model, and not designed to take over your process. <a href="https://github.com/mattpocock/skills">The project on GitHub</a></p>
+<h2>Failure one: the agent did not build what you wanted</h2>
+<p>The most common failure is misalignment: you think the agent understood, it thinks it understood, until you see the output. The collection's remedy is a grilling session — a skill that makes the agent ask detailed questions about what you are building before it builds. The advanced version also builds your project's domain model and updates the glossary and architecture decisions inline.</p>
+<p>In a real project, that means the agent asks about edge cases before touching payment or order code: what happens to a half-paid order, how a returned item with a new code is recorded. Questions are cheap; rewrites are not.</p>
+<h2>Failure two: the agent is far too verbose</h2>
+<p>An agent new to a project does not know its language and writes a paragraph per concept. The remedy is a shared language: a short glossary of domain terms the agent reads before working. When &quot;order&quot;, &quot;deposit&quot;, and &quot;settlement&quot; have exact, unique meanings in your project, answers get shorter and code gets closer to your mental model.</p>
+<p>For a Persian-speaking team this matters twice: if business terms are Persian in conversation and English in code, write that mapping once in the glossary instead of re-explaining it every session.</p>
+<h2>Failure three: the code does not work</h2>
+<p>Without a feedback loop, the agent guesses and ships the guess. The collection's TDD skill brings a red-green-refactor loop into the project, and its debugging skill has a fixed order: reproduce, minimise, hypothesise, instrument, then fix. The order is the point: fixing before reproducing is gambling.</p>
+<p>In practice, ask for a failing test or reproduction script for every bug, and do not accept the fix until you have seen the failure. That one rule removes half of the &quot;fixed? no, still broken&quot; round trips.</p>
+<h2>Failure four: the architecture turned to mud</h2>
+<p>For each task the agent takes the fastest path, and after a few months the codebase is a pile of fastest paths. The architecture-improvement skill finds deepening opportunities and presents them in a visual report; it rewrites nothing and the decision stays yours. That boundary is right: the tool proposes, the engineer decides.</p>
+<h2>How it installs and runs</h2>
+<p>The skills install as plugins for several known agents, and for others an installer copies editable files into your project. A one-time setup runs so the agent knows your issue tracker and labels. The licence is permissive and you can adapt each skill to your project.</p>
+<p>Take two cautions seriously. First, an agent skill is executable instruction for your agent; read the skill texts before installing any collection, the way you would vet a new dependency. Many stars signal popularity, not safety. Second, do not install everything at once; start with two skills, say grilling and TDD, and add more once they are part of daily work.</p>
+<h2>A two-week plan to bed it into a team</h2>
+<p>Give week one to just two skills: grilling and a shared glossary. Pick one small, real feature and run the grilling session before any code. Write the answers into the glossary and a short decision note on the spot, especially where a Persian business term does not match the English name in code. Success this week is not speed; it is the agent guessing less on first delivery and fewer repeated questions in the next session.</p>
+<p>In week two, bring test-driven development and debugging to one real bug. Keep the team rule simple: no fix is accepted without reproduction. First a test or script that shows the failure, then the smallest fix, then re-running that test and its neighbours. If the agent skips the order and jumps straight to fixing, stop it there and send it back to reproduction; a skill becomes a habit only when the team also holds its boundary.</p>
+<p>Before installing on the main project, read each skill's text like a new dependency and pin a specific version, so agent behaviour does not change unannounced mid-project. Adapt the skills to your domain, but keep the original and your changes separate so the next update stays comparable. Track three simple numbers over the two weeks: how many questions were asked before code, how many first deliveries bounced back, and how often a fix was proposed without reproduction. Those three numbers show whether the process worked better than a general feeling does.</p>
+<p>Keep the boundary clear, too: a skill does not replace specifications, tests, or human review, and it does not make a weak model strong; it only makes agent behaviour more orderly and lowers the cost of switching models. For a small Iranian team that changes models based on access and cost, that portable order is the main value: the process stays, even when the model changes.</p>
+<p>The summary is simple: agent quality is not only the model; it is the process you wrap around it. Questions before code, a shared language, tests before fixes, and architecture decisions kept human. More of this approach is in <a href="/blog/category/development/">software development</a>.</p>
+]]></content:encoded>
+    </item>
+    <item>
       <title>An Abandoned Speaker Revived, a Wall Panel Drawn From a Sentence, and a Family Tree Wired to the Archives</title>
       <link>https://mgandomi.ir/blog/revived-gadgets-wall-panel-family-tree/</link>
       <guid isPermaLink="true">https://mgandomi.ir/blog/revived-gadgets-wall-panel-family-tree/</guid>
