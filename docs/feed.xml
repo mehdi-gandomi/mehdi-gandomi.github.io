@@ -7,6 +7,40 @@
     <language>en-US</language>
     <atom:link href="https://mgandomi.ir/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>An Abandoned Speaker Revived, a Wall Panel Drawn From a Sentence, and a Family Tree Wired to the Archives</title>
+      <link>https://mgandomi.ir/blog/revived-gadgets-wall-panel-family-tree/</link>
+      <guid isPermaLink="true">https://mgandomi.ir/blog/revived-gadgets-wall-panel-family-tree/</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <description>People are using agents to revive gadgets their makers abandoned, design wall panels for their smart homes, and point their assistants at more than a billion historical records.</description>
+      <category>Interesting AI Use Cases</category>
+      <category>smart home</category>
+      <category>AI agents</category>
+      <category>genealogy</category>
+      <category>games</category>
+      <category>building with AI</category>
+      <content:encoded><![CDATA[<p>The best uses of AI are not always in big-company announcements; sometimes they are in the living room of someone who pulled an old speaker out of a drawer and brought it back to life. Today brings several real examples: rescued abandoned gadgets, a wall panel built from one sentence, a web remote for a coffee machine, ancestor search in official archives, and a rally game built in a day.</p>
+<h2>The gadget its maker abandoned works again</h2>
+<p>The echo-dot-assist project turns old Amazon Echo speakers into local smart-home voice satellites: the device keeps its own microphone processing and wake word, but the cloud assistant is replaced by a small program that Home Assistant discovers on your network. Ten Echo and Echo Show models work, with no cloud involved. The maker is blunt: the code and docs were written by an agent, it is unaudited, and a bad install can brick the device. <a href="https://github.com/Gamer92000/echo-dot-assist">The project on GitHub</a></p>
+<p>The same pattern shows up elsewhere: a sleep tracker from a company that no longer exists and an energy meter whose maker went bankrupt, both revived with agent help and local services. The shared lesson is that the hard part is no longer only writing code; it is opening the case, identifying the parts, and giving the agent a way to try things and see what happens. The more real the feedback loop, the better the result.</p>
+<p><img src="/uploads/revived-gadgets-wall-panel-family-tree-speaker.webp" alt="An old smart speaker with a glowing ring on a living-room table"></p>
+<h2>A wall panel from one sentence or a floor-plan photo</h2>
+<p>LumiLang builds the screen of a smart-home wall panel from your description: you say what you want, an AI writes a description of the screen, and the panel changes in moments — no program is written or compiled. A photo of your floor plan works too. Panels run on small, cheap touchscreens, talk directly to Home Assistant over your home network, and need no account or cloud. Locks, alarms, and garage doors get a separate rule: the panel itself asks you, and each approval counts for that one action only. <a href="https://github.com/lumilang/lumilang-homeassistant">The integration on GitHub</a></p>
+<p><strong>Why it matters:</strong> the smart-home interface was the bottleneck for years because every home has its own layout. When building a screen costs one sentence, the wall panel stops being a luxury and becomes something you design per room.</p>
+<h2>A web remote for a coffee machine, on the home network</h2>
+<p>A coffee-machine owner built a local web remote for it with substantial agent help: brewing, strength and temperature, favourite drinks, and the cleaning programme, all from a browser on the home network. The limits are stated plainly: confirmed only on their own machine, meant for a trusted home network and not the internet, and you should stay at the machine when starting a drink or cleaning. The code is open source with 65 automated tests.</p>
+<p>It is a small example of a big rule: home automation is good when it states its own limits. &quot;Home network only&quot; and &quot;stand next to the machine&quot; matter more than any extra feature.</p>
+<h2>A chat assistant wired to the ancestor archives</h2>
+<p>NovaG3 is record search built for AI apps: connect it to your assistant, describe an ancestor, and the assistant searches censuses, parish registers, and civil records and compares the matches. The service reports nearly 1.5 billion records and 400 TB of scans, nearly all from official archives; France has the most, mainly from 1630 to 1940. Searches are paid in tokens and new accounts get 250 free. <a href="https://novag3.com/">The official site</a></p>
+<p>Take its own warning seriously: machines read the old handwriting and sometimes get a name or date wrong. Results are leads, not proof, and important facts should be checked on the original scan. The pattern works for any document search: the machine finds, the human verifies on the original.</p>
+<p><img src="/uploads/revived-gadgets-wall-panel-family-tree-archive.webp" alt="An old register book with a family tree growing from it"></p>
+<h2>A 1980s rally game, built in a day</h2>
+<p>Kaasu, which its maker described to an agent on a Saturday morning and was racing by evening, is now a free download: seven stages based on real road and terrain data plus three desert legs, five period cars, and adjustable time of day and weather. The game page is transparent that the agent made the code, models, pictures, and text while a human directed and tested.</p>
+<p>The common thread in all of these is simple: the human sets the problem and the limits, and the agent carries the volume of work. More examples are in <a href="/blog/category/ai-use-cases/">interesting AI use cases</a>.</p>
+<p>If you want a source-grounded support chatbot or multi-channel order management for your business, built with the same care about limits, <a href="/#contact">get in touch here</a>.</p>
+<p>These stories were discovered via the daily Substratics Intake and each was checked against its primary source. <a href="https://substratics.com/intake/2027-01-01/">Today's issue</a></p>
+]]></content:encoded>
+    </item>
+    <item>
       <title>AI News at the Start of January 2027: Two Privacy Slips, a New Model, and a Doubled Price</title>
       <link>https://mgandomi.ir/blog/ai-news-2027-01-01/</link>
       <guid isPermaLink="true">https://mgandomi.ir/blog/ai-news-2027-01-01/</guid>
